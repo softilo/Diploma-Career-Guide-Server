@@ -627,6 +627,544 @@ async function seed() {
     }
   }
 
+  // 7. Seed Additional Polytechnic Departments (Electrical, Civil, Mechanical, Electronics)
+  const additionalDepartments = [
+    {
+      slug: 'electrical',
+      code: 'ET',
+      name: 'ইলেকট্রিক্যাল টেকনোলজি (Electrical Technology)',
+      description:
+        'ইন্ডাস্ট্রিয়াল অটোমেশন, পিএলসি, সাবস্টেশন, পাওয়ার ডিস্ট্রিবিউশন ও ইলেকট্রিক্যাল ডিজাইন পেশার পূর্ণাঙ্গ বাংলা গাইডলাইন।',
+      tracks: [
+        {
+          slug: 'industrial-automation-plc',
+          title: 'ইন্ডাস্ট্রিয়াল অটোমেশন ও PLC (Industrial Automation)',
+          summary:
+            'গার্মেন্টস, ম্যানুফ্যাকচারিং ও ফ্যাক্টরিতে PLC, VFD, সেন্সর এবং মোটর কন্ট্রোল প্যানেল প্রোগ্রামিং ও মেইনটেন্যান্স।',
+          dailyWork:
+            'PLC ল্যাডার ডায়াগ্রাম ডিজাইন, VFD প্যারামিটার সেটিং, কন্ট্রোল প্যানেল ট্রাবলশুটিং ও সেন্সর ক্যালিব্রেশন।',
+          entryRole: 'জুনিয়র অটোমেশন ইঞ্জিনিয়ার / PLC টেকনিশিয়ান',
+          requiredTools: 'Siemens TIA Portal, Delta WPLSoft, AutoCAD Electrical, Multimeter, VFD',
+          salaryRange: '১৮,০০০ - ৩২,০০০ ৳ / মাস (এন্ট্রি লেভেল)',
+          taskTitle: 'Star-Delta মোটর স্টার্টার ও অটোমেটিক ওয়াটার লেভেল কন্ট্রোল ল্যাডার ডায়াগ্রাম তৈরি করুন',
+          taskDescription:
+            'ম্যাগনেটিক কন্টাক্টর ও টাইমার ব্যবহার করে একটি ৩-ফেজ ইন্ডাকশন মোটরের Star-Delta কন্ট্রোল সার্কিট এবং PLC সিমুলেটরে ল্যাডার লজিক ডিজাইন করুন।',
+          taskVerificationCriteria:
+            '১. ওভারলোড রিলে ও ইন্টারলকিং সেফটি সঠিকভাবে যুক্ত থাকতে হবে।\n২. টাইমার অনুযায়ী Star থেকে Delta-তে স্বয়ংক্রিয় পরিবর্তন সিমুলেশনে কাজ করতে হবে।\n৩. পূর্ণাঙ্গ ওয়্যারিং ডায়াগ্রাম PDF আকারে ডকুমেন্ট করতে হবে।',
+          portfolioOutcome:
+            'একটি যাচাইকৃত PLC ল্যাডার প্রোগ্রাম ফাইল ও ইন্ডাস্ট্রিয়াল মোটর কন্ট্রোল সার্কিট ডায়াগ্রাম।',
+          steps: [
+            {
+              stepKey: 'relay-contactor-control',
+              orderIndex: 1,
+              title: 'ইন্ডাস্ট্রিয়াল রিলে, কন্টাক্টর ও মোটর কন্ট্রোল সার্কিট',
+              description:
+                'NO/NC কন্টাক্ট, ম্যাগনেটিক কন্টাক্টর, টাইমার, ওভারলোড রিলে ও DOL/Star-Delta স্টার্টার ওয়্যারিং শিখুন।',
+              estimatedHours: 14,
+              resourceTitle: 'RealPars Industrial Motor Control Basics',
+              resourceUrl: 'https://www.realpars.com/',
+            },
+            {
+              stepKey: 'plc-ladder-logic',
+              orderIndex: 2,
+              title: 'PLC আর্কিটেকচার ও ল্যাডার লজিক প্রোগ্রামিং',
+              description:
+                'ডিজিটাল ইনপুট/আউটপুট, ল্যাচিং, টাইমার, কাউন্টার ও সেন্সর ইন্টারফেসিং সিমুলেশনে অনুশীলন করুন।',
+              estimatedHours: 18,
+              resourceTitle: 'PLC Academy Free Ladder Logic Guide',
+              resourceUrl: 'https://www.plcacademy.com/plc-programming/',
+            },
+            {
+              stepKey: 'vfd-hmi-integration',
+              orderIndex: 3,
+              title: 'VFD মোটর স্পিড কন্ট্রোল ও প্যানেল ট্রাবলশুটিং',
+              description:
+                'ইনভার্টার/VFD দিয়ে মোটরের আরপিএম নিয়ন্ত্রণ, প্যারামিটার সেটআপ ও ফল্ট কোড ডায়াগনসিস শিখুন।',
+              estimatedHours: 12,
+              resourceTitle: 'VFDs.com Variable Frequency Drive Guide',
+              resourceUrl: 'https://www.vfds.com/blog/what-is-a-vfd',
+            },
+          ],
+        },
+        {
+          slug: 'power-system-substation',
+          title: 'সাবস্টেশন ও বিল্ডিং ইলেকট্রিক্যাল ডিজাইন (Power & Substation)',
+          summary:
+            'বাণিজ্যিক ভবন ও শিল্পকারখানার সাবস্টেশন, ট্রান্সফরমার, সুইচগিয়ার এবং AutoCAD ইলেকট্রিক্যাল লোড প্ল্যানিং।',
+          dailyWork:
+            'সিঙ্গেল লাইন ডায়াগ্রাম (SLD) ড্রয়িং, ক্যাবল সাইজিং, সাবস্টেশন লগ পর্যবেক্ষণ, PFI প্ল্যান্ট ও আর্থিং পরিদর্শন।',
+          entryRole: 'সাবস্টেশন ইঞ্জিনিয়ার / জুনিয়র ইলেকট্রিক্যাল ডিজাইন ইঞ্জিনিয়ার',
+          requiredTools: 'AutoCAD Electrical, Earth Tester, Megger, Clamp Meter, BNBC Code',
+          salaryRange: '১৬,০০০ - ২৮,০০০ ৳ / মাস (এন্ট্রি লেভেল)',
+          taskTitle: 'একটি ৫ তলা ভবনের ইলেকট্রিক্যাল লোড ক্যালকুলেশন ও সিঙ্গেল লাইন ডায়াগ্রাম (SLD) তৈরি করুন',
+          taskDescription:
+            'BNBC গাইডলাইন অনুসরণ করে একটি ভবনের লাইট, ফ্যান, এসি ও পাম্পের মোট লোড হিসাব করুন এবং AutoCAD-এ মেইন ডিস্ট্রিবিউশন বোর্ড (MDB/SDB) সহ SLD ড্রয়িং তৈরি করুন।',
+          taskVerificationCriteria:
+            '১. প্রতিটি ফ্লোরের সঠিক ওয়াট/কিলোওয়াট ও সার্কিট ব্রেকার (MCB/MCCB) রেটিং উল্লেখ থাকতে হবে।\n২. সঠিক ক্যাবল সাইজ ও আর্থিং পয়েন্ট দেখাতে হবে।\n৩. AutoCAD (.dwg) ও PDF ফাইল প্রস্তুত থাকতে হবে।',
+          portfolioOutcome:
+            'কমপ্লিট ইলেকট্রিক্যাল লোড শিডিউল ও AutoCAD সিঙ্গেল লাইন ডায়াগ্রাম (SLD) শিট।',
+          steps: [
+            {
+              stepKey: 'bnbc-load-calculation',
+              orderIndex: 1,
+              title: 'BNBC স্ট্যান্ডার্ড লোড ক্যালকুলেশন ও ক্যাবল সাইজিং',
+              description:
+                'কারেন্ট রেটিং, ভোল্টেজ ড্রপ, পাওয়ার ফ্যাক্টর এবং MCB/MCCB নির্বাচন পদ্ধতি শিখুন।',
+              estimatedHours: 12,
+              resourceTitle: 'Electrical4U Power Distribution & Cable Sizing',
+              resourceUrl: 'https://www.electrical4u.com/',
+            },
+            {
+              stepKey: 'autocad-electrical-sld',
+              orderIndex: 2,
+              title: 'AutoCAD ইলেকট্রিক্যাল লেআউট ও সিঙ্গেল লাইন ডায়াগ্রাম (SLD)',
+              description:
+                'কন্ডুইট লেআউট, সুইচবোর্ড পজিশন, SDB/MDB ও সাবস্টেশন SLD অঙ্কন শিখুন।',
+              estimatedHours: 16,
+              resourceTitle: 'Autodesk AutoCAD Electrical Documentation',
+              resourceUrl: 'https://help.autodesk.com/view/ACAD_E/2024/ENU/',
+            },
+            {
+              stepKey: 'substation-pfi-safety',
+              orderIndex: 3,
+              title: '১১/০.৪ কেভি সাবস্টেশন সরঞ্জাম ও PFI মেইনটেন্যান্স',
+              description:
+                'HT/LT প্যানেল, ভ্যাকুয়াম সার্কিট ব্রেকার (VCB), ট্রান্সফরমার অয়েল টেস্ট ও PFI ক্যাপাসিটর ব্যাংক রক্ষণাবেক্ষণ।',
+              estimatedHours: 14,
+              resourceTitle: 'EEP Electrical Engineering Portal - Substations',
+              resourceUrl: 'https://electrical-engineering-portal.com/',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      slug: 'civil',
+      code: 'CT',
+      name: 'সিভিল টেকনোলজি (Civil Technology)',
+      description:
+        'কনস্ট্রাকশন সাইট সুপারভিশন, বিওকিউ এস্টিমেটিং, অটোক্যাড স্ট্রাকচারাল ড্রাফটিং ও সার্ভেয়িং পেশার বাংলা গাইডলাইন।',
+      tracks: [
+        {
+          slug: 'structural-autocad-estimating',
+          title: 'ক্যাড ড্রাফটিং ও প্রজেক্ট এস্টিমেটিং (AutoCAD & BOQ)',
+          summary:
+            'ভবনের ফ্লোর প্ল্যান, স্ট্রাকচারাল ডিটেইলিং, রড বাইন্ডিং শিডিউল এবং নির্মাণ সামগ্রীর পরিমাণ ও খরচ (BOQ) হিসাব।',
+          dailyWork:
+            'AutoCAD-এ আর্কিটেকচারাল ও স্ট্রাকচারাল ওয়ার্কিং ড্রয়িং তৈরি এবং Excel-এ রড, সিমেন্ট, বালি ও ইটের এস্টিমেট প্রস্তুত করা।',
+          entryRole: 'ক্যাড ইঞ্জিনিয়ার / জুনিয়র এস্টিমেটর',
+          requiredTools: 'AutoCAD 2D/3D, MS Excel, Revit Structure, BNBC Detailing Manual',
+          salaryRange: '১৬,০০০ - ৩০,০০০ ৳ / মাস (এন্ট্রি লেভেল)',
+          taskTitle: 'একটি ২-ইউনিট আবাসিক ভবনের ফ্লোর প্ল্যান ও ফাউন্ডেশন এস্টিমেট (BOQ) তৈরি করুন',
+          taskDescription:
+            'AutoCAD-এ কলাম লেআউট ও ফ্লোর প্ল্যান এঁকে MS Excel-এ ফুটিং ও শর্ট কলামের কংক্রিট এবং রডের (Bar Bending Schedule) পূর্ণাঙ্গ হিসাব তৈরি করুন।',
+          taskVerificationCriteria:
+            '১. ড্রয়িংয়ে সঠিক ডাইমেনশন, গ্রিড লাইন ও কলাম শিডিউল থাকতে হবে।\n২. Excel শিটে রডের ডায়া অনুযায়ী ওজন (কেজি/টন) এবং সিমেন্ট-বালি-খোয়ার সিএফটি হিসাব নির্ভুল হতে হবে।',
+          portfolioOutcome:
+            'পূর্ণাঙ্গ AutoCAD ওয়ার্কিং ড্রয়িং শিট এবং Excel BOQ ও বার বেন্ডিং শিডিউল ফাইল।',
+          steps: [
+            {
+              stepKey: 'autocad-civil-drafting',
+              orderIndex: 1,
+              title: 'AutoCAD ফ্লোর প্ল্যান, সেকশন ও এলিভেশন ড্রাফটিং',
+              description:
+                'লেয়ার ম্যানেজমেন্ট, কলাম গ্রিড, বিম-স্ল্যাব সেকশন এবং রাজউক/পৌরসভা স্ট্যান্ডার্ড শিট লেআউট শিখুন।',
+              estimatedHours: 16,
+              resourceTitle: 'Autodesk Civil & Architectural Drafting Guide',
+              resourceUrl: 'https://www.autodesk.com/learn',
+            },
+            {
+              stepKey: 'boq-bar-bending',
+              orderIndex: 2,
+              title: 'নির্মাণ এস্টিমেটিং, BOQ ও বার বেন্ডিং শিডিউল (BBS)',
+              description:
+                'মাটি কাটা, আরসিসি ঢালাই, গাঁথুনি, প্লাস্টার ও রডের ল্যাপিং/হুকসহ ওজন বের করার এক্সেল ফর্মুলা শিখুন।',
+              estimatedHours: 15,
+              resourceTitle: 'The Constructor - Quantity Surveying & BOQ',
+              resourceUrl: 'https://theconstructor.org/practical-guide/',
+            },
+          ],
+        },
+        {
+          slug: 'construction-site-supervision',
+          title: 'কনস্ট্রাকশন সাইট ইঞ্জিনিয়ারিং ও QC (Site Supervision)',
+          summary:
+            'নির্মাণ সাইটে ড্রয়িং অনুযায়ী লেআউট দেওয়া, শাটারিং ও রড বাঁধাই চেক করা, কংক্রিট ঢালাই এবং কাজের মান নিয়ন্ত্রণ।',
+          dailyWork:
+            'সাইটে মিস্ত্রি ও ঠিকাদারের কাজ তদারকি, লেভেল মেশিন দিয়ে লেভেল চেক, স্লাম্প টেস্ট ও ডেইলি প্রগ্রেস রিপোর্ট তৈরি।',
+          entryRole: 'সাইট ইঞ্জিনিয়ার / প্রজেক্ট সুপারভাইজার',
+          requiredTools: 'Auto Level, Total Station, Measuring Tape, Plumb Bob, MS Excel',
+          salaryRange: '১৬,০০০ - ২৮,০০০ ৳ / মাস (এন্ট্রি লেভেল)',
+          taskTitle: 'কলাম-বিম ঢালাইয়ের প্রি-কনক্রিটিং চেকলিস্ট ও ৭ দিনের সাইট প্রগ্রেস রিপোর্ট তৈরি করুন',
+          taskDescription:
+            'একটি আরসিসি ছাদ বা বিম ঢালাইয়ের আগে শাটারিং, ক্লিয়ার কভার, রডের স্পেসিং ও ল্যাপিং যাচাইয়ের একটি বাস্তব সাইট ইন্সপেকশন রিপোর্ট তৈরি করুন।',
+          taskVerificationCriteria:
+            '১. কলাম ও বিমের ল্যাপিং জোন এবং ক্লিয়ার কভার ব্লকের সঠিক মাপ উল্লেখ থাকতে হবে।\n২. কংক্রিট মিক্স রেশিও ও কিউরিং শিডিউল যুক্ত থাকতে হবে।',
+          portfolioOutcome:
+            'স্ট্যান্ডার্ড সাইট কোয়ালিটি কন্ট্রোল (QC) ইন্সপেকশন চেকলিস্ট ও ডেইলি সাইট লগবুক টেমপ্লেট।',
+          steps: [
+            {
+              stepKey: 'drawing-reading-layout',
+              orderIndex: 1,
+              title: 'স্ট্রাকচারাল ড্রয়িং রিডিং ও সাইট লেআউট পদ্ধতি',
+              description:
+                'গ্রিড রেফারেন্স ধরে সুতা ও চুন দিয়ে ফাউন্ডেশন লেআউট এবং অটো লেভেল দিয়ে বেঞ্চমার্ক স্থাপন শিখুন।',
+              estimatedHours: 12,
+              resourceTitle: 'Civil Digital - Site Engineering & Layout',
+              resourceUrl: 'https://civildigital.com/',
+            },
+            {
+              stepKey: 'rcc-shuttering-qc',
+              orderIndex: 2,
+              title: 'শাটারিং, রড বাইন্ডিং ও কংক্রিট কোয়ালিটি কন্ট্রোল',
+              description:
+                'ক্লিয়ার কভার, স্টিরাপ হুক (১৩৫ ডিগ্রি), স্লাম্প টেস্ট, সিলিন্ডার টেস্ট ও কিউরিং তদারকি শিখুন।',
+              estimatedHours: 14,
+              resourceTitle: 'The Constructor - Site Inspection Checklists',
+              resourceUrl: 'https://theconstructor.org/construction/',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      slug: 'mechanical',
+      code: 'MT',
+      name: 'মেকানিক্যাল টেকনোলজি (Mechanical Technology)',
+      description:
+        'ক্যাড-ক্যাম মেশিন ডিজাইন, ইন্ডাস্ট্রিয়াল মেইনটেন্যান্স, এইচভিএসি (HVAC) এবং প্রোডাকশন ইঞ্জিনিয়ারিং পেশার গাইডলাইন।',
+      tracks: [
+        {
+          slug: 'cad-cam-solidworks',
+          title: '৩ডি মেশিন ডিজাইন ও CAD/CAM (SolidWorks & Design)',
+          summary:
+            'মেশিনের পার্টস, মোল্ড, শিট মেটাল ও মেকানিক্যাল অ্যাসেম্বলি ৩ডি মডেলিং এবং সিএনসি ম্যানুফ্যাকচারিং ড্রয়িং তৈরি।',
+          dailyWork:
+            'SolidWorks ও AutoCAD-এ ৩ডি পার্ট মডেলিং, টলারেন্সসহ ২ডি ম্যানুফ্যাকচারিং শিট এবং অ্যাসেম্বলি মোশন যাচাই।',
+          entryRole: 'জুনিয়র মেকানিক্যাল ডিজাইন ইঞ্জিনিয়ার / CAD-CAM অপারেটর',
+          requiredTools: 'SolidWorks, AutoCAD Mechanical, Vernier Caliper, Micrometer',
+          salaryRange: '১৮,০০০ - ৩২,০০০ ৳ / মাস (এন্ট্রি লেভেল)',
+          taskTitle: 'একটি ইন্ডাস্ট্রিয়াল গিয়ারবক্স বা স্ক্রু-জ্যাকের ৩ডি পার্টস ও অ্যাসেম্বলি ড্রয়িং তৈরি করুন',
+          taskDescription:
+            'SolidWorks বা AutoCAD-এ অন্তত ৪টি পার্টস সংবলিত একটি মেকানিক্যাল অ্যাসেম্বলি তৈরি করুন এবং সেকশন ভিউ ও Bill of Materials (BOM) সহ ২ডি ড্রয়িং শিট বের করুন।',
+          taskVerificationCriteria:
+            '১. সকল পার্টসের সঠিক ডাইমেনশন ও টলারেন্স উল্লেখ থাকতে হবে।\n২. অ্যাসেম্বলিতে কোনো পার্ট ইন্টারফেয়ারেন্স থাকা যাবে না।\n৩. এক্সপ্লোডেড ভিউ ও BOM টেবিল PDF শিটে যুক্ত থাকতে হবে।',
+          portfolioOutcome:
+            '৩ডি মেকানিক্যাল অ্যাসেম্বলি রেন্ডার ও ম্যানুফ্যাকচারিং ড্রয়িং পোর্টফোলিও শিট।',
+          steps: [
+            {
+              stepKey: 'engineering-drawing-gdt',
+              orderIndex: 1,
+              title: 'মেকানিক্যাল ড্রয়িং রিডিং, ফিট ও টলারেন্স (GD&T)',
+              description:
+                'অর্থোগ্রাফিক প্রজেকশন, সেকশনাল ভিউ, সারফেস ফিনিশ ও ক্যালিপার/মাইক্রোমিটার পরিমাপ শিখুন।',
+              estimatedHours: 12,
+              resourceTitle: 'MIT OpenCourseWare - Design & Manufacturing',
+              resourceUrl: 'https://ocw.mit.edu/',
+            },
+            {
+              stepKey: 'solidworks-3d-assembly',
+              orderIndex: 2,
+              title: 'SolidWorks ৩ডি পার্ট মডেলিং ও অ্যাসেম্বলি ডিজাইন',
+              description:
+                'স্কেচ কনস্ট্রেইন্ট, এক্সট্রুড, রিভলভ, মেটস এবং ২ডি প্রোডাকশন ড্রয়িং শিট জেনারেশন শিখুন।',
+              estimatedHours: 18,
+              resourceTitle: 'SolidWorks Official Tutorials & MySolidWorks',
+              resourceUrl: 'https://my.solidworks.com/',
+            },
+          ],
+        },
+        {
+          slug: 'hvac-industrial-maintenance',
+          title: 'ইন্ডাস্ট্রিয়াল মেইনটেন্যান্স ও HVAC সিস্টেম',
+          summary:
+            'ফ্যাক্টরি বয়লার, কম্প্রেসর, পাম্প, হাইড্রোলিক/নিউম্যাটিক সিস্টেম এবং সেন্ট্রাল এয়ার কন্ডিশনিং (HVAC) রক্ষণাবেক্ষণ।',
+          dailyWork:
+            'প্রিভেন্টিভ মেইনটেন্যান্স চেকলিস্ট বাস্তবায়ন, বিয়ারিং-সিল পরিবর্তন, চিলার/বয়লার প্রেসার মনিটরিং ও ব্রেকডাউন মেরামত।',
+          entryRole: 'অ্যাসিস্ট্যান্ট মেইনটেন্যান্স ইঞ্জিনিয়ার / HVAC ইঞ্জিনিয়ার',
+          requiredTools: 'Pressure Gauge, Tachometer, Alignment Tool, Pneumatic/Hydraulic Kit',
+          salaryRange: '১৭,০০০ - ৩০,০০০ ৳ / মাস (এন্ট্রি লেভেল)',
+          taskTitle: 'একটি সেন্ট্রিফিউগাল পাম্প ও এয়ার কম্প্রেসরের মাসিক প্রিভেন্টিভ মেইনটেন্যান্স শিডিউল তৈরি করুন',
+          taskDescription:
+            'ফ্যাক্টরির ইউটিলিটি সেকশনের পাম্প ও কম্প্রেসরের লুব্রিকেশন, ভাইব্রেশন, অ্যালাইনমেন্ট এবং সেফটি ভালভ যাচাইয়ের একটি পূর্ণাঙ্গ মেইনটেন্যান্স প্ল্যান ও ফল্ট ডায়াগনসিস চার্ট তৈরি করুন।',
+          taskVerificationCriteria:
+            '১. দৈনিক, সাপ্তাহিক ও মাসিক চেকপয়েন্টগুলো আলাদাভাবে তালিকাবদ্ধ থাকতে হবে।\n২. কমন ৩টি যান্ত্রিক ত্রুটি ও তার তাৎক্ষণিক সমাধান উল্লেখ থাকতে হবে।',
+          portfolioOutcome:
+            'ইন্ডাস্ট্রিয়াল ইউটিলিটি প্রিভেন্টিভ মেইনটেন্যান্স (PM) শিট ও ট্রাবলশুটিং গাইড।',
+          steps: [
+            {
+              stepKey: 'pumps-compressors-boilers',
+              orderIndex: 1,
+              title: 'পাম্প, কম্প্রেসর, বয়লার ও ইউটিলিটি মেশিনারি',
+              description:
+                'ক্যাভিটেশন রোধ, শ্যাফট অ্যালাইনমেন্ট, বিয়ারিং লুব্রিকেশন ও বয়লার সেফটি মাউন্টিংস পরিচালনা শিখুন।',
+              estimatedHours: 14,
+              resourceTitle: 'Engineering ToolBox - Mechanical Systems',
+              resourceUrl: 'https://www.engineeringtoolbox.com/',
+            },
+            {
+              stepKey: 'hvac-chiller-ducting',
+              orderIndex: 2,
+              title: 'সেন্ট্রাল HVAC, চিলার ও ডাক্টিং মেইনটেন্যান্স',
+              description:
+                'রেফ্রিজারেশন সাইকেল, AHU, FCU, কুলিং টাওয়ার ও হিট লোড ক্যালকুলেশনের মূলনীতি আয়ত্ত করুন।',
+              estimatedHours: 14,
+              resourceTitle: 'The Engineering Mindset - HVAC & Chiller Basics',
+              resourceUrl: 'https://theengineeringmindset.com/',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      slug: 'electronics',
+      code: 'ENT',
+      name: 'ইলেকট্রনিক্স টেকনোলজি (Electronics Technology)',
+      description:
+        'এমবেডেড সিস্টেম, আইওটি (IoT), মাইক্রোকন্ট্রোলার প্রোগ্রামিং এবং পিসিবি ডিজাইন ও ইন্ডাস্ট্রিয়াল ইলেকট্রনিক্স মেরামত গাইডলাইন।',
+      tracks: [
+        {
+          slug: 'embedded-systems-iot',
+          title: 'এমবেডেড সিস্টেম ও IoT ডেভেলপমেন্ট (Embedded & IoT)',
+          summary:
+            'মাইক্রোকন্ট্রোলার (Arduino, ESP32, STM32), সেন্সর, অ্যাকচুয়েটর ও সি/সি++ প্রোগ্রামিং দিয়ে স্মার্ট ডিভাইস তৈরি।',
+          dailyWork:
+            'ফার্মওয়্যার কোডিং, সেন্সর ডাটা রিডিং, সিরিয়াল কমিউনিকেশন (I2C/SPI/UART) ও প্রোটোটাইপ সার্কিট টেস্টিং।',
+          entryRole: 'জুনিয়র এমবেডেড সিস্টেম ইঞ্জিনিয়ার / R&D টেকনিশিয়ান',
+          requiredTools: 'Arduino IDE, ESP32, Proteus, Oscilloscope, Logic Analyzer, C/C++',
+          salaryRange: '১৮,০০০ - ৩৪,০০০ ৳ / মাস (এন্ট্রি লেভেল)',
+          taskTitle: 'ESP32 দিয়ে তাপমাত্রা ও গ্যাস লিকেজ অ্যালার্ট সিস্টেম তৈরি ও সিমুলেশন করুন',
+          taskDescription:
+            'সেন্সর থেকে রিয়েল-টাইম ডাটা পড়ে ডিসপ্লেতে দেখানো এবং বিপদসীমা অতিক্রম করলে বাজার ও ওয়েব ড্যাশবোর্ডে সংকেত পাঠানোর একটি ওয়ার্কিং প্রোটোটাইপ বা Proteus সিমুলেশন তৈরি করুন।',
+          taskVerificationCriteria:
+            '১. সেন্সর ক্যালিব্রেশন ও থ্রেশহোল্ড লজিক সঠিকভাবে কাজ করতে হবে।\n২. সার্কিট স্কিম্যাটিক ডায়াগ্রাম ও ক্লিন C/C++ সোর্স কোড গিটহাবে থাকতে হবে।',
+          portfolioOutcome:
+            'একটি ওয়ার্কিং IoT প্রোটোটাইপ/সিমুলেশন ভিডিও, সার্কিট স্কিম্যাটিক ও ফার্মওয়্যার রিপোজিটরি।',
+          steps: [
+            {
+              stepKey: 'embedded-c-microcontroller',
+              orderIndex: 1,
+              title: 'Embedded C ও মাইক্রোকন্ট্রোলার ইন্টারফেসিং',
+              description:
+                'GPIO, ADC, PWM, টাইমার ইন্টারাপ্ট এবং এলসিডি/সেন্সর ইন্টারফেসিং হাতে-কলমে শিখুন।',
+              estimatedHours: 16,
+              resourceTitle: 'Random Nerd Tutorials - ESP32 & Arduino Projects',
+              resourceUrl: 'https://randomnerdtutorials.com/',
+            },
+            {
+              stepKey: 'iot-protocols-dashboard',
+              orderIndex: 2,
+              title: 'IoT প্রোটোকল (MQTT/HTTP) ও ক্লাউড ড্যাশবোর্ড',
+              description:
+                'ESP32 ওয়াইফাই মডিউল দিয়ে সার্ভারে ডাটা পাঠানো এবং রিমোট রিলে কন্ট্রোল প্র্যাকটিস করুন।',
+              estimatedHours: 14,
+              resourceTitle: 'Espressif ESP-IDF & IoT Documentation',
+              resourceUrl: 'https://docs.espressif.com/',
+            },
+          ],
+        },
+        {
+          slug: 'pcb-design-hardware',
+          title: 'পিসিবি ডিজাইন ও ইন্ডাস্ট্রিয়াল সার্কিট রিপেয়ারিং (PCB & Hardware)',
+          summary:
+            'KiCad/EasyEDA দিয়ে প্রফেশনাল পিসিবি বোর্ড ডিজাইন, এসএমডি সোল্ডারিং এবং পাওয়ার সাপ্লাই/ইনভার্টার সার্কিট ট্রাবলশুটিং।',
+          dailyWork:
+            'স্কিম্যাটিক ক্যাপচার, মাল্টি-লেয়ার পিসিবি রাউটিং, Gerber ফাইল তৈরি এবং অসিলোস্কোপ/মাল্টিমিটার দিয়ে বোর্ড টেস্ট।',
+          entryRole: 'পিসিবি ডিজাইন ইঞ্জিনিয়ার / হার্ডওয়্যার সার্ভিস ইঞ্জিনিয়ার',
+          requiredTools: 'KiCad, EasyEDA, Soldering Station, Digital Oscilloscope, Multimeter',
+          salaryRange: '১৬,০০০ - ৩০,০০০ ৳ / মাস (এন্ট্রি লেভেল)',
+          taskTitle: 'একটি ১২ ভোল্ট ডুয়াল রেগুলেটেড পাওয়ার সাপ্লাইয়ের স্কিম্যাটিক ও পিসিবি লেআউট তৈরি করুন',
+          taskDescription:
+            'KiCad বা EasyEDA ব্যবহার করে ট্রান্সফরমার, ব্রিজ রেকটিফায়ার, ফিল্টার ক্যাপাসিটর ও ভোল্টেজ রেগুলেটর আইসি দিয়ে একটি সিঙ্গেল-লেয়ার পিসিবি বোর্ড ডিজাইন করুন।',
+          taskVerificationCriteria:
+            '১. Design Rule Check (DRC)-এ কোনো এরর বা শর্ট সার্কিট থাকা যাবে না।\n২. পাওয়ার ট্র্যাকের প্রস্থ কারেন্ট অনুযায়ী সঠিক হতে হবে এবং ৩ডি ভিউ ও Gerber ফাইল প্রস্তুত থাকতে হবে।',
+          portfolioOutcome:
+            'উৎপাদন-উপযোগী Gerber ফাইল, ৩ডি পিসিবি রেন্ডার ও Bill of Materials (BOM)।',
+          steps: [
+            {
+              stepKey: 'analog-power-electronics',
+              orderIndex: 1,
+              title: 'পাওয়ার ইলেকট্রনিক্স, MOSFET, IGBT ও SMPS বিশ্লেষণ',
+              description:
+                'রেকটিফায়ার, বাক/বুস্ট কনভার্টার, অপ-অ্যাম্প ও সুইচিং পাওয়ার সাপ্লাই সার্কিট ডায়াগনসিস শিখুন।',
+              estimatedHours: 14,
+              resourceTitle: 'All About Circuits - Power & Analog Electronics',
+              resourceUrl: 'https://www.allaboutcircuits.com/textbook/',
+            },
+            {
+              stepKey: 'kicad-pcb-layout',
+              orderIndex: 2,
+              title: 'KiCad স্কিম্যাটিক ডিজাইন, ফুটপ্রিন্ট ও পিসিবি রাউটিং',
+              description:
+                'কম্পোনেন্ট প্লেসমেন্ট, কপার পোর (Ground Plane), DRC চেক ও Gerber এক্সপোর্ট শিখুন।',
+              estimatedHours: 16,
+              resourceTitle: 'KiCad Official Getting Started Guide',
+              resourceUrl: 'https://docs.kicad.org/',
+            },
+          ],
+        },
+      ],
+    },
+  ];
+
+  for (const deptData of additionalDepartments) {
+    const dept = await prisma.department.upsert({
+      where: { slug: deptData.slug },
+      update: {
+        name: deptData.name,
+        code: deptData.code,
+        description: deptData.description,
+        isPublished: true,
+        launchedAt: new Date(),
+      },
+      create: {
+        slug: deptData.slug,
+        code: deptData.code,
+        name: deptData.name,
+        description: deptData.description,
+        isPublished: true,
+        launchedAt: new Date(),
+      },
+    });
+
+    await prisma.membership.upsert({
+      where: {
+        userId_departmentId_role: {
+          userId: deptAdmin.id,
+          departmentId: dept.id,
+          role: DepartmentRole.DEPARTMENT_ADMIN,
+        },
+      },
+      update: {},
+      create: {
+        userId: deptAdmin.id,
+        departmentId: dept.id,
+        role: DepartmentRole.DEPARTMENT_ADMIN,
+        expertise: `${deptData.code} Curriculum & Editorial Review`,
+      },
+    });
+
+    await prisma.membership.upsert({
+      where: {
+        userId_departmentId_role: {
+          userId: mentor.id,
+          departmentId: dept.id,
+          role: DepartmentRole.MENTOR,
+        },
+      },
+      update: {},
+      create: {
+        userId: mentor.id,
+        departmentId: dept.id,
+        role: DepartmentRole.MENTOR,
+        expertise: `${deptData.code} Practical Labs & Industry Guidance`,
+      },
+    });
+
+    for (const tInfo of deptData.tracks) {
+      const trk = await prisma.track.upsert({
+        where: { slug: tInfo.slug },
+        update: {
+          title: tInfo.title,
+          summary: tInfo.summary,
+          dailyWork: tInfo.dailyWork,
+          entryRole: tInfo.entryRole,
+          requiredTools: tInfo.requiredTools,
+          salaryRange: tInfo.salaryRange,
+          isPublished: true,
+          departmentId: dept.id,
+        },
+        create: {
+          slug: tInfo.slug,
+          title: tInfo.title,
+          summary: tInfo.summary,
+          dailyWork: tInfo.dailyWork,
+          entryRole: tInfo.entryRole,
+          requiredTools: tInfo.requiredTools,
+          salaryRange: tInfo.salaryRange,
+          isPublished: true,
+          departmentId: dept.id,
+        },
+      });
+
+      for (const st of tInfo.steps) {
+        await prisma.trackStep.upsert({
+          where: {
+            trackId_stepKey: {
+              trackId: trk.id,
+              stepKey: st.stepKey,
+            },
+          },
+          update: {
+            orderIndex: st.orderIndex,
+            title: st.title,
+            description: st.description,
+            estimatedHours: st.estimatedHours,
+            resourceTitle: st.resourceTitle,
+            resourceUrl: st.resourceUrl,
+            isPublished: true,
+          },
+          create: {
+            trackId: trk.id,
+            stepKey: st.stepKey,
+            orderIndex: st.orderIndex,
+            title: st.title,
+            description: st.description,
+            estimatedHours: st.estimatedHours,
+            resourceTitle: st.resourceTitle,
+            resourceUrl: st.resourceUrl,
+            isPublished: true,
+          },
+        });
+      }
+
+      const existingRev = await prisma.guideRevision.findFirst({
+        where: { trackId: trk.id, version: 1 },
+      });
+
+      let revId = existingRev?.id;
+      if (!existingRev) {
+        const createdRev = await prisma.guideRevision.create({
+          data: {
+            trackId: trk.id,
+            version: 1,
+            status: RevisionStatus.PUBLISHED,
+            title: tInfo.title,
+            summary: tInfo.summary,
+            taskTitle: tInfo.taskTitle,
+            taskDescription: tInfo.taskDescription,
+            taskVerificationCriteria: tInfo.taskVerificationCriteria,
+            portfolioOutcome: tInfo.portfolioOutcome,
+            authorId: mentor.id,
+            reviewerId: deptAdmin.id,
+            reviewNotes: 'যাচাইকৃত ও অনুমোদিত ডিপার্টমেন্ট গাইডলাইন।',
+            publishedAt: new Date(),
+            revisionSteps: {
+              create: tInfo.steps.map((s) => ({
+                stepKey: s.stepKey,
+                orderIndex: s.orderIndex,
+                title: s.title,
+                description: s.description,
+                resourceTitle: s.resourceTitle,
+                resourceUrl: s.resourceUrl,
+              })),
+            },
+          },
+        });
+        revId = createdRev.id;
+      }
+
+      if (revId) {
+        await prisma.track.update({
+          where: { id: trk.id },
+          data: { publishedRevisionId: revId },
+        });
+      }
+    }
+
+    console.log(`✓ Department & Tracks ready: ${dept.name}`);
+  }
+
   console.log('--- Idempotent Seed Completed Successfully ---');
 }
 
