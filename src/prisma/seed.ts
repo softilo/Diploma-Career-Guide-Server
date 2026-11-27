@@ -102,7 +102,11 @@ async function seed() {
     where: { email: 'student@dcg.local' },
     update: {
       name: 'রাকিবুল হাসান (ডিপ্লোমা ৪র্থ পর্ব)',
-      bio: 'কম্পিউটার টেকনোলজি শিক্ষার্থী, ঢাকা পলিটেকনিক ইনস্টিটিউট।',
+      bio: 'কম্পিউটার টেকনোলজি শিক্ষার্থী, ঢাকা পলিটেকনিক ইনস্টিটিউট। ফ্রন্টএন্ড ও ফুলস্ট্যাক ওয়েব ডেভেলপমেন্টে আগ্রহী।',
+      instituteName: 'ঢাকা পলিটেকনিক ইনস্টিটিউট',
+      semester: '৪র্থ পর্ব',
+      githubUrl: 'https://github.com/rakibul-student',
+      isPortfolioPublic: true,
       globalRole: GlobalRole.STUDENT,
       passwordHash: studentPasswordHash,
       isActive: true,
@@ -110,7 +114,11 @@ async function seed() {
     create: {
       email: 'student@dcg.local',
       name: 'রাকিবুল হাসান (ডিপ্লোমা ৪র্থ পর্ব)',
-      bio: 'কম্পিউটার টেকনোলজি শিক্ষার্থী, ঢাকা পলিটেকনিক ইনস্টিটিউট।',
+      bio: 'কম্পিউটার টেকনোলজি শিক্ষার্থী, ঢাকা পলিটেকনিক ইনস্টিটিউট। ফ্রন্টএন্ড ও ফুলস্ট্যাক ওয়েব ডেভেলপমেন্টে আগ্রহী।',
+      instituteName: 'ঢাকা পলিটেকনিক ইনস্টিটিউট',
+      semester: '৪র্থ পর্ব',
+      githubUrl: 'https://github.com/rakibul-student',
+      isPortfolioPublic: true,
       globalRole: GlobalRole.STUDENT,
       passwordHash: studentPasswordHash,
       isActive: true,
@@ -571,6 +579,51 @@ async function seed() {
       });
 
       console.log('✓ Seeded initial Q&A thread for Computer Web Development');
+    }
+
+    // 6. Seed a V4 Verified & Showcased Student Project Submission
+    const existingSub = await prisma.projectSubmission.findFirst({
+      where: {
+        studentId: student.id,
+        trackId: webTrack.id,
+      },
+    });
+
+    if (!existingSub) {
+      const sub = await prisma.projectSubmission.create({
+        data: {
+          studentId: student.id,
+          departmentId: computerDept.id,
+          trackId: webTrack.id,
+          title: 'ডিপ্লোমা শিক্ষার্থীর রেসপন্সিভ পোর্টফোলিও ও প্রজেক্ট শোকেস সাইট',
+          status: 'APPROVED',
+          currentVersion: 1,
+          isPublicShowcase: true,
+        },
+      });
+
+      const ver = await prisma.submissionVersion.create({
+        data: {
+          submissionId: sub.id,
+          version: 1,
+          projectUrl: 'https://github.com/rakibul-student/diploma-portfolio-v1',
+          demoUrl: 'https://rakibul-diploma-portfolio.vercel.app',
+          notes:
+            'HTML5, Tailwind CSS এবং JavaScript ব্যবহার করে ৩৬০ পিক্সেল মোবাইল ও ডেস্কটপ রেসপন্সিভ পোর্টফোলিও তৈরি করেছি। এতে আমার ৩টি ল্যাব প্রজেক্ট ও শিক্ষাগত তথ্য যুক্ত আছে।',
+        },
+      });
+
+      await prisma.submissionFeedback.create({
+        data: {
+          submissionId: sub.id,
+          versionId: ver.id,
+          reviewerId: mentor.id,
+          decision: 'APPROVED',
+          body: 'চমৎকার কাজ! মোবাইল ও ডেস্কটপ উভয় ভিউতেই লেআউট অত্যন্ত পরিষ্কার এবং সিমান্টিক ট্যাগগুলোর সঠিক ব্যবহার করা হয়েছে। এটি ইন্ডাস্ট্রিয়াল অ্যাটাচমেন্ট ও এন্ট্রি রোলের সিভিতে যুক্ত করার জন্য সম্পূর্ণ প্রস্তুত।',
+        },
+      });
+
+      console.log('✓ Seeded V4 verified public showcase project for student');
     }
   }
 

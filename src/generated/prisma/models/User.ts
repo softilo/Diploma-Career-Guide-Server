@@ -32,6 +32,10 @@ export type UserMinAggregateOutputType = {
   globalRole: $Enums.GlobalRole | null
   avatarUrl: string | null
   bio: string | null
+  instituteName: string | null
+  semester: string | null
+  githubUrl: string | null
+  isPortfolioPublic: boolean | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -45,6 +49,10 @@ export type UserMaxAggregateOutputType = {
   globalRole: $Enums.GlobalRole | null
   avatarUrl: string | null
   bio: string | null
+  instituteName: string | null
+  semester: string | null
+  githubUrl: string | null
+  isPortfolioPublic: boolean | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -58,6 +66,10 @@ export type UserCountAggregateOutputType = {
   globalRole: number
   avatarUrl: number
   bio: number
+  instituteName: number
+  semester: number
+  githubUrl: number
+  isPortfolioPublic: number
   isActive: number
   createdAt: number
   updatedAt: number
@@ -73,6 +85,10 @@ export type UserMinAggregateInputType = {
   globalRole?: true
   avatarUrl?: true
   bio?: true
+  instituteName?: true
+  semester?: true
+  githubUrl?: true
+  isPortfolioPublic?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -86,6 +102,10 @@ export type UserMaxAggregateInputType = {
   globalRole?: true
   avatarUrl?: true
   bio?: true
+  instituteName?: true
+  semester?: true
+  githubUrl?: true
+  isPortfolioPublic?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -99,6 +119,10 @@ export type UserCountAggregateInputType = {
   globalRole?: true
   avatarUrl?: true
   bio?: true
+  instituteName?: true
+  semester?: true
+  githubUrl?: true
+  isPortfolioPublic?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -185,6 +209,10 @@ export type UserGroupByOutputType = {
   globalRole: $Enums.GlobalRole
   avatarUrl: string | null
   bio: string | null
+  instituteName: string | null
+  semester: string | null
+  githubUrl: string | null
+  isPortfolioPublic: boolean
   isActive: boolean
   createdAt: Date
   updatedAt: Date
@@ -219,6 +247,10 @@ export type UserWhereInput = {
   globalRole?: Prisma.EnumGlobalRoleFilter<"User"> | $Enums.GlobalRole
   avatarUrl?: Prisma.StringNullableFilter<"User"> | string | null
   bio?: Prisma.StringNullableFilter<"User"> | string | null
+  instituteName?: Prisma.StringNullableFilter<"User"> | string | null
+  semester?: Prisma.StringNullableFilter<"User"> | string | null
+  githubUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  isPortfolioPublic?: Prisma.BoolFilter<"User"> | boolean
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -251,6 +283,10 @@ export type UserOrderByWithRelationInput = {
   globalRole?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  instituteName?: Prisma.SortOrderInput | Prisma.SortOrder
+  semester?: Prisma.SortOrderInput | Prisma.SortOrder
+  githubUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  isPortfolioPublic?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -286,6 +322,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   globalRole?: Prisma.EnumGlobalRoleFilter<"User"> | $Enums.GlobalRole
   avatarUrl?: Prisma.StringNullableFilter<"User"> | string | null
   bio?: Prisma.StringNullableFilter<"User"> | string | null
+  instituteName?: Prisma.StringNullableFilter<"User"> | string | null
+  semester?: Prisma.StringNullableFilter<"User"> | string | null
+  githubUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  isPortfolioPublic?: Prisma.BoolFilter<"User"> | boolean
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -318,6 +358,10 @@ export type UserOrderByWithAggregationInput = {
   globalRole?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  instituteName?: Prisma.SortOrderInput | Prisma.SortOrder
+  semester?: Prisma.SortOrderInput | Prisma.SortOrder
+  githubUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  isPortfolioPublic?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -337,6 +381,10 @@ export type UserScalarWhereWithAggregatesInput = {
   globalRole?: Prisma.EnumGlobalRoleWithAggregatesFilter<"User"> | $Enums.GlobalRole
   avatarUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   bio?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  instituteName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  semester?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  githubUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  isPortfolioPublic?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -350,6 +398,10 @@ export type UserCreateInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -382,6 +434,10 @@ export type UserUncheckedCreateInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -414,6 +470,10 @@ export type UserUpdateInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -446,6 +506,10 @@ export type UserUncheckedUpdateInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -478,6 +542,10 @@ export type UserCreateManyInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -491,6 +559,10 @@ export type UserUpdateManyMutationInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -504,6 +576,10 @@ export type UserUncheckedUpdateManyInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -517,6 +593,10 @@ export type UserCountOrderByAggregateInput = {
   globalRole?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
   bio?: Prisma.SortOrder
+  instituteName?: Prisma.SortOrder
+  semester?: Prisma.SortOrder
+  githubUrl?: Prisma.SortOrder
+  isPortfolioPublic?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -530,6 +610,10 @@ export type UserMaxOrderByAggregateInput = {
   globalRole?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
   bio?: Prisma.SortOrder
+  instituteName?: Prisma.SortOrder
+  semester?: Prisma.SortOrder
+  githubUrl?: Prisma.SortOrder
+  isPortfolioPublic?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -543,6 +627,10 @@ export type UserMinOrderByAggregateInput = {
   globalRole?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
   bio?: Prisma.SortOrder
+  instituteName?: Prisma.SortOrder
+  semester?: Prisma.SortOrder
+  githubUrl?: Prisma.SortOrder
+  isPortfolioPublic?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -862,6 +950,10 @@ export type UserCreateWithoutSessionsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -893,6 +985,10 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -940,6 +1036,10 @@ export type UserUpdateWithoutSessionsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -971,6 +1071,10 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1002,6 +1106,10 @@ export type UserCreateWithoutMembershipsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1033,6 +1141,10 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1080,6 +1192,10 @@ export type UserUpdateWithoutMembershipsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1111,6 +1227,10 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1142,6 +1262,10 @@ export type UserCreateWithoutAuthoredRevisionsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1173,6 +1297,10 @@ export type UserUncheckedCreateWithoutAuthoredRevisionsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1209,6 +1337,10 @@ export type UserCreateWithoutReviewedRevisionsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1240,6 +1372,10 @@ export type UserUncheckedCreateWithoutReviewedRevisionsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1287,6 +1423,10 @@ export type UserUpdateWithoutAuthoredRevisionsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1318,6 +1458,10 @@ export type UserUncheckedUpdateWithoutAuthoredRevisionsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1360,6 +1504,10 @@ export type UserUpdateWithoutReviewedRevisionsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1391,6 +1539,10 @@ export type UserUncheckedUpdateWithoutReviewedRevisionsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1422,6 +1574,10 @@ export type UserCreateWithoutQuestionsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1453,6 +1609,10 @@ export type UserUncheckedCreateWithoutQuestionsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1489,6 +1649,10 @@ export type UserCreateWithoutAssignedQuestionsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1520,6 +1684,10 @@ export type UserUncheckedCreateWithoutAssignedQuestionsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1567,6 +1735,10 @@ export type UserUpdateWithoutQuestionsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1598,6 +1770,10 @@ export type UserUncheckedUpdateWithoutQuestionsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1640,6 +1816,10 @@ export type UserUpdateWithoutAssignedQuestionsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1671,6 +1851,10 @@ export type UserUncheckedUpdateWithoutAssignedQuestionsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1702,6 +1886,10 @@ export type UserCreateWithoutAnswersInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1733,6 +1921,10 @@ export type UserUncheckedCreateWithoutAnswersInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1780,6 +1972,10 @@ export type UserUpdateWithoutAnswersInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1811,6 +2007,10 @@ export type UserUncheckedUpdateWithoutAnswersInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1842,6 +2042,10 @@ export type UserCreateWithoutPlanProgressesInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1873,6 +2077,10 @@ export type UserUncheckedCreateWithoutPlanProgressesInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1920,6 +2128,10 @@ export type UserUpdateWithoutPlanProgressesInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1951,6 +2163,10 @@ export type UserUncheckedUpdateWithoutPlanProgressesInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1982,6 +2198,10 @@ export type UserCreateWithoutMentorApplicationsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2013,6 +2233,10 @@ export type UserUncheckedCreateWithoutMentorApplicationsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2049,6 +2273,10 @@ export type UserCreateWithoutReviewedApplicationsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2080,6 +2308,10 @@ export type UserUncheckedCreateWithoutReviewedApplicationsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2127,6 +2359,10 @@ export type UserUpdateWithoutMentorApplicationsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2158,6 +2394,10 @@ export type UserUncheckedUpdateWithoutMentorApplicationsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2200,6 +2440,10 @@ export type UserUpdateWithoutReviewedApplicationsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2231,6 +2475,10 @@ export type UserUncheckedUpdateWithoutReviewedApplicationsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2262,6 +2510,10 @@ export type UserCreateWithoutProjectSubmissionsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2293,6 +2545,10 @@ export type UserUncheckedCreateWithoutProjectSubmissionsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2340,6 +2596,10 @@ export type UserUpdateWithoutProjectSubmissionsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2371,6 +2631,10 @@ export type UserUncheckedUpdateWithoutProjectSubmissionsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2402,6 +2666,10 @@ export type UserCreateWithoutSubmissionFeedbacksInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2433,6 +2701,10 @@ export type UserUncheckedCreateWithoutSubmissionFeedbacksInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2480,6 +2752,10 @@ export type UserUpdateWithoutSubmissionFeedbacksInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2511,6 +2787,10 @@ export type UserUncheckedUpdateWithoutSubmissionFeedbacksInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2542,6 +2822,10 @@ export type UserCreateWithoutNotificationsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2573,6 +2857,10 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2620,6 +2908,10 @@ export type UserUpdateWithoutNotificationsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2651,6 +2943,10 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2682,6 +2978,10 @@ export type UserCreateWithoutSubmittedReportsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2713,6 +3013,10 @@ export type UserUncheckedCreateWithoutSubmittedReportsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2749,6 +3053,10 @@ export type UserCreateWithoutResolvedReportsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2780,6 +3088,10 @@ export type UserUncheckedCreateWithoutResolvedReportsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2827,6 +3139,10 @@ export type UserUpdateWithoutSubmittedReportsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2858,6 +3174,10 @@ export type UserUncheckedUpdateWithoutSubmittedReportsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2900,6 +3220,10 @@ export type UserUpdateWithoutResolvedReportsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2931,6 +3255,10 @@ export type UserUncheckedUpdateWithoutResolvedReportsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2962,6 +3290,10 @@ export type UserCreateWithoutModerationLogsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2993,6 +3325,10 @@ export type UserUncheckedCreateWithoutModerationLogsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3040,6 +3376,10 @@ export type UserUpdateWithoutModerationLogsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3071,6 +3411,10 @@ export type UserUncheckedUpdateWithoutModerationLogsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3102,6 +3446,10 @@ export type UserCreateWithoutCreatedEscalationsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3133,6 +3481,10 @@ export type UserUncheckedCreateWithoutCreatedEscalationsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3169,6 +3521,10 @@ export type UserCreateWithoutHandledEscalationsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3200,6 +3556,10 @@ export type UserUncheckedCreateWithoutHandledEscalationsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3247,6 +3607,10 @@ export type UserUpdateWithoutCreatedEscalationsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3278,6 +3642,10 @@ export type UserUncheckedUpdateWithoutCreatedEscalationsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3320,6 +3688,10 @@ export type UserUpdateWithoutHandledEscalationsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3351,6 +3723,10 @@ export type UserUncheckedUpdateWithoutHandledEscalationsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3382,6 +3758,10 @@ export type UserCreateWithoutEscalationAuditLogsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3413,6 +3793,10 @@ export type UserUncheckedCreateWithoutEscalationAuditLogsInput = {
   globalRole?: $Enums.GlobalRole
   avatarUrl?: string | null
   bio?: string | null
+  instituteName?: string | null
+  semester?: string | null
+  githubUrl?: string | null
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3460,6 +3844,10 @@ export type UserUpdateWithoutEscalationAuditLogsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3491,6 +3879,10 @@ export type UserUncheckedUpdateWithoutEscalationAuditLogsInput = {
   globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instituteName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPortfolioPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3715,6 +4107,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   globalRole?: boolean
   avatarUrl?: boolean
   bio?: boolean
+  instituteName?: boolean
+  semester?: boolean
+  githubUrl?: boolean
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -3748,6 +4144,10 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   globalRole?: boolean
   avatarUrl?: boolean
   bio?: boolean
+  instituteName?: boolean
+  semester?: boolean
+  githubUrl?: boolean
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -3761,6 +4161,10 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   globalRole?: boolean
   avatarUrl?: boolean
   bio?: boolean
+  instituteName?: boolean
+  semester?: boolean
+  githubUrl?: boolean
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -3774,12 +4178,16 @@ export type UserSelectScalar = {
   globalRole?: boolean
   avatarUrl?: boolean
   bio?: boolean
+  instituteName?: boolean
+  semester?: boolean
+  githubUrl?: boolean
+  isPortfolioPublic?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "passwordHash" | "globalRole" | "avatarUrl" | "bio" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "passwordHash" | "globalRole" | "avatarUrl" | "bio" | "instituteName" | "semester" | "githubUrl" | "isPortfolioPublic" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
@@ -3836,6 +4244,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     globalRole: $Enums.GlobalRole
     avatarUrl: string | null
     bio: string | null
+    instituteName: string | null
+    semester: string | null
+    githubUrl: string | null
+    isPortfolioPublic: boolean
     isActive: boolean
     createdAt: Date
     updatedAt: Date
@@ -4288,6 +4700,10 @@ export interface UserFieldRefs {
   readonly globalRole: Prisma.FieldRef<"User", 'GlobalRole'>
   readonly avatarUrl: Prisma.FieldRef<"User", 'String'>
   readonly bio: Prisma.FieldRef<"User", 'String'>
+  readonly instituteName: Prisma.FieldRef<"User", 'String'>
+  readonly semester: Prisma.FieldRef<"User", 'String'>
+  readonly githubUrl: Prisma.FieldRef<"User", 'String'>
+  readonly isPortfolioPublic: Prisma.FieldRef<"User", 'Boolean'>
   readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>

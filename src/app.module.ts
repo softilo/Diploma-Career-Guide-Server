@@ -11,6 +11,7 @@ import { StaffModule } from './modules/staff/staff.module.js';
 import { NotificationsModule } from './modules/notifications/notifications.module.js';
 import { MentorshipModule } from './modules/mentorship/mentorship.module.js';
 import { SearchModule } from './modules/search/search.module.js';
+import { PortfolioModule } from './modules/portfolio/portfolio.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 
@@ -39,6 +40,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     NotificationsModule,
     MentorshipModule,
     SearchModule,
+    PortfolioModule,
   ],
   controllers: [AppController],
   providers: [AppService],

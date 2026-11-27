@@ -39,8 +39,10 @@ export type ProjectSubmissionMinAggregateOutputType = {
   studentId: string | null
   departmentId: string | null
   trackId: string | null
+  title: string | null
   status: $Enums.SubmissionStatus | null
   currentVersion: number | null
+  isPublicShowcase: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,8 +52,10 @@ export type ProjectSubmissionMaxAggregateOutputType = {
   studentId: string | null
   departmentId: string | null
   trackId: string | null
+  title: string | null
   status: $Enums.SubmissionStatus | null
   currentVersion: number | null
+  isPublicShowcase: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -61,8 +65,10 @@ export type ProjectSubmissionCountAggregateOutputType = {
   studentId: number
   departmentId: number
   trackId: number
+  title: number
   status: number
   currentVersion: number
+  isPublicShowcase: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -82,8 +88,10 @@ export type ProjectSubmissionMinAggregateInputType = {
   studentId?: true
   departmentId?: true
   trackId?: true
+  title?: true
   status?: true
   currentVersion?: true
+  isPublicShowcase?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -93,8 +101,10 @@ export type ProjectSubmissionMaxAggregateInputType = {
   studentId?: true
   departmentId?: true
   trackId?: true
+  title?: true
   status?: true
   currentVersion?: true
+  isPublicShowcase?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -104,8 +114,10 @@ export type ProjectSubmissionCountAggregateInputType = {
   studentId?: true
   departmentId?: true
   trackId?: true
+  title?: true
   status?: true
   currentVersion?: true
+  isPublicShowcase?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -202,8 +214,10 @@ export type ProjectSubmissionGroupByOutputType = {
   studentId: string
   departmentId: string
   trackId: string
+  title: string | null
   status: $Enums.SubmissionStatus
   currentVersion: number
+  isPublicShowcase: boolean
   createdAt: Date
   updatedAt: Date
   _count: ProjectSubmissionCountAggregateOutputType | null
@@ -236,8 +250,10 @@ export type ProjectSubmissionWhereInput = {
   studentId?: Prisma.UuidFilter<"ProjectSubmission"> | string
   departmentId?: Prisma.UuidFilter<"ProjectSubmission"> | string
   trackId?: Prisma.UuidFilter<"ProjectSubmission"> | string
+  title?: Prisma.StringNullableFilter<"ProjectSubmission"> | string | null
   status?: Prisma.EnumSubmissionStatusFilter<"ProjectSubmission"> | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFilter<"ProjectSubmission"> | number
+  isPublicShowcase?: Prisma.BoolFilter<"ProjectSubmission"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ProjectSubmission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectSubmission"> | Date | string
   student?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -252,8 +268,10 @@ export type ProjectSubmissionOrderByWithRelationInput = {
   studentId?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   trackId?: Prisma.SortOrder
+  title?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   currentVersion?: Prisma.SortOrder
+  isPublicShowcase?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   student?: Prisma.UserOrderByWithRelationInput
@@ -271,8 +289,10 @@ export type ProjectSubmissionWhereUniqueInput = Prisma.AtLeast<{
   studentId?: Prisma.UuidFilter<"ProjectSubmission"> | string
   departmentId?: Prisma.UuidFilter<"ProjectSubmission"> | string
   trackId?: Prisma.UuidFilter<"ProjectSubmission"> | string
+  title?: Prisma.StringNullableFilter<"ProjectSubmission"> | string | null
   status?: Prisma.EnumSubmissionStatusFilter<"ProjectSubmission"> | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFilter<"ProjectSubmission"> | number
+  isPublicShowcase?: Prisma.BoolFilter<"ProjectSubmission"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ProjectSubmission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectSubmission"> | Date | string
   student?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -287,8 +307,10 @@ export type ProjectSubmissionOrderByWithAggregationInput = {
   studentId?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   trackId?: Prisma.SortOrder
+  title?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   currentVersion?: Prisma.SortOrder
+  isPublicShowcase?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProjectSubmissionCountOrderByAggregateInput
@@ -306,16 +328,20 @@ export type ProjectSubmissionScalarWhereWithAggregatesInput = {
   studentId?: Prisma.UuidWithAggregatesFilter<"ProjectSubmission"> | string
   departmentId?: Prisma.UuidWithAggregatesFilter<"ProjectSubmission"> | string
   trackId?: Prisma.UuidWithAggregatesFilter<"ProjectSubmission"> | string
+  title?: Prisma.StringNullableWithAggregatesFilter<"ProjectSubmission"> | string | null
   status?: Prisma.EnumSubmissionStatusWithAggregatesFilter<"ProjectSubmission"> | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntWithAggregatesFilter<"ProjectSubmission"> | number
+  isPublicShowcase?: Prisma.BoolWithAggregatesFilter<"ProjectSubmission"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ProjectSubmission"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ProjectSubmission"> | Date | string
 }
 
 export type ProjectSubmissionCreateInput = {
   id?: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   student: Prisma.UserCreateNestedOneWithoutProjectSubmissionsInput
@@ -330,8 +356,10 @@ export type ProjectSubmissionUncheckedCreateInput = {
   studentId: string
   departmentId: string
   trackId: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   versions?: Prisma.SubmissionVersionUncheckedCreateNestedManyWithoutSubmissionInput
@@ -340,8 +368,10 @@ export type ProjectSubmissionUncheckedCreateInput = {
 
 export type ProjectSubmissionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   student?: Prisma.UserUpdateOneRequiredWithoutProjectSubmissionsNestedInput
@@ -356,8 +386,10 @@ export type ProjectSubmissionUncheckedUpdateInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.StringFieldUpdateOperationsInput | string
   trackId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   versions?: Prisma.SubmissionVersionUncheckedUpdateManyWithoutSubmissionNestedInput
@@ -369,16 +401,20 @@ export type ProjectSubmissionCreateManyInput = {
   studentId: string
   departmentId: string
   trackId: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ProjectSubmissionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -388,8 +424,10 @@ export type ProjectSubmissionUncheckedUpdateManyInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.StringFieldUpdateOperationsInput | string
   trackId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -409,8 +447,10 @@ export type ProjectSubmissionCountOrderByAggregateInput = {
   studentId?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   trackId?: Prisma.SortOrder
+  title?: Prisma.SortOrder
   status?: Prisma.SortOrder
   currentVersion?: Prisma.SortOrder
+  isPublicShowcase?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -424,8 +464,10 @@ export type ProjectSubmissionMaxOrderByAggregateInput = {
   studentId?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   trackId?: Prisma.SortOrder
+  title?: Prisma.SortOrder
   status?: Prisma.SortOrder
   currentVersion?: Prisma.SortOrder
+  isPublicShowcase?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -435,8 +477,10 @@ export type ProjectSubmissionMinOrderByAggregateInput = {
   studentId?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
   trackId?: Prisma.SortOrder
+  title?: Prisma.SortOrder
   status?: Prisma.SortOrder
   currentVersion?: Prisma.SortOrder
+  isPublicShowcase?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -610,8 +654,10 @@ export type ProjectSubmissionUpdateOneRequiredWithoutFeedbacksNestedInput = {
 
 export type ProjectSubmissionCreateWithoutStudentInput = {
   id?: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   department: Prisma.DepartmentCreateNestedOneWithoutProjectSubmissionsInput
@@ -624,8 +670,10 @@ export type ProjectSubmissionUncheckedCreateWithoutStudentInput = {
   id?: string
   departmentId: string
   trackId: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   versions?: Prisma.SubmissionVersionUncheckedCreateNestedManyWithoutSubmissionInput
@@ -666,16 +714,20 @@ export type ProjectSubmissionScalarWhereInput = {
   studentId?: Prisma.UuidFilter<"ProjectSubmission"> | string
   departmentId?: Prisma.UuidFilter<"ProjectSubmission"> | string
   trackId?: Prisma.UuidFilter<"ProjectSubmission"> | string
+  title?: Prisma.StringNullableFilter<"ProjectSubmission"> | string | null
   status?: Prisma.EnumSubmissionStatusFilter<"ProjectSubmission"> | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFilter<"ProjectSubmission"> | number
+  isPublicShowcase?: Prisma.BoolFilter<"ProjectSubmission"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ProjectSubmission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectSubmission"> | Date | string
 }
 
 export type ProjectSubmissionCreateWithoutDepartmentInput = {
   id?: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   student: Prisma.UserCreateNestedOneWithoutProjectSubmissionsInput
@@ -688,8 +740,10 @@ export type ProjectSubmissionUncheckedCreateWithoutDepartmentInput = {
   id?: string
   studentId: string
   trackId: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   versions?: Prisma.SubmissionVersionUncheckedCreateNestedManyWithoutSubmissionInput
@@ -724,8 +778,10 @@ export type ProjectSubmissionUpdateManyWithWhereWithoutDepartmentInput = {
 
 export type ProjectSubmissionCreateWithoutTrackInput = {
   id?: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   student: Prisma.UserCreateNestedOneWithoutProjectSubmissionsInput
@@ -738,8 +794,10 @@ export type ProjectSubmissionUncheckedCreateWithoutTrackInput = {
   id?: string
   studentId: string
   departmentId: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   versions?: Prisma.SubmissionVersionUncheckedCreateNestedManyWithoutSubmissionInput
@@ -774,8 +832,10 @@ export type ProjectSubmissionUpdateManyWithWhereWithoutTrackInput = {
 
 export type ProjectSubmissionCreateWithoutVersionsInput = {
   id?: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   student: Prisma.UserCreateNestedOneWithoutProjectSubmissionsInput
@@ -789,8 +849,10 @@ export type ProjectSubmissionUncheckedCreateWithoutVersionsInput = {
   studentId: string
   departmentId: string
   trackId: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   feedbacks?: Prisma.SubmissionFeedbackUncheckedCreateNestedManyWithoutSubmissionInput
@@ -814,8 +876,10 @@ export type ProjectSubmissionUpdateToOneWithWhereWithoutVersionsInput = {
 
 export type ProjectSubmissionUpdateWithoutVersionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   student?: Prisma.UserUpdateOneRequiredWithoutProjectSubmissionsNestedInput
@@ -829,8 +893,10 @@ export type ProjectSubmissionUncheckedUpdateWithoutVersionsInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.StringFieldUpdateOperationsInput | string
   trackId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   feedbacks?: Prisma.SubmissionFeedbackUncheckedUpdateManyWithoutSubmissionNestedInput
@@ -838,8 +904,10 @@ export type ProjectSubmissionUncheckedUpdateWithoutVersionsInput = {
 
 export type ProjectSubmissionCreateWithoutFeedbacksInput = {
   id?: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   student: Prisma.UserCreateNestedOneWithoutProjectSubmissionsInput
@@ -853,8 +921,10 @@ export type ProjectSubmissionUncheckedCreateWithoutFeedbacksInput = {
   studentId: string
   departmentId: string
   trackId: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   versions?: Prisma.SubmissionVersionUncheckedCreateNestedManyWithoutSubmissionInput
@@ -878,8 +948,10 @@ export type ProjectSubmissionUpdateToOneWithWhereWithoutFeedbacksInput = {
 
 export type ProjectSubmissionUpdateWithoutFeedbacksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   student?: Prisma.UserUpdateOneRequiredWithoutProjectSubmissionsNestedInput
@@ -893,8 +965,10 @@ export type ProjectSubmissionUncheckedUpdateWithoutFeedbacksInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.StringFieldUpdateOperationsInput | string
   trackId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   versions?: Prisma.SubmissionVersionUncheckedUpdateManyWithoutSubmissionNestedInput
@@ -904,16 +978,20 @@ export type ProjectSubmissionCreateManyStudentInput = {
   id?: string
   departmentId: string
   trackId: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ProjectSubmissionUpdateWithoutStudentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   department?: Prisma.DepartmentUpdateOneRequiredWithoutProjectSubmissionsNestedInput
@@ -926,8 +1004,10 @@ export type ProjectSubmissionUncheckedUpdateWithoutStudentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.StringFieldUpdateOperationsInput | string
   trackId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   versions?: Prisma.SubmissionVersionUncheckedUpdateManyWithoutSubmissionNestedInput
@@ -938,8 +1018,10 @@ export type ProjectSubmissionUncheckedUpdateManyWithoutStudentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.StringFieldUpdateOperationsInput | string
   trackId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -948,16 +1030,20 @@ export type ProjectSubmissionCreateManyDepartmentInput = {
   id?: string
   studentId: string
   trackId: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ProjectSubmissionUpdateWithoutDepartmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   student?: Prisma.UserUpdateOneRequiredWithoutProjectSubmissionsNestedInput
@@ -970,8 +1056,10 @@ export type ProjectSubmissionUncheckedUpdateWithoutDepartmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   trackId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   versions?: Prisma.SubmissionVersionUncheckedUpdateManyWithoutSubmissionNestedInput
@@ -982,8 +1070,10 @@ export type ProjectSubmissionUncheckedUpdateManyWithoutDepartmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   trackId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -992,16 +1082,20 @@ export type ProjectSubmissionCreateManyTrackInput = {
   id?: string
   studentId: string
   departmentId: string
+  title?: string | null
   status?: $Enums.SubmissionStatus
   currentVersion?: number
+  isPublicShowcase?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ProjectSubmissionUpdateWithoutTrackInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   student?: Prisma.UserUpdateOneRequiredWithoutProjectSubmissionsNestedInput
@@ -1014,8 +1108,10 @@ export type ProjectSubmissionUncheckedUpdateWithoutTrackInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   versions?: Prisma.SubmissionVersionUncheckedUpdateManyWithoutSubmissionNestedInput
@@ -1026,8 +1122,10 @@ export type ProjectSubmissionUncheckedUpdateManyWithoutTrackInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumSubmissionStatusFieldUpdateOperationsInput | $Enums.SubmissionStatus
   currentVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  isPublicShowcase?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1077,8 +1175,10 @@ export type ProjectSubmissionSelect<ExtArgs extends runtime.Types.Extensions.Int
   studentId?: boolean
   departmentId?: boolean
   trackId?: boolean
+  title?: boolean
   status?: boolean
   currentVersion?: boolean
+  isPublicShowcase?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1094,8 +1194,10 @@ export type ProjectSubmissionSelectCreateManyAndReturn<ExtArgs extends runtime.T
   studentId?: boolean
   departmentId?: boolean
   trackId?: boolean
+  title?: boolean
   status?: boolean
   currentVersion?: boolean
+  isPublicShowcase?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1108,8 +1210,10 @@ export type ProjectSubmissionSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   studentId?: boolean
   departmentId?: boolean
   trackId?: boolean
+  title?: boolean
   status?: boolean
   currentVersion?: boolean
+  isPublicShowcase?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1122,13 +1226,15 @@ export type ProjectSubmissionSelectScalar = {
   studentId?: boolean
   departmentId?: boolean
   trackId?: boolean
+  title?: boolean
   status?: boolean
   currentVersion?: boolean
+  isPublicShowcase?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectSubmissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studentId" | "departmentId" | "trackId" | "status" | "currentVersion" | "createdAt" | "updatedAt", ExtArgs["result"]["projectSubmission"]>
+export type ProjectSubmissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studentId" | "departmentId" | "trackId" | "title" | "status" | "currentVersion" | "isPublicShowcase" | "createdAt" | "updatedAt", ExtArgs["result"]["projectSubmission"]>
 export type ProjectSubmissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
@@ -1162,8 +1268,10 @@ export type $ProjectSubmissionPayload<ExtArgs extends runtime.Types.Extensions.I
     studentId: string
     departmentId: string
     trackId: string
+    title: string | null
     status: $Enums.SubmissionStatus
     currentVersion: number
+    isPublicShowcase: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["projectSubmission"]>
@@ -1598,8 +1706,10 @@ export interface ProjectSubmissionFieldRefs {
   readonly studentId: Prisma.FieldRef<"ProjectSubmission", 'String'>
   readonly departmentId: Prisma.FieldRef<"ProjectSubmission", 'String'>
   readonly trackId: Prisma.FieldRef<"ProjectSubmission", 'String'>
+  readonly title: Prisma.FieldRef<"ProjectSubmission", 'String'>
   readonly status: Prisma.FieldRef<"ProjectSubmission", 'SubmissionStatus'>
   readonly currentVersion: Prisma.FieldRef<"ProjectSubmission", 'Int'>
+  readonly isPublicShowcase: Prisma.FieldRef<"ProjectSubmission", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"ProjectSubmission", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ProjectSubmission", 'DateTime'>
 }

@@ -1963,6 +1963,10 @@ export const UserScalarFieldEnum = {
   globalRole: 'globalRole',
   avatarUrl: 'avatarUrl',
   bio: 'bio',
+  instituteName: 'instituteName',
+  semester: 'semester',
+  githubUrl: 'githubUrl',
+  isPortfolioPublic: 'isPortfolioPublic',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -2150,8 +2154,10 @@ export const ProjectSubmissionScalarFieldEnum = {
   studentId: 'studentId',
   departmentId: 'departmentId',
   trackId: 'trackId',
+  title: 'title',
   status: 'status',
   currentVersion: 'currentVersion',
+  isPublicShowcase: 'isPublicShowcase',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

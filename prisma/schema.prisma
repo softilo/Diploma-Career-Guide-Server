@@ -77,9 +77,13 @@ model User {
   name         String
   passwordHash String     @map("password_hash")
   globalRole   GlobalRole @default(STUDENT) @map("global_role")
-  avatarUrl    String?    @map("avatar_url")
-  bio          String?
-  isActive     Boolean    @default(true) @map("is_active")
+  avatarUrl         String?    @map("avatar_url")
+  bio               String?
+  instituteName     String?    @map("institute_name")
+  semester          String?
+  githubUrl         String?    @map("github_url")
+  isPortfolioPublic Boolean    @default(true) @map("is_portfolio_public")
+  isActive          Boolean    @default(true) @map("is_active")
   createdAt    DateTime   @default(now()) @map("created_at")
   updatedAt    DateTime   @updatedAt @map("updated_at")
 
@@ -345,10 +349,12 @@ model ProjectSubmission {
   id             String           @id @default(uuid()) @db.Uuid
   studentId      String           @map("student_id") @db.Uuid
   departmentId   String           @map("department_id") @db.Uuid
-  trackId        String           @map("track_id") @db.Uuid
-  status         SubmissionStatus @default(SUBMITTED)
-  currentVersion Int              @default(1) @map("current_version")
-  createdAt      DateTime         @default(now()) @map("created_at")
+  trackId          String           @map("track_id") @db.Uuid
+  title            String?
+  status           SubmissionStatus @default(SUBMITTED)
+  currentVersion   Int              @default(1) @map("current_version")
+  isPublicShowcase Boolean          @default(false) @map("is_public_showcase")
+  createdAt        DateTime         @default(now()) @map("created_at")
   updatedAt      DateTime         @updatedAt @map("updated_at")
 
   student    User                 @relation(fields: [studentId], references: [id], onDelete: Cascade)
