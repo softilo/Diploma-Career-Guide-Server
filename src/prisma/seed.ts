@@ -205,7 +205,7 @@ async function seed() {
       summary:
         'ওয়েবসাইট ও আধুনিক ওয়েব অ্যাপ্লিকেশনের ইউজার ইন্টারফেস এবং ব্যাকএন্ড সার্ভিস তৈরি ও পরিচালনা।',
       dailyWork:
-        'ফিigma ডিজাইন দেখে রেসপন্সিভ UI কোড করা, REST API ইন্টিগ্রেশন, ডাটাবেস কোয়েরি লেখা ও বাগ ফিক্সিং।',
+        'Figma ডিজাইন দেখে রেসপন্সিভ UI কোড করা, REST API ইন্টিগ্রেশন, ডাটাবেস কোয়েরি লেখা ও বাগ ফিক্সিং।',
       entryRole: 'জুনিয়র ফ্রন্টএন্ড / ফুলস্ট্যাক ওয়েব ডেভেলপার',
       requiredTools: 'VS Code, Git, GitHub, Chrome DevTools, Node.js, Postman',
       salaryRange: '২০,০০০ - ৩৫,০০০ ৳ / মাস (এন্ট্রি লেভেল)',
@@ -451,7 +451,21 @@ async function seed() {
       });
     }
 
-    // Published Guide Revision
+    // Clean up any test-generated draft revisions (version > 1) and test steps
+    await prisma.guideRevision.deleteMany({
+      where: {
+        trackId: track.id,
+        version: { gt: 1 },
+      },
+    });
+    await prisma.trackStep.deleteMany({
+      where: {
+        trackId: track.id,
+        stepKey: { notIn: trackInfo.steps.map((s) => s.stepKey) },
+      },
+    });
+
+    // Published Guide Revision (Version 1)
     const existingRev = await prisma.guideRevision.findFirst({
       where: {
         trackId: track.id,
@@ -489,12 +503,32 @@ async function seed() {
         },
       });
       revisionId = newRev.id;
+    } else {
+      await prisma.guideRevision.update({
+        where: { id: existingRev.id },
+        data: {
+          status: RevisionStatus.PUBLISHED,
+          title: trackInfo.title,
+          summary: trackInfo.summary,
+          taskTitle: trackInfo.taskTitle,
+          taskDescription: trackInfo.taskDescription,
+          taskVerificationCriteria: trackInfo.taskVerificationCriteria,
+          portfolioOutcome: trackInfo.portfolioOutcome,
+          authorId: mentor.id,
+          reviewerId: deptAdmin.id,
+          reviewNotes: 'প্রাথমিক শিক্ষানবিসদের জন্য যাচাইকৃত ও অনুমোদিত গাইডলাইন।',
+        },
+      });
     }
 
     if (revisionId) {
       await prisma.track.update({
         where: { id: track.id },
-        data: { publishedRevisionId: revisionId },
+        data: {
+          publishedRevisionId: revisionId,
+          title: trackInfo.title,
+          summary: trackInfo.summary,
+        },
       });
     }
 

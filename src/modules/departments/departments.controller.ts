@@ -21,6 +21,12 @@ export class DepartmentsController {
   }
 
   @Public()
+  @Get('mentors/:id')
+  async findMentorProfile(@Param('id') id: string) {
+    return this.departmentsService.findMentorProfile(id);
+  }
+
+  @Public()
   @Get(':slug')
   async findOne(@Param('slug') slug: string) {
     return this.departmentsService.findBySlug(slug);

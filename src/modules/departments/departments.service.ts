@@ -84,6 +84,111 @@ export class DepartmentsService {
     return dept;
   }
 
+  async findMentorProfile(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        name: true,
+        avatarUrl: true,
+        bio: true,
+        createdAt: true,
+        memberships: {
+          select: {
+            id: true,
+            role: true,
+            expertise: true,
+            department: {
+              select: {
+                id: true,
+                name: true,
+                slug: true,
+                code: true,
+              },
+            },
+          },
+        },
+        authoredRevisions: {
+          where: { status: 'PUBLISHED' },
+          orderBy: { publishedAt: 'desc' },
+          select: {
+            id: true,
+            version: true,
+            title: true,
+            summary: true,
+            publishedAt: true,
+            track: {
+              select: {
+                id: true,
+                title: true,
+                slug: true,
+                department: {
+                  select: { name: true, slug: true, code: true },
+                },
+              },
+            },
+          },
+        },
+        reviewedRevisions: {
+          where: { status: 'PUBLISHED' },
+          orderBy: { publishedAt: 'desc' },
+          select: {
+            id: true,
+            version: true,
+            title: true,
+            publishedAt: true,
+            track: {
+              select: {
+                id: true,
+                title: true,
+                slug: true,
+                department: {
+                  select: { name: true, slug: true, code: true },
+                },
+              },
+            },
+          },
+        },
+        answers: {
+          where: {
+            question: {
+              status: { not: 'SPAM' },
+            },
+          },
+          orderBy: { createdAt: 'desc' },
+          take: 20,
+          select: {
+            id: true,
+            body: true,
+            createdAt: true,
+            question: {
+              select: {
+                id: true,
+                title: true,
+                track: {
+                  select: {
+                    id: true,
+                    title: true,
+                    slug: true,
+                    department: {
+                      select: { name: true, slug: true },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!user) {
+      throw new NotFoundException('Mentor profile not found');
+    }
+
+    return user;
+  }
+
   async create(dto: CreateDepartmentDto) {
     const existing = await this.prisma.department.findFirst({
       where: {

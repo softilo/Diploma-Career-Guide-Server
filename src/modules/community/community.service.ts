@@ -168,16 +168,16 @@ export class CommunityService {
       where: { studentId },
       orderBy: { createdAt: 'desc' },
       include: {
-        track: { select: { title: true, slug: true } },
-        department: { select: { name: true, slug: true } },
+        track: { select: { id: true, title: true, slug: true } },
+        department: { select: { id: true, name: true, slug: true, code: true } },
+        assignedMentor: { select: { id: true, name: true } },
         answers: {
-          take: 1,
-          orderBy: { createdAt: 'desc' },
+          orderBy: { createdAt: 'asc' },
           select: {
             id: true,
             body: true,
             createdAt: true,
-            author: { select: { name: true } },
+            author: { select: { id: true, name: true } },
           },
         },
       },

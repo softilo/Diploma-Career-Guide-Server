@@ -242,5 +242,42 @@ describe('DCG V1 Handover Acceptance E2E Tests', () => {
       .get('/api/v1/departments/computer/tracks/web-development')
       .expect(200);
     expect(publicResAfter.body.guide.title).toBe(draftTitle);
+
+    // Restore original v1 published revision so development database stays pristine
+    const v1Rev = await prisma.guideRevision.findFirst({
+      where: { trackId: webTrackId, version: 1 },
+    });
+    if (v1Rev) {
+      await prisma.guideRevision.update({
+        where: { id: v1Rev.id },
+        data: { status: 'PUBLISHED' },
+      });
+      await prisma.track.update({
+        where: { id: webTrackId },
+        data: {
+          publishedRevisionId: v1Rev.id,
+          title: v1Rev.title,
+          summary: v1Rev.summary,
+        },
+      });
+    }
+    await prisma.guideRevision.deleteMany({
+      where: { id: draftId },
+    });
+    await prisma.trackStep.deleteMany({
+      where: { trackId: webTrackId, stepKey: 'step-new-1' },
+    });
+    if (createdQuestionId) {
+      await prisma.question.deleteMany({
+        where: { id: createdQuestionId },
+      });
+    }
+
+    // Verify public mentor profile endpoint works
+    const mentorProfileRes = await request(app.getHttpServer())
+      .get(`/api/v1/departments/mentors/${mentorId}`)
+      .expect(200);
+    expect(mentorProfileRes.body.id).toBe(mentorId);
+    expect(Array.isArray(mentorProfileRes.body.memberships)).toBe(true);
   });
 });
