@@ -251,6 +251,7 @@ export type TrackWhereInput = {
   revisions?: Prisma.GuideRevisionListRelationFilter
   questions?: Prisma.QuestionListRelationFilter
   planProgresses?: Prisma.PlanProgressListRelationFilter
+  projectSubmissions?: Prisma.ProjectSubmissionListRelationFilter
 }
 
 export type TrackOrderByWithRelationInput = {
@@ -272,6 +273,7 @@ export type TrackOrderByWithRelationInput = {
   revisions?: Prisma.GuideRevisionOrderByRelationAggregateInput
   questions?: Prisma.QuestionOrderByRelationAggregateInput
   planProgresses?: Prisma.PlanProgressOrderByRelationAggregateInput
+  projectSubmissions?: Prisma.ProjectSubmissionOrderByRelationAggregateInput
 }
 
 export type TrackWhereUniqueInput = Prisma.AtLeast<{
@@ -296,6 +298,7 @@ export type TrackWhereUniqueInput = Prisma.AtLeast<{
   revisions?: Prisma.GuideRevisionListRelationFilter
   questions?: Prisma.QuestionListRelationFilter
   planProgresses?: Prisma.PlanProgressListRelationFilter
+  projectSubmissions?: Prisma.ProjectSubmissionListRelationFilter
 }, "id" | "slug">
 
 export type TrackOrderByWithAggregationInput = {
@@ -354,6 +357,7 @@ export type TrackCreateInput = {
   revisions?: Prisma.GuideRevisionCreateNestedManyWithoutTrackInput
   questions?: Prisma.QuestionCreateNestedManyWithoutTrackInput
   planProgresses?: Prisma.PlanProgressCreateNestedManyWithoutTrackInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutTrackInput
 }
 
 export type TrackUncheckedCreateInput = {
@@ -374,6 +378,7 @@ export type TrackUncheckedCreateInput = {
   revisions?: Prisma.GuideRevisionUncheckedCreateNestedManyWithoutTrackInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutTrackInput
   planProgresses?: Prisma.PlanProgressUncheckedCreateNestedManyWithoutTrackInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutTrackInput
 }
 
 export type TrackUpdateInput = {
@@ -394,6 +399,7 @@ export type TrackUpdateInput = {
   revisions?: Prisma.GuideRevisionUpdateManyWithoutTrackNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutTrackNestedInput
   planProgresses?: Prisma.PlanProgressUpdateManyWithoutTrackNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutTrackNestedInput
 }
 
 export type TrackUncheckedUpdateInput = {
@@ -414,6 +420,7 @@ export type TrackUncheckedUpdateInput = {
   revisions?: Prisma.GuideRevisionUncheckedUpdateManyWithoutTrackNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutTrackNestedInput
   planProgresses?: Prisma.PlanProgressUncheckedUpdateManyWithoutTrackNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutTrackNestedInput
 }
 
 export type TrackCreateManyInput = {
@@ -624,6 +631,20 @@ export type TrackUpdateOneRequiredWithoutPlanProgressesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TrackUpdateToOneWithWhereWithoutPlanProgressesInput, Prisma.TrackUpdateWithoutPlanProgressesInput>, Prisma.TrackUncheckedUpdateWithoutPlanProgressesInput>
 }
 
+export type TrackCreateNestedOneWithoutProjectSubmissionsInput = {
+  create?: Prisma.XOR<Prisma.TrackCreateWithoutProjectSubmissionsInput, Prisma.TrackUncheckedCreateWithoutProjectSubmissionsInput>
+  connectOrCreate?: Prisma.TrackCreateOrConnectWithoutProjectSubmissionsInput
+  connect?: Prisma.TrackWhereUniqueInput
+}
+
+export type TrackUpdateOneRequiredWithoutProjectSubmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.TrackCreateWithoutProjectSubmissionsInput, Prisma.TrackUncheckedCreateWithoutProjectSubmissionsInput>
+  connectOrCreate?: Prisma.TrackCreateOrConnectWithoutProjectSubmissionsInput
+  upsert?: Prisma.TrackUpsertWithoutProjectSubmissionsInput
+  connect?: Prisma.TrackWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TrackUpdateToOneWithWhereWithoutProjectSubmissionsInput, Prisma.TrackUpdateWithoutProjectSubmissionsInput>, Prisma.TrackUncheckedUpdateWithoutProjectSubmissionsInput>
+}
+
 export type TrackCreateWithoutDepartmentInput = {
   id?: string
   title: string
@@ -641,6 +662,7 @@ export type TrackCreateWithoutDepartmentInput = {
   revisions?: Prisma.GuideRevisionCreateNestedManyWithoutTrackInput
   questions?: Prisma.QuestionCreateNestedManyWithoutTrackInput
   planProgresses?: Prisma.PlanProgressCreateNestedManyWithoutTrackInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutTrackInput
 }
 
 export type TrackUncheckedCreateWithoutDepartmentInput = {
@@ -660,6 +682,7 @@ export type TrackUncheckedCreateWithoutDepartmentInput = {
   revisions?: Prisma.GuideRevisionUncheckedCreateNestedManyWithoutTrackInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutTrackInput
   planProgresses?: Prisma.PlanProgressUncheckedCreateNestedManyWithoutTrackInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutTrackInput
 }
 
 export type TrackCreateOrConnectWithoutDepartmentInput = {
@@ -724,6 +747,7 @@ export type TrackCreateWithoutStepsInput = {
   revisions?: Prisma.GuideRevisionCreateNestedManyWithoutTrackInput
   questions?: Prisma.QuestionCreateNestedManyWithoutTrackInput
   planProgresses?: Prisma.PlanProgressCreateNestedManyWithoutTrackInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutTrackInput
 }
 
 export type TrackUncheckedCreateWithoutStepsInput = {
@@ -743,6 +767,7 @@ export type TrackUncheckedCreateWithoutStepsInput = {
   revisions?: Prisma.GuideRevisionUncheckedCreateNestedManyWithoutTrackInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutTrackInput
   planProgresses?: Prisma.PlanProgressUncheckedCreateNestedManyWithoutTrackInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutTrackInput
 }
 
 export type TrackCreateOrConnectWithoutStepsInput = {
@@ -778,6 +803,7 @@ export type TrackUpdateWithoutStepsInput = {
   revisions?: Prisma.GuideRevisionUpdateManyWithoutTrackNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutTrackNestedInput
   planProgresses?: Prisma.PlanProgressUpdateManyWithoutTrackNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutTrackNestedInput
 }
 
 export type TrackUncheckedUpdateWithoutStepsInput = {
@@ -797,6 +823,7 @@ export type TrackUncheckedUpdateWithoutStepsInput = {
   revisions?: Prisma.GuideRevisionUncheckedUpdateManyWithoutTrackNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutTrackNestedInput
   planProgresses?: Prisma.PlanProgressUncheckedUpdateManyWithoutTrackNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutTrackNestedInput
 }
 
 export type TrackCreateWithoutRevisionsInput = {
@@ -816,6 +843,7 @@ export type TrackCreateWithoutRevisionsInput = {
   steps?: Prisma.TrackStepCreateNestedManyWithoutTrackInput
   questions?: Prisma.QuestionCreateNestedManyWithoutTrackInput
   planProgresses?: Prisma.PlanProgressCreateNestedManyWithoutTrackInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutTrackInput
 }
 
 export type TrackUncheckedCreateWithoutRevisionsInput = {
@@ -835,6 +863,7 @@ export type TrackUncheckedCreateWithoutRevisionsInput = {
   steps?: Prisma.TrackStepUncheckedCreateNestedManyWithoutTrackInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutTrackInput
   planProgresses?: Prisma.PlanProgressUncheckedCreateNestedManyWithoutTrackInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutTrackInput
 }
 
 export type TrackCreateOrConnectWithoutRevisionsInput = {
@@ -870,6 +899,7 @@ export type TrackUpdateWithoutRevisionsInput = {
   steps?: Prisma.TrackStepUpdateManyWithoutTrackNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutTrackNestedInput
   planProgresses?: Prisma.PlanProgressUpdateManyWithoutTrackNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutTrackNestedInput
 }
 
 export type TrackUncheckedUpdateWithoutRevisionsInput = {
@@ -889,6 +919,7 @@ export type TrackUncheckedUpdateWithoutRevisionsInput = {
   steps?: Prisma.TrackStepUncheckedUpdateManyWithoutTrackNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutTrackNestedInput
   planProgresses?: Prisma.PlanProgressUncheckedUpdateManyWithoutTrackNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutTrackNestedInput
 }
 
 export type TrackCreateWithoutQuestionsInput = {
@@ -908,6 +939,7 @@ export type TrackCreateWithoutQuestionsInput = {
   steps?: Prisma.TrackStepCreateNestedManyWithoutTrackInput
   revisions?: Prisma.GuideRevisionCreateNestedManyWithoutTrackInput
   planProgresses?: Prisma.PlanProgressCreateNestedManyWithoutTrackInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutTrackInput
 }
 
 export type TrackUncheckedCreateWithoutQuestionsInput = {
@@ -927,6 +959,7 @@ export type TrackUncheckedCreateWithoutQuestionsInput = {
   steps?: Prisma.TrackStepUncheckedCreateNestedManyWithoutTrackInput
   revisions?: Prisma.GuideRevisionUncheckedCreateNestedManyWithoutTrackInput
   planProgresses?: Prisma.PlanProgressUncheckedCreateNestedManyWithoutTrackInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutTrackInput
 }
 
 export type TrackCreateOrConnectWithoutQuestionsInput = {
@@ -962,6 +995,7 @@ export type TrackUpdateWithoutQuestionsInput = {
   steps?: Prisma.TrackStepUpdateManyWithoutTrackNestedInput
   revisions?: Prisma.GuideRevisionUpdateManyWithoutTrackNestedInput
   planProgresses?: Prisma.PlanProgressUpdateManyWithoutTrackNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutTrackNestedInput
 }
 
 export type TrackUncheckedUpdateWithoutQuestionsInput = {
@@ -981,6 +1015,7 @@ export type TrackUncheckedUpdateWithoutQuestionsInput = {
   steps?: Prisma.TrackStepUncheckedUpdateManyWithoutTrackNestedInput
   revisions?: Prisma.GuideRevisionUncheckedUpdateManyWithoutTrackNestedInput
   planProgresses?: Prisma.PlanProgressUncheckedUpdateManyWithoutTrackNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutTrackNestedInput
 }
 
 export type TrackCreateWithoutPlanProgressesInput = {
@@ -1000,6 +1035,7 @@ export type TrackCreateWithoutPlanProgressesInput = {
   steps?: Prisma.TrackStepCreateNestedManyWithoutTrackInput
   revisions?: Prisma.GuideRevisionCreateNestedManyWithoutTrackInput
   questions?: Prisma.QuestionCreateNestedManyWithoutTrackInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutTrackInput
 }
 
 export type TrackUncheckedCreateWithoutPlanProgressesInput = {
@@ -1019,6 +1055,7 @@ export type TrackUncheckedCreateWithoutPlanProgressesInput = {
   steps?: Prisma.TrackStepUncheckedCreateNestedManyWithoutTrackInput
   revisions?: Prisma.GuideRevisionUncheckedCreateNestedManyWithoutTrackInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutTrackInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutTrackInput
 }
 
 export type TrackCreateOrConnectWithoutPlanProgressesInput = {
@@ -1054,6 +1091,7 @@ export type TrackUpdateWithoutPlanProgressesInput = {
   steps?: Prisma.TrackStepUpdateManyWithoutTrackNestedInput
   revisions?: Prisma.GuideRevisionUpdateManyWithoutTrackNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutTrackNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutTrackNestedInput
 }
 
 export type TrackUncheckedUpdateWithoutPlanProgressesInput = {
@@ -1073,6 +1111,103 @@ export type TrackUncheckedUpdateWithoutPlanProgressesInput = {
   steps?: Prisma.TrackStepUncheckedUpdateManyWithoutTrackNestedInput
   revisions?: Prisma.GuideRevisionUncheckedUpdateManyWithoutTrackNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutTrackNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutTrackNestedInput
+}
+
+export type TrackCreateWithoutProjectSubmissionsInput = {
+  id?: string
+  title: string
+  slug: string
+  summary: string
+  dailyWork: string
+  entryRole: string
+  requiredTools: string
+  salaryRange?: string | null
+  isPublished?: boolean
+  publishedRevisionId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  department: Prisma.DepartmentCreateNestedOneWithoutTracksInput
+  steps?: Prisma.TrackStepCreateNestedManyWithoutTrackInput
+  revisions?: Prisma.GuideRevisionCreateNestedManyWithoutTrackInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutTrackInput
+  planProgresses?: Prisma.PlanProgressCreateNestedManyWithoutTrackInput
+}
+
+export type TrackUncheckedCreateWithoutProjectSubmissionsInput = {
+  id?: string
+  departmentId: string
+  title: string
+  slug: string
+  summary: string
+  dailyWork: string
+  entryRole: string
+  requiredTools: string
+  salaryRange?: string | null
+  isPublished?: boolean
+  publishedRevisionId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  steps?: Prisma.TrackStepUncheckedCreateNestedManyWithoutTrackInput
+  revisions?: Prisma.GuideRevisionUncheckedCreateNestedManyWithoutTrackInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutTrackInput
+  planProgresses?: Prisma.PlanProgressUncheckedCreateNestedManyWithoutTrackInput
+}
+
+export type TrackCreateOrConnectWithoutProjectSubmissionsInput = {
+  where: Prisma.TrackWhereUniqueInput
+  create: Prisma.XOR<Prisma.TrackCreateWithoutProjectSubmissionsInput, Prisma.TrackUncheckedCreateWithoutProjectSubmissionsInput>
+}
+
+export type TrackUpsertWithoutProjectSubmissionsInput = {
+  update: Prisma.XOR<Prisma.TrackUpdateWithoutProjectSubmissionsInput, Prisma.TrackUncheckedUpdateWithoutProjectSubmissionsInput>
+  create: Prisma.XOR<Prisma.TrackCreateWithoutProjectSubmissionsInput, Prisma.TrackUncheckedCreateWithoutProjectSubmissionsInput>
+  where?: Prisma.TrackWhereInput
+}
+
+export type TrackUpdateToOneWithWhereWithoutProjectSubmissionsInput = {
+  where?: Prisma.TrackWhereInput
+  data: Prisma.XOR<Prisma.TrackUpdateWithoutProjectSubmissionsInput, Prisma.TrackUncheckedUpdateWithoutProjectSubmissionsInput>
+}
+
+export type TrackUpdateWithoutProjectSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  dailyWork?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRole?: Prisma.StringFieldUpdateOperationsInput | string
+  requiredTools?: Prisma.StringFieldUpdateOperationsInput | string
+  salaryRange?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedRevisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutTracksNestedInput
+  steps?: Prisma.TrackStepUpdateManyWithoutTrackNestedInput
+  revisions?: Prisma.GuideRevisionUpdateManyWithoutTrackNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutTrackNestedInput
+  planProgresses?: Prisma.PlanProgressUpdateManyWithoutTrackNestedInput
+}
+
+export type TrackUncheckedUpdateWithoutProjectSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  dailyWork?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRole?: Prisma.StringFieldUpdateOperationsInput | string
+  requiredTools?: Prisma.StringFieldUpdateOperationsInput | string
+  salaryRange?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publishedRevisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  steps?: Prisma.TrackStepUncheckedUpdateManyWithoutTrackNestedInput
+  revisions?: Prisma.GuideRevisionUncheckedUpdateManyWithoutTrackNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutTrackNestedInput
+  planProgresses?: Prisma.PlanProgressUncheckedUpdateManyWithoutTrackNestedInput
 }
 
 export type TrackCreateManyDepartmentInput = {
@@ -1107,6 +1242,7 @@ export type TrackUpdateWithoutDepartmentInput = {
   revisions?: Prisma.GuideRevisionUpdateManyWithoutTrackNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutTrackNestedInput
   planProgresses?: Prisma.PlanProgressUpdateManyWithoutTrackNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutTrackNestedInput
 }
 
 export type TrackUncheckedUpdateWithoutDepartmentInput = {
@@ -1126,6 +1262,7 @@ export type TrackUncheckedUpdateWithoutDepartmentInput = {
   revisions?: Prisma.GuideRevisionUncheckedUpdateManyWithoutTrackNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutTrackNestedInput
   planProgresses?: Prisma.PlanProgressUncheckedUpdateManyWithoutTrackNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutTrackNestedInput
 }
 
 export type TrackUncheckedUpdateManyWithoutDepartmentInput = {
@@ -1153,6 +1290,7 @@ export type TrackCountOutputType = {
   revisions: number
   questions: number
   planProgresses: number
+  projectSubmissions: number
 }
 
 export type TrackCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1160,6 +1298,7 @@ export type TrackCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   revisions?: boolean | TrackCountOutputTypeCountRevisionsArgs
   questions?: boolean | TrackCountOutputTypeCountQuestionsArgs
   planProgresses?: boolean | TrackCountOutputTypeCountPlanProgressesArgs
+  projectSubmissions?: boolean | TrackCountOutputTypeCountProjectSubmissionsArgs
 }
 
 /**
@@ -1200,6 +1339,13 @@ export type TrackCountOutputTypeCountPlanProgressesArgs<ExtArgs extends runtime.
   where?: Prisma.PlanProgressWhereInput
 }
 
+/**
+ * TrackCountOutputType without action
+ */
+export type TrackCountOutputTypeCountProjectSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectSubmissionWhereInput
+}
+
 
 export type TrackSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1220,6 +1366,7 @@ export type TrackSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   revisions?: boolean | Prisma.Track$revisionsArgs<ExtArgs>
   questions?: boolean | Prisma.Track$questionsArgs<ExtArgs>
   planProgresses?: boolean | Prisma.Track$planProgressesArgs<ExtArgs>
+  projectSubmissions?: boolean | Prisma.Track$projectSubmissionsArgs<ExtArgs>
   _count?: boolean | Prisma.TrackCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["track"]>
 
@@ -1280,6 +1427,7 @@ export type TrackInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   revisions?: boolean | Prisma.Track$revisionsArgs<ExtArgs>
   questions?: boolean | Prisma.Track$questionsArgs<ExtArgs>
   planProgresses?: boolean | Prisma.Track$planProgressesArgs<ExtArgs>
+  projectSubmissions?: boolean | Prisma.Track$projectSubmissionsArgs<ExtArgs>
   _count?: boolean | Prisma.TrackCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TrackIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1297,6 +1445,7 @@ export type $TrackPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     revisions: Prisma.$GuideRevisionPayload<ExtArgs>[]
     questions: Prisma.$QuestionPayload<ExtArgs>[]
     planProgresses: Prisma.$PlanProgressPayload<ExtArgs>[]
+    projectSubmissions: Prisma.$ProjectSubmissionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1711,6 +1860,7 @@ export interface Prisma__TrackClient<T, Null = never, ExtArgs extends runtime.Ty
   revisions<T extends Prisma.Track$revisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Track$revisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GuideRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   questions<T extends Prisma.Track$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Track$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   planProgresses<T extends Prisma.Track$planProgressesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Track$planProgressesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlanProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  projectSubmissions<T extends Prisma.Track$projectSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Track$projectSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2247,6 +2397,30 @@ export type Track$planProgressesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.PlanProgressScalarFieldEnum | Prisma.PlanProgressScalarFieldEnum[]
+}
+
+/**
+ * Track.projectSubmissions
+ */
+export type Track$projectSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectSubmission
+   */
+  select?: Prisma.ProjectSubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectSubmission
+   */
+  omit?: Prisma.ProjectSubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectSubmissionInclude<ExtArgs> | null
+  where?: Prisma.ProjectSubmissionWhereInput
+  orderBy?: Prisma.ProjectSubmissionOrderByWithRelationInput | Prisma.ProjectSubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectSubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectSubmissionScalarFieldEnum | Prisma.ProjectSubmissionScalarFieldEnum[]
 }
 
 /**

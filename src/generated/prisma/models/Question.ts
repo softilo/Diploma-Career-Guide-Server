@@ -35,6 +35,7 @@ export type QuestionMinAggregateOutputType = {
   status: $Enums.QuestionStatus | null
   assignedMentorId: string | null
   spamReason: string | null
+  duplicateOfId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +51,7 @@ export type QuestionMaxAggregateOutputType = {
   status: $Enums.QuestionStatus | null
   assignedMentorId: string | null
   spamReason: string | null
+  duplicateOfId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -65,6 +67,7 @@ export type QuestionCountAggregateOutputType = {
   status: number
   assignedMentorId: number
   spamReason: number
+  duplicateOfId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -82,6 +85,7 @@ export type QuestionMinAggregateInputType = {
   status?: true
   assignedMentorId?: true
   spamReason?: true
+  duplicateOfId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -97,6 +101,7 @@ export type QuestionMaxAggregateInputType = {
   status?: true
   assignedMentorId?: true
   spamReason?: true
+  duplicateOfId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -112,6 +117,7 @@ export type QuestionCountAggregateInputType = {
   status?: true
   assignedMentorId?: true
   spamReason?: true
+  duplicateOfId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -200,6 +206,7 @@ export type QuestionGroupByOutputType = {
   status: $Enums.QuestionStatus
   assignedMentorId: string | null
   spamReason: string | null
+  duplicateOfId: string | null
   createdAt: Date
   updatedAt: Date
   _count: QuestionCountAggregateOutputType | null
@@ -236,13 +243,17 @@ export type QuestionWhereInput = {
   status?: Prisma.EnumQuestionStatusFilter<"Question"> | $Enums.QuestionStatus
   assignedMentorId?: Prisma.UuidNullableFilter<"Question"> | string | null
   spamReason?: Prisma.StringNullableFilter<"Question"> | string | null
+  duplicateOfId?: Prisma.UuidNullableFilter<"Question"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Question"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Question"> | Date | string
   department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>
   track?: Prisma.XOR<Prisma.TrackScalarRelationFilter, Prisma.TrackWhereInput>
   student?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignedMentor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  duplicateOf?: Prisma.XOR<Prisma.QuestionNullableScalarRelationFilter, Prisma.QuestionWhereInput> | null
+  duplicates?: Prisma.QuestionListRelationFilter
   answers?: Prisma.AnswerListRelationFilter
+  reports?: Prisma.ContentReportListRelationFilter
 }
 
 export type QuestionOrderByWithRelationInput = {
@@ -256,13 +267,17 @@ export type QuestionOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   assignedMentorId?: Prisma.SortOrderInput | Prisma.SortOrder
   spamReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  duplicateOfId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   department?: Prisma.DepartmentOrderByWithRelationInput
   track?: Prisma.TrackOrderByWithRelationInput
   student?: Prisma.UserOrderByWithRelationInput
   assignedMentor?: Prisma.UserOrderByWithRelationInput
+  duplicateOf?: Prisma.QuestionOrderByWithRelationInput
+  duplicates?: Prisma.QuestionOrderByRelationAggregateInput
   answers?: Prisma.AnswerOrderByRelationAggregateInput
+  reports?: Prisma.ContentReportOrderByRelationAggregateInput
 }
 
 export type QuestionWhereUniqueInput = Prisma.AtLeast<{
@@ -279,13 +294,17 @@ export type QuestionWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumQuestionStatusFilter<"Question"> | $Enums.QuestionStatus
   assignedMentorId?: Prisma.UuidNullableFilter<"Question"> | string | null
   spamReason?: Prisma.StringNullableFilter<"Question"> | string | null
+  duplicateOfId?: Prisma.UuidNullableFilter<"Question"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Question"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Question"> | Date | string
   department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>
   track?: Prisma.XOR<Prisma.TrackScalarRelationFilter, Prisma.TrackWhereInput>
   student?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignedMentor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  duplicateOf?: Prisma.XOR<Prisma.QuestionNullableScalarRelationFilter, Prisma.QuestionWhereInput> | null
+  duplicates?: Prisma.QuestionListRelationFilter
   answers?: Prisma.AnswerListRelationFilter
+  reports?: Prisma.ContentReportListRelationFilter
 }, "id">
 
 export type QuestionOrderByWithAggregationInput = {
@@ -299,6 +318,7 @@ export type QuestionOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   assignedMentorId?: Prisma.SortOrderInput | Prisma.SortOrder
   spamReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  duplicateOfId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.QuestionCountOrderByAggregateInput
@@ -320,6 +340,7 @@ export type QuestionScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumQuestionStatusWithAggregatesFilter<"Question"> | $Enums.QuestionStatus
   assignedMentorId?: Prisma.UuidNullableWithAggregatesFilter<"Question"> | string | null
   spamReason?: Prisma.StringNullableWithAggregatesFilter<"Question"> | string | null
+  duplicateOfId?: Prisma.UuidNullableWithAggregatesFilter<"Question"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Question"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Question"> | Date | string
 }
@@ -337,7 +358,10 @@ export type QuestionCreateInput = {
   track: Prisma.TrackCreateNestedOneWithoutQuestionsInput
   student: Prisma.UserCreateNestedOneWithoutQuestionsInput
   assignedMentor?: Prisma.UserCreateNestedOneWithoutAssignedQuestionsInput
+  duplicateOf?: Prisma.QuestionCreateNestedOneWithoutDuplicatesInput
+  duplicates?: Prisma.QuestionCreateNestedManyWithoutDuplicateOfInput
   answers?: Prisma.AnswerCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateInput = {
@@ -351,9 +375,12 @@ export type QuestionUncheckedCreateInput = {
   status?: $Enums.QuestionStatus
   assignedMentorId?: string | null
   spamReason?: string | null
+  duplicateOfId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  duplicates?: Prisma.QuestionUncheckedCreateNestedManyWithoutDuplicateOfInput
   answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUpdateInput = {
@@ -369,7 +396,10 @@ export type QuestionUpdateInput = {
   track?: Prisma.TrackUpdateOneRequiredWithoutQuestionsNestedInput
   student?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
   assignedMentor?: Prisma.UserUpdateOneWithoutAssignedQuestionsNestedInput
+  duplicateOf?: Prisma.QuestionUpdateOneWithoutDuplicatesNestedInput
+  duplicates?: Prisma.QuestionUpdateManyWithoutDuplicateOfNestedInput
   answers?: Prisma.AnswerUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateInput = {
@@ -383,9 +413,12 @@ export type QuestionUncheckedUpdateInput = {
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   assignedMentorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duplicateOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  duplicates?: Prisma.QuestionUncheckedUpdateManyWithoutDuplicateOfNestedInput
   answers?: Prisma.AnswerUncheckedUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionCreateManyInput = {
@@ -399,6 +432,7 @@ export type QuestionCreateManyInput = {
   status?: $Enums.QuestionStatus
   assignedMentorId?: string | null
   spamReason?: string | null
+  duplicateOfId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -425,6 +459,7 @@ export type QuestionUncheckedUpdateManyInput = {
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   assignedMentorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duplicateOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -439,6 +474,11 @@ export type QuestionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type QuestionNullableScalarRelationFilter = {
+  is?: Prisma.QuestionWhereInput | null
+  isNot?: Prisma.QuestionWhereInput | null
+}
+
 export type QuestionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
@@ -450,6 +490,7 @@ export type QuestionCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   assignedMentorId?: Prisma.SortOrder
   spamReason?: Prisma.SortOrder
+  duplicateOfId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -465,6 +506,7 @@ export type QuestionMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   assignedMentorId?: Prisma.SortOrder
   spamReason?: Prisma.SortOrder
+  duplicateOfId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -480,6 +522,7 @@ export type QuestionMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   assignedMentorId?: Prisma.SortOrder
   spamReason?: Prisma.SortOrder
+  duplicateOfId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -657,8 +700,66 @@ export type QuestionUncheckedUpdateManyWithoutTrackNestedInput = {
   deleteMany?: Prisma.QuestionScalarWhereInput | Prisma.QuestionScalarWhereInput[]
 }
 
+export type QuestionCreateNestedOneWithoutDuplicatesInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutDuplicatesInput, Prisma.QuestionUncheckedCreateWithoutDuplicatesInput>
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutDuplicatesInput
+  connect?: Prisma.QuestionWhereUniqueInput
+}
+
+export type QuestionCreateNestedManyWithoutDuplicateOfInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutDuplicateOfInput, Prisma.QuestionUncheckedCreateWithoutDuplicateOfInput> | Prisma.QuestionCreateWithoutDuplicateOfInput[] | Prisma.QuestionUncheckedCreateWithoutDuplicateOfInput[]
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutDuplicateOfInput | Prisma.QuestionCreateOrConnectWithoutDuplicateOfInput[]
+  createMany?: Prisma.QuestionCreateManyDuplicateOfInputEnvelope
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+}
+
+export type QuestionUncheckedCreateNestedManyWithoutDuplicateOfInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutDuplicateOfInput, Prisma.QuestionUncheckedCreateWithoutDuplicateOfInput> | Prisma.QuestionCreateWithoutDuplicateOfInput[] | Prisma.QuestionUncheckedCreateWithoutDuplicateOfInput[]
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutDuplicateOfInput | Prisma.QuestionCreateOrConnectWithoutDuplicateOfInput[]
+  createMany?: Prisma.QuestionCreateManyDuplicateOfInputEnvelope
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+}
+
 export type EnumQuestionStatusFieldUpdateOperationsInput = {
   set?: $Enums.QuestionStatus
+}
+
+export type QuestionUpdateOneWithoutDuplicatesNestedInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutDuplicatesInput, Prisma.QuestionUncheckedCreateWithoutDuplicatesInput>
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutDuplicatesInput
+  upsert?: Prisma.QuestionUpsertWithoutDuplicatesInput
+  disconnect?: Prisma.QuestionWhereInput | boolean
+  delete?: Prisma.QuestionWhereInput | boolean
+  connect?: Prisma.QuestionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.QuestionUpdateToOneWithWhereWithoutDuplicatesInput, Prisma.QuestionUpdateWithoutDuplicatesInput>, Prisma.QuestionUncheckedUpdateWithoutDuplicatesInput>
+}
+
+export type QuestionUpdateManyWithoutDuplicateOfNestedInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutDuplicateOfInput, Prisma.QuestionUncheckedCreateWithoutDuplicateOfInput> | Prisma.QuestionCreateWithoutDuplicateOfInput[] | Prisma.QuestionUncheckedCreateWithoutDuplicateOfInput[]
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutDuplicateOfInput | Prisma.QuestionCreateOrConnectWithoutDuplicateOfInput[]
+  upsert?: Prisma.QuestionUpsertWithWhereUniqueWithoutDuplicateOfInput | Prisma.QuestionUpsertWithWhereUniqueWithoutDuplicateOfInput[]
+  createMany?: Prisma.QuestionCreateManyDuplicateOfInputEnvelope
+  set?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  disconnect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  delete?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  update?: Prisma.QuestionUpdateWithWhereUniqueWithoutDuplicateOfInput | Prisma.QuestionUpdateWithWhereUniqueWithoutDuplicateOfInput[]
+  updateMany?: Prisma.QuestionUpdateManyWithWhereWithoutDuplicateOfInput | Prisma.QuestionUpdateManyWithWhereWithoutDuplicateOfInput[]
+  deleteMany?: Prisma.QuestionScalarWhereInput | Prisma.QuestionScalarWhereInput[]
+}
+
+export type QuestionUncheckedUpdateManyWithoutDuplicateOfNestedInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutDuplicateOfInput, Prisma.QuestionUncheckedCreateWithoutDuplicateOfInput> | Prisma.QuestionCreateWithoutDuplicateOfInput[] | Prisma.QuestionUncheckedCreateWithoutDuplicateOfInput[]
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutDuplicateOfInput | Prisma.QuestionCreateOrConnectWithoutDuplicateOfInput[]
+  upsert?: Prisma.QuestionUpsertWithWhereUniqueWithoutDuplicateOfInput | Prisma.QuestionUpsertWithWhereUniqueWithoutDuplicateOfInput[]
+  createMany?: Prisma.QuestionCreateManyDuplicateOfInputEnvelope
+  set?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  disconnect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  delete?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  connect?: Prisma.QuestionWhereUniqueInput | Prisma.QuestionWhereUniqueInput[]
+  update?: Prisma.QuestionUpdateWithWhereUniqueWithoutDuplicateOfInput | Prisma.QuestionUpdateWithWhereUniqueWithoutDuplicateOfInput[]
+  updateMany?: Prisma.QuestionUpdateManyWithWhereWithoutDuplicateOfInput | Prisma.QuestionUpdateManyWithWhereWithoutDuplicateOfInput[]
+  deleteMany?: Prisma.QuestionScalarWhereInput | Prisma.QuestionScalarWhereInput[]
 }
 
 export type QuestionCreateNestedOneWithoutAnswersInput = {
@@ -675,6 +776,22 @@ export type QuestionUpdateOneRequiredWithoutAnswersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.QuestionUpdateToOneWithWhereWithoutAnswersInput, Prisma.QuestionUpdateWithoutAnswersInput>, Prisma.QuestionUncheckedUpdateWithoutAnswersInput>
 }
 
+export type QuestionCreateNestedOneWithoutReportsInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutReportsInput, Prisma.QuestionUncheckedCreateWithoutReportsInput>
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutReportsInput
+  connect?: Prisma.QuestionWhereUniqueInput
+}
+
+export type QuestionUpdateOneWithoutReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.QuestionCreateWithoutReportsInput, Prisma.QuestionUncheckedCreateWithoutReportsInput>
+  connectOrCreate?: Prisma.QuestionCreateOrConnectWithoutReportsInput
+  upsert?: Prisma.QuestionUpsertWithoutReportsInput
+  disconnect?: Prisma.QuestionWhereInput | boolean
+  delete?: Prisma.QuestionWhereInput | boolean
+  connect?: Prisma.QuestionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.QuestionUpdateToOneWithWhereWithoutReportsInput, Prisma.QuestionUpdateWithoutReportsInput>, Prisma.QuestionUncheckedUpdateWithoutReportsInput>
+}
+
 export type QuestionCreateWithoutStudentInput = {
   id?: string
   title: string
@@ -687,7 +804,10 @@ export type QuestionCreateWithoutStudentInput = {
   department: Prisma.DepartmentCreateNestedOneWithoutQuestionsInput
   track: Prisma.TrackCreateNestedOneWithoutQuestionsInput
   assignedMentor?: Prisma.UserCreateNestedOneWithoutAssignedQuestionsInput
+  duplicateOf?: Prisma.QuestionCreateNestedOneWithoutDuplicatesInput
+  duplicates?: Prisma.QuestionCreateNestedManyWithoutDuplicateOfInput
   answers?: Prisma.AnswerCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutStudentInput = {
@@ -700,9 +820,12 @@ export type QuestionUncheckedCreateWithoutStudentInput = {
   status?: $Enums.QuestionStatus
   assignedMentorId?: string | null
   spamReason?: string | null
+  duplicateOfId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  duplicates?: Prisma.QuestionUncheckedCreateNestedManyWithoutDuplicateOfInput
   answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionCreateOrConnectWithoutStudentInput = {
@@ -727,7 +850,10 @@ export type QuestionCreateWithoutAssignedMentorInput = {
   department: Prisma.DepartmentCreateNestedOneWithoutQuestionsInput
   track: Prisma.TrackCreateNestedOneWithoutQuestionsInput
   student: Prisma.UserCreateNestedOneWithoutQuestionsInput
+  duplicateOf?: Prisma.QuestionCreateNestedOneWithoutDuplicatesInput
+  duplicates?: Prisma.QuestionCreateNestedManyWithoutDuplicateOfInput
   answers?: Prisma.AnswerCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutAssignedMentorInput = {
@@ -740,9 +866,12 @@ export type QuestionUncheckedCreateWithoutAssignedMentorInput = {
   projectUrl?: string | null
   status?: $Enums.QuestionStatus
   spamReason?: string | null
+  duplicateOfId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  duplicates?: Prisma.QuestionUncheckedCreateNestedManyWithoutDuplicateOfInput
   answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionCreateOrConnectWithoutAssignedMentorInput = {
@@ -785,6 +914,7 @@ export type QuestionScalarWhereInput = {
   status?: Prisma.EnumQuestionStatusFilter<"Question"> | $Enums.QuestionStatus
   assignedMentorId?: Prisma.UuidNullableFilter<"Question"> | string | null
   spamReason?: Prisma.StringNullableFilter<"Question"> | string | null
+  duplicateOfId?: Prisma.UuidNullableFilter<"Question"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Question"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Question"> | Date | string
 }
@@ -817,7 +947,10 @@ export type QuestionCreateWithoutDepartmentInput = {
   track: Prisma.TrackCreateNestedOneWithoutQuestionsInput
   student: Prisma.UserCreateNestedOneWithoutQuestionsInput
   assignedMentor?: Prisma.UserCreateNestedOneWithoutAssignedQuestionsInput
+  duplicateOf?: Prisma.QuestionCreateNestedOneWithoutDuplicatesInput
+  duplicates?: Prisma.QuestionCreateNestedManyWithoutDuplicateOfInput
   answers?: Prisma.AnswerCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutDepartmentInput = {
@@ -830,9 +963,12 @@ export type QuestionUncheckedCreateWithoutDepartmentInput = {
   status?: $Enums.QuestionStatus
   assignedMentorId?: string | null
   spamReason?: string | null
+  duplicateOfId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  duplicates?: Prisma.QuestionUncheckedCreateNestedManyWithoutDuplicateOfInput
   answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionCreateOrConnectWithoutDepartmentInput = {
@@ -873,7 +1009,10 @@ export type QuestionCreateWithoutTrackInput = {
   department: Prisma.DepartmentCreateNestedOneWithoutQuestionsInput
   student: Prisma.UserCreateNestedOneWithoutQuestionsInput
   assignedMentor?: Prisma.UserCreateNestedOneWithoutAssignedQuestionsInput
+  duplicateOf?: Prisma.QuestionCreateNestedOneWithoutDuplicatesInput
+  duplicates?: Prisma.QuestionCreateNestedManyWithoutDuplicateOfInput
   answers?: Prisma.AnswerCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutTrackInput = {
@@ -886,9 +1025,12 @@ export type QuestionUncheckedCreateWithoutTrackInput = {
   status?: $Enums.QuestionStatus
   assignedMentorId?: string | null
   spamReason?: string | null
+  duplicateOfId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  duplicates?: Prisma.QuestionUncheckedCreateNestedManyWithoutDuplicateOfInput
   answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionCreateOrConnectWithoutTrackInput = {
@@ -917,6 +1059,156 @@ export type QuestionUpdateManyWithWhereWithoutTrackInput = {
   data: Prisma.XOR<Prisma.QuestionUpdateManyMutationInput, Prisma.QuestionUncheckedUpdateManyWithoutTrackInput>
 }
 
+export type QuestionCreateWithoutDuplicatesInput = {
+  id?: string
+  title: string
+  body: string
+  projectUrl?: string | null
+  status?: $Enums.QuestionStatus
+  spamReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  department: Prisma.DepartmentCreateNestedOneWithoutQuestionsInput
+  track: Prisma.TrackCreateNestedOneWithoutQuestionsInput
+  student: Prisma.UserCreateNestedOneWithoutQuestionsInput
+  assignedMentor?: Prisma.UserCreateNestedOneWithoutAssignedQuestionsInput
+  duplicateOf?: Prisma.QuestionCreateNestedOneWithoutDuplicatesInput
+  answers?: Prisma.AnswerCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportCreateNestedManyWithoutQuestionInput
+}
+
+export type QuestionUncheckedCreateWithoutDuplicatesInput = {
+  id?: string
+  departmentId: string
+  trackId: string
+  studentId: string
+  title: string
+  body: string
+  projectUrl?: string | null
+  status?: $Enums.QuestionStatus
+  assignedMentorId?: string | null
+  spamReason?: string | null
+  duplicateOfId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutQuestionInput
+}
+
+export type QuestionCreateOrConnectWithoutDuplicatesInput = {
+  where: Prisma.QuestionWhereUniqueInput
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutDuplicatesInput, Prisma.QuestionUncheckedCreateWithoutDuplicatesInput>
+}
+
+export type QuestionCreateWithoutDuplicateOfInput = {
+  id?: string
+  title: string
+  body: string
+  projectUrl?: string | null
+  status?: $Enums.QuestionStatus
+  spamReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  department: Prisma.DepartmentCreateNestedOneWithoutQuestionsInput
+  track: Prisma.TrackCreateNestedOneWithoutQuestionsInput
+  student: Prisma.UserCreateNestedOneWithoutQuestionsInput
+  assignedMentor?: Prisma.UserCreateNestedOneWithoutAssignedQuestionsInput
+  duplicates?: Prisma.QuestionCreateNestedManyWithoutDuplicateOfInput
+  answers?: Prisma.AnswerCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportCreateNestedManyWithoutQuestionInput
+}
+
+export type QuestionUncheckedCreateWithoutDuplicateOfInput = {
+  id?: string
+  departmentId: string
+  trackId: string
+  studentId: string
+  title: string
+  body: string
+  projectUrl?: string | null
+  status?: $Enums.QuestionStatus
+  assignedMentorId?: string | null
+  spamReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  duplicates?: Prisma.QuestionUncheckedCreateNestedManyWithoutDuplicateOfInput
+  answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutQuestionInput
+  reports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutQuestionInput
+}
+
+export type QuestionCreateOrConnectWithoutDuplicateOfInput = {
+  where: Prisma.QuestionWhereUniqueInput
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutDuplicateOfInput, Prisma.QuestionUncheckedCreateWithoutDuplicateOfInput>
+}
+
+export type QuestionCreateManyDuplicateOfInputEnvelope = {
+  data: Prisma.QuestionCreateManyDuplicateOfInput | Prisma.QuestionCreateManyDuplicateOfInput[]
+  skipDuplicates?: boolean
+}
+
+export type QuestionUpsertWithoutDuplicatesInput = {
+  update: Prisma.XOR<Prisma.QuestionUpdateWithoutDuplicatesInput, Prisma.QuestionUncheckedUpdateWithoutDuplicatesInput>
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutDuplicatesInput, Prisma.QuestionUncheckedCreateWithoutDuplicatesInput>
+  where?: Prisma.QuestionWhereInput
+}
+
+export type QuestionUpdateToOneWithWhereWithoutDuplicatesInput = {
+  where?: Prisma.QuestionWhereInput
+  data: Prisma.XOR<Prisma.QuestionUpdateWithoutDuplicatesInput, Prisma.QuestionUncheckedUpdateWithoutDuplicatesInput>
+}
+
+export type QuestionUpdateWithoutDuplicatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  projectUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
+  spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutQuestionsNestedInput
+  track?: Prisma.TrackUpdateOneRequiredWithoutQuestionsNestedInput
+  student?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
+  assignedMentor?: Prisma.UserUpdateOneWithoutAssignedQuestionsNestedInput
+  duplicateOf?: Prisma.QuestionUpdateOneWithoutDuplicatesNestedInput
+  answers?: Prisma.AnswerUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUpdateManyWithoutQuestionNestedInput
+}
+
+export type QuestionUncheckedUpdateWithoutDuplicatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  trackId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  projectUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
+  assignedMentorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duplicateOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  answers?: Prisma.AnswerUncheckedUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUncheckedUpdateManyWithoutQuestionNestedInput
+}
+
+export type QuestionUpsertWithWhereUniqueWithoutDuplicateOfInput = {
+  where: Prisma.QuestionWhereUniqueInput
+  update: Prisma.XOR<Prisma.QuestionUpdateWithoutDuplicateOfInput, Prisma.QuestionUncheckedUpdateWithoutDuplicateOfInput>
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutDuplicateOfInput, Prisma.QuestionUncheckedCreateWithoutDuplicateOfInput>
+}
+
+export type QuestionUpdateWithWhereUniqueWithoutDuplicateOfInput = {
+  where: Prisma.QuestionWhereUniqueInput
+  data: Prisma.XOR<Prisma.QuestionUpdateWithoutDuplicateOfInput, Prisma.QuestionUncheckedUpdateWithoutDuplicateOfInput>
+}
+
+export type QuestionUpdateManyWithWhereWithoutDuplicateOfInput = {
+  where: Prisma.QuestionScalarWhereInput
+  data: Prisma.XOR<Prisma.QuestionUpdateManyMutationInput, Prisma.QuestionUncheckedUpdateManyWithoutDuplicateOfInput>
+}
+
 export type QuestionCreateWithoutAnswersInput = {
   id?: string
   title: string
@@ -930,6 +1222,9 @@ export type QuestionCreateWithoutAnswersInput = {
   track: Prisma.TrackCreateNestedOneWithoutQuestionsInput
   student: Prisma.UserCreateNestedOneWithoutQuestionsInput
   assignedMentor?: Prisma.UserCreateNestedOneWithoutAssignedQuestionsInput
+  duplicateOf?: Prisma.QuestionCreateNestedOneWithoutDuplicatesInput
+  duplicates?: Prisma.QuestionCreateNestedManyWithoutDuplicateOfInput
+  reports?: Prisma.ContentReportCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionUncheckedCreateWithoutAnswersInput = {
@@ -943,8 +1238,11 @@ export type QuestionUncheckedCreateWithoutAnswersInput = {
   status?: $Enums.QuestionStatus
   assignedMentorId?: string | null
   spamReason?: string | null
+  duplicateOfId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  duplicates?: Prisma.QuestionUncheckedCreateNestedManyWithoutDuplicateOfInput
+  reports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutQuestionInput
 }
 
 export type QuestionCreateOrConnectWithoutAnswersInput = {
@@ -976,6 +1274,9 @@ export type QuestionUpdateWithoutAnswersInput = {
   track?: Prisma.TrackUpdateOneRequiredWithoutQuestionsNestedInput
   student?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
   assignedMentor?: Prisma.UserUpdateOneWithoutAssignedQuestionsNestedInput
+  duplicateOf?: Prisma.QuestionUpdateOneWithoutDuplicatesNestedInput
+  duplicates?: Prisma.QuestionUpdateManyWithoutDuplicateOfNestedInput
+  reports?: Prisma.ContentReportUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutAnswersInput = {
@@ -989,8 +1290,99 @@ export type QuestionUncheckedUpdateWithoutAnswersInput = {
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   assignedMentorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duplicateOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  duplicates?: Prisma.QuestionUncheckedUpdateManyWithoutDuplicateOfNestedInput
+  reports?: Prisma.ContentReportUncheckedUpdateManyWithoutQuestionNestedInput
+}
+
+export type QuestionCreateWithoutReportsInput = {
+  id?: string
+  title: string
+  body: string
+  projectUrl?: string | null
+  status?: $Enums.QuestionStatus
+  spamReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  department: Prisma.DepartmentCreateNestedOneWithoutQuestionsInput
+  track: Prisma.TrackCreateNestedOneWithoutQuestionsInput
+  student: Prisma.UserCreateNestedOneWithoutQuestionsInput
+  assignedMentor?: Prisma.UserCreateNestedOneWithoutAssignedQuestionsInput
+  duplicateOf?: Prisma.QuestionCreateNestedOneWithoutDuplicatesInput
+  duplicates?: Prisma.QuestionCreateNestedManyWithoutDuplicateOfInput
+  answers?: Prisma.AnswerCreateNestedManyWithoutQuestionInput
+}
+
+export type QuestionUncheckedCreateWithoutReportsInput = {
+  id?: string
+  departmentId: string
+  trackId: string
+  studentId: string
+  title: string
+  body: string
+  projectUrl?: string | null
+  status?: $Enums.QuestionStatus
+  assignedMentorId?: string | null
+  spamReason?: string | null
+  duplicateOfId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  duplicates?: Prisma.QuestionUncheckedCreateNestedManyWithoutDuplicateOfInput
+  answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutQuestionInput
+}
+
+export type QuestionCreateOrConnectWithoutReportsInput = {
+  where: Prisma.QuestionWhereUniqueInput
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutReportsInput, Prisma.QuestionUncheckedCreateWithoutReportsInput>
+}
+
+export type QuestionUpsertWithoutReportsInput = {
+  update: Prisma.XOR<Prisma.QuestionUpdateWithoutReportsInput, Prisma.QuestionUncheckedUpdateWithoutReportsInput>
+  create: Prisma.XOR<Prisma.QuestionCreateWithoutReportsInput, Prisma.QuestionUncheckedCreateWithoutReportsInput>
+  where?: Prisma.QuestionWhereInput
+}
+
+export type QuestionUpdateToOneWithWhereWithoutReportsInput = {
+  where?: Prisma.QuestionWhereInput
+  data: Prisma.XOR<Prisma.QuestionUpdateWithoutReportsInput, Prisma.QuestionUncheckedUpdateWithoutReportsInput>
+}
+
+export type QuestionUpdateWithoutReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  projectUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
+  spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutQuestionsNestedInput
+  track?: Prisma.TrackUpdateOneRequiredWithoutQuestionsNestedInput
+  student?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
+  assignedMentor?: Prisma.UserUpdateOneWithoutAssignedQuestionsNestedInput
+  duplicateOf?: Prisma.QuestionUpdateOneWithoutDuplicatesNestedInput
+  duplicates?: Prisma.QuestionUpdateManyWithoutDuplicateOfNestedInput
+  answers?: Prisma.AnswerUpdateManyWithoutQuestionNestedInput
+}
+
+export type QuestionUncheckedUpdateWithoutReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  trackId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  projectUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
+  assignedMentorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duplicateOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  duplicates?: Prisma.QuestionUncheckedUpdateManyWithoutDuplicateOfNestedInput
+  answers?: Prisma.AnswerUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionCreateManyStudentInput = {
@@ -1003,6 +1395,7 @@ export type QuestionCreateManyStudentInput = {
   status?: $Enums.QuestionStatus
   assignedMentorId?: string | null
   spamReason?: string | null
+  duplicateOfId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1017,6 +1410,7 @@ export type QuestionCreateManyAssignedMentorInput = {
   projectUrl?: string | null
   status?: $Enums.QuestionStatus
   spamReason?: string | null
+  duplicateOfId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1033,7 +1427,10 @@ export type QuestionUpdateWithoutStudentInput = {
   department?: Prisma.DepartmentUpdateOneRequiredWithoutQuestionsNestedInput
   track?: Prisma.TrackUpdateOneRequiredWithoutQuestionsNestedInput
   assignedMentor?: Prisma.UserUpdateOneWithoutAssignedQuestionsNestedInput
+  duplicateOf?: Prisma.QuestionUpdateOneWithoutDuplicatesNestedInput
+  duplicates?: Prisma.QuestionUpdateManyWithoutDuplicateOfNestedInput
   answers?: Prisma.AnswerUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutStudentInput = {
@@ -1046,9 +1443,12 @@ export type QuestionUncheckedUpdateWithoutStudentInput = {
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   assignedMentorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duplicateOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  duplicates?: Prisma.QuestionUncheckedUpdateManyWithoutDuplicateOfNestedInput
   answers?: Prisma.AnswerUncheckedUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateManyWithoutStudentInput = {
@@ -1061,6 +1461,7 @@ export type QuestionUncheckedUpdateManyWithoutStudentInput = {
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   assignedMentorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duplicateOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1077,7 +1478,10 @@ export type QuestionUpdateWithoutAssignedMentorInput = {
   department?: Prisma.DepartmentUpdateOneRequiredWithoutQuestionsNestedInput
   track?: Prisma.TrackUpdateOneRequiredWithoutQuestionsNestedInput
   student?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
+  duplicateOf?: Prisma.QuestionUpdateOneWithoutDuplicatesNestedInput
+  duplicates?: Prisma.QuestionUpdateManyWithoutDuplicateOfNestedInput
   answers?: Prisma.AnswerUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutAssignedMentorInput = {
@@ -1090,9 +1494,12 @@ export type QuestionUncheckedUpdateWithoutAssignedMentorInput = {
   projectUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duplicateOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  duplicates?: Prisma.QuestionUncheckedUpdateManyWithoutDuplicateOfNestedInput
   answers?: Prisma.AnswerUncheckedUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateManyWithoutAssignedMentorInput = {
@@ -1105,6 +1512,7 @@ export type QuestionUncheckedUpdateManyWithoutAssignedMentorInput = {
   projectUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duplicateOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1119,6 +1527,7 @@ export type QuestionCreateManyDepartmentInput = {
   status?: $Enums.QuestionStatus
   assignedMentorId?: string | null
   spamReason?: string | null
+  duplicateOfId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1135,7 +1544,10 @@ export type QuestionUpdateWithoutDepartmentInput = {
   track?: Prisma.TrackUpdateOneRequiredWithoutQuestionsNestedInput
   student?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
   assignedMentor?: Prisma.UserUpdateOneWithoutAssignedQuestionsNestedInput
+  duplicateOf?: Prisma.QuestionUpdateOneWithoutDuplicatesNestedInput
+  duplicates?: Prisma.QuestionUpdateManyWithoutDuplicateOfNestedInput
   answers?: Prisma.AnswerUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutDepartmentInput = {
@@ -1148,9 +1560,12 @@ export type QuestionUncheckedUpdateWithoutDepartmentInput = {
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   assignedMentorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duplicateOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  duplicates?: Prisma.QuestionUncheckedUpdateManyWithoutDuplicateOfNestedInput
   answers?: Prisma.AnswerUncheckedUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateManyWithoutDepartmentInput = {
@@ -1163,6 +1578,7 @@ export type QuestionUncheckedUpdateManyWithoutDepartmentInput = {
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   assignedMentorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duplicateOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1177,6 +1593,7 @@ export type QuestionCreateManyTrackInput = {
   status?: $Enums.QuestionStatus
   assignedMentorId?: string | null
   spamReason?: string | null
+  duplicateOfId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1193,7 +1610,10 @@ export type QuestionUpdateWithoutTrackInput = {
   department?: Prisma.DepartmentUpdateOneRequiredWithoutQuestionsNestedInput
   student?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
   assignedMentor?: Prisma.UserUpdateOneWithoutAssignedQuestionsNestedInput
+  duplicateOf?: Prisma.QuestionUpdateOneWithoutDuplicatesNestedInput
+  duplicates?: Prisma.QuestionUpdateManyWithoutDuplicateOfNestedInput
   answers?: Prisma.AnswerUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateWithoutTrackInput = {
@@ -1206,14 +1626,84 @@ export type QuestionUncheckedUpdateWithoutTrackInput = {
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   assignedMentorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duplicateOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  duplicates?: Prisma.QuestionUncheckedUpdateManyWithoutDuplicateOfNestedInput
   answers?: Prisma.AnswerUncheckedUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUncheckedUpdateManyWithoutQuestionNestedInput
 }
 
 export type QuestionUncheckedUpdateManyWithoutTrackInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  projectUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
+  assignedMentorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  duplicateOfId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type QuestionCreateManyDuplicateOfInput = {
+  id?: string
+  departmentId: string
+  trackId: string
+  studentId: string
+  title: string
+  body: string
+  projectUrl?: string | null
+  status?: $Enums.QuestionStatus
+  assignedMentorId?: string | null
+  spamReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type QuestionUpdateWithoutDuplicateOfInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  projectUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
+  spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutQuestionsNestedInput
+  track?: Prisma.TrackUpdateOneRequiredWithoutQuestionsNestedInput
+  student?: Prisma.UserUpdateOneRequiredWithoutQuestionsNestedInput
+  assignedMentor?: Prisma.UserUpdateOneWithoutAssignedQuestionsNestedInput
+  duplicates?: Prisma.QuestionUpdateManyWithoutDuplicateOfNestedInput
+  answers?: Prisma.AnswerUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUpdateManyWithoutQuestionNestedInput
+}
+
+export type QuestionUncheckedUpdateWithoutDuplicateOfInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  trackId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  projectUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
+  assignedMentorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spamReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  duplicates?: Prisma.QuestionUncheckedUpdateManyWithoutDuplicateOfNestedInput
+  answers?: Prisma.AnswerUncheckedUpdateManyWithoutQuestionNestedInput
+  reports?: Prisma.ContentReportUncheckedUpdateManyWithoutQuestionNestedInput
+}
+
+export type QuestionUncheckedUpdateManyWithoutDuplicateOfInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  trackId?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1231,11 +1721,15 @@ export type QuestionUncheckedUpdateManyWithoutTrackInput = {
  */
 
 export type QuestionCountOutputType = {
+  duplicates: number
   answers: number
+  reports: number
 }
 
 export type QuestionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  duplicates?: boolean | QuestionCountOutputTypeCountDuplicatesArgs
   answers?: boolean | QuestionCountOutputTypeCountAnswersArgs
+  reports?: boolean | QuestionCountOutputTypeCountReportsArgs
 }
 
 /**
@@ -1251,8 +1745,22 @@ export type QuestionCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
 /**
  * QuestionCountOutputType without action
  */
+export type QuestionCountOutputTypeCountDuplicatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QuestionWhereInput
+}
+
+/**
+ * QuestionCountOutputType without action
+ */
 export type QuestionCountOutputTypeCountAnswersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AnswerWhereInput
+}
+
+/**
+ * QuestionCountOutputType without action
+ */
+export type QuestionCountOutputTypeCountReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ContentReportWhereInput
 }
 
 
@@ -1267,13 +1775,17 @@ export type QuestionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   status?: boolean
   assignedMentorId?: boolean
   spamReason?: boolean
+  duplicateOfId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
   track?: boolean | Prisma.TrackDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignedMentor?: boolean | Prisma.Question$assignedMentorArgs<ExtArgs>
+  duplicateOf?: boolean | Prisma.Question$duplicateOfArgs<ExtArgs>
+  duplicates?: boolean | Prisma.Question$duplicatesArgs<ExtArgs>
   answers?: boolean | Prisma.Question$answersArgs<ExtArgs>
+  reports?: boolean | Prisma.Question$reportsArgs<ExtArgs>
   _count?: boolean | Prisma.QuestionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["question"]>
 
@@ -1288,12 +1800,14 @@ export type QuestionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   status?: boolean
   assignedMentorId?: boolean
   spamReason?: boolean
+  duplicateOfId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
   track?: boolean | Prisma.TrackDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignedMentor?: boolean | Prisma.Question$assignedMentorArgs<ExtArgs>
+  duplicateOf?: boolean | Prisma.Question$duplicateOfArgs<ExtArgs>
 }, ExtArgs["result"]["question"]>
 
 export type QuestionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1307,12 +1821,14 @@ export type QuestionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   status?: boolean
   assignedMentorId?: boolean
   spamReason?: boolean
+  duplicateOfId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
   track?: boolean | Prisma.TrackDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignedMentor?: boolean | Prisma.Question$assignedMentorArgs<ExtArgs>
+  duplicateOf?: boolean | Prisma.Question$duplicateOfArgs<ExtArgs>
 }, ExtArgs["result"]["question"]>
 
 export type QuestionSelectScalar = {
@@ -1326,17 +1842,21 @@ export type QuestionSelectScalar = {
   status?: boolean
   assignedMentorId?: boolean
   spamReason?: boolean
+  duplicateOfId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type QuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "departmentId" | "trackId" | "studentId" | "title" | "body" | "projectUrl" | "status" | "assignedMentorId" | "spamReason" | "createdAt" | "updatedAt", ExtArgs["result"]["question"]>
+export type QuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "departmentId" | "trackId" | "studentId" | "title" | "body" | "projectUrl" | "status" | "assignedMentorId" | "spamReason" | "duplicateOfId" | "createdAt" | "updatedAt", ExtArgs["result"]["question"]>
 export type QuestionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
   track?: boolean | Prisma.TrackDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignedMentor?: boolean | Prisma.Question$assignedMentorArgs<ExtArgs>
+  duplicateOf?: boolean | Prisma.Question$duplicateOfArgs<ExtArgs>
+  duplicates?: boolean | Prisma.Question$duplicatesArgs<ExtArgs>
   answers?: boolean | Prisma.Question$answersArgs<ExtArgs>
+  reports?: boolean | Prisma.Question$reportsArgs<ExtArgs>
   _count?: boolean | Prisma.QuestionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type QuestionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1344,12 +1864,14 @@ export type QuestionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   track?: boolean | Prisma.TrackDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignedMentor?: boolean | Prisma.Question$assignedMentorArgs<ExtArgs>
+  duplicateOf?: boolean | Prisma.Question$duplicateOfArgs<ExtArgs>
 }
 export type QuestionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
   track?: boolean | Prisma.TrackDefaultArgs<ExtArgs>
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignedMentor?: boolean | Prisma.Question$assignedMentorArgs<ExtArgs>
+  duplicateOf?: boolean | Prisma.Question$duplicateOfArgs<ExtArgs>
 }
 
 export type $QuestionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1359,7 +1881,10 @@ export type $QuestionPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     track: Prisma.$TrackPayload<ExtArgs>
     student: Prisma.$UserPayload<ExtArgs>
     assignedMentor: Prisma.$UserPayload<ExtArgs> | null
+    duplicateOf: Prisma.$QuestionPayload<ExtArgs> | null
+    duplicates: Prisma.$QuestionPayload<ExtArgs>[]
     answers: Prisma.$AnswerPayload<ExtArgs>[]
+    reports: Prisma.$ContentReportPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1372,6 +1897,7 @@ export type $QuestionPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     status: $Enums.QuestionStatus
     assignedMentorId: string | null
     spamReason: string | null
+    duplicateOfId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["question"]>
@@ -1772,7 +2298,10 @@ export interface Prisma__QuestionClient<T, Null = never, ExtArgs extends runtime
   track<T extends Prisma.TrackDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TrackDefaultArgs<ExtArgs>>): Prisma.Prisma__TrackClient<runtime.Types.Result.GetResult<Prisma.$TrackPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   student<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   assignedMentor<T extends Prisma.Question$assignedMentorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Question$assignedMentorArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  duplicateOf<T extends Prisma.Question$duplicateOfArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Question$duplicateOfArgs<ExtArgs>>): Prisma.Prisma__QuestionClient<runtime.Types.Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  duplicates<T extends Prisma.Question$duplicatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Question$duplicatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   answers<T extends Prisma.Question$answersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Question$answersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnswerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reports<T extends Prisma.Question$reportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Question$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContentReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1812,6 +2341,7 @@ export interface QuestionFieldRefs {
   readonly status: Prisma.FieldRef<"Question", 'QuestionStatus'>
   readonly assignedMentorId: Prisma.FieldRef<"Question", 'String'>
   readonly spamReason: Prisma.FieldRef<"Question", 'String'>
+  readonly duplicateOfId: Prisma.FieldRef<"Question", 'String'>
   readonly createdAt: Prisma.FieldRef<"Question", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Question", 'DateTime'>
 }
@@ -2234,6 +2764,49 @@ export type Question$assignedMentorArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
+ * Question.duplicateOf
+ */
+export type Question$duplicateOfArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Question
+   */
+  select?: Prisma.QuestionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Question
+   */
+  omit?: Prisma.QuestionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null
+  where?: Prisma.QuestionWhereInput
+}
+
+/**
+ * Question.duplicates
+ */
+export type Question$duplicatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Question
+   */
+  select?: Prisma.QuestionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Question
+   */
+  omit?: Prisma.QuestionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuestionInclude<ExtArgs> | null
+  where?: Prisma.QuestionWhereInput
+  orderBy?: Prisma.QuestionOrderByWithRelationInput | Prisma.QuestionOrderByWithRelationInput[]
+  cursor?: Prisma.QuestionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuestionScalarFieldEnum | Prisma.QuestionScalarFieldEnum[]
+}
+
+/**
  * Question.answers
  */
 export type Question$answersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2255,6 +2828,30 @@ export type Question$answersArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.AnswerScalarFieldEnum | Prisma.AnswerScalarFieldEnum[]
+}
+
+/**
+ * Question.reports
+ */
+export type Question$reportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ContentReport
+   */
+  select?: Prisma.ContentReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ContentReport
+   */
+  omit?: Prisma.ContentReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentReportInclude<ExtArgs> | null
+  where?: Prisma.ContentReportWhereInput
+  orderBy?: Prisma.ContentReportOrderByWithRelationInput | Prisma.ContentReportOrderByWithRelationInput[]
+  cursor?: Prisma.ContentReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ContentReportScalarFieldEnum | Prisma.ContentReportScalarFieldEnum[]
 }
 
 /**

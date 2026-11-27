@@ -72,3 +72,38 @@ export type Answer = Prisma.AnswerModel
  * 
  */
 export type PlanProgress = Prisma.PlanProgressModel
+/**
+ * Model MentorApplication
+ * 
+ */
+export type MentorApplication = Prisma.MentorApplicationModel
+/**
+ * Model ProjectSubmission
+ * 
+ */
+export type ProjectSubmission = Prisma.ProjectSubmissionModel
+/**
+ * Model SubmissionVersion
+ * 
+ */
+export type SubmissionVersion = Prisma.SubmissionVersionModel
+/**
+ * Model SubmissionFeedback
+ * 
+ */
+export type SubmissionFeedback = Prisma.SubmissionFeedbackModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
+/**
+ * Model ContentReport
+ * 
+ */
+export type ContentReport = Prisma.ContentReportModel
+/**
+ * Model ModerationLog
+ * 
+ */
+export type ModerationLog = Prisma.ModerationLogModel

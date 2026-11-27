@@ -179,6 +179,11 @@ export class DepartmentsService {
             },
           },
         },
+        _count: {
+          select: {
+            submissionFeedbacks: true,
+          },
+        },
       },
     });
 

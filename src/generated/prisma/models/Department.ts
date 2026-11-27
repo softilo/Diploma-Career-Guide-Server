@@ -209,6 +209,10 @@ export type DepartmentWhereInput = {
   memberships?: Prisma.MembershipListRelationFilter
   tracks?: Prisma.TrackListRelationFilter
   questions?: Prisma.QuestionListRelationFilter
+  mentorApplications?: Prisma.MentorApplicationListRelationFilter
+  projectSubmissions?: Prisma.ProjectSubmissionListRelationFilter
+  contentReports?: Prisma.ContentReportListRelationFilter
+  moderationLogs?: Prisma.ModerationLogListRelationFilter
 }
 
 export type DepartmentOrderByWithRelationInput = {
@@ -223,6 +227,10 @@ export type DepartmentOrderByWithRelationInput = {
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
   tracks?: Prisma.TrackOrderByRelationAggregateInput
   questions?: Prisma.QuestionOrderByRelationAggregateInput
+  mentorApplications?: Prisma.MentorApplicationOrderByRelationAggregateInput
+  projectSubmissions?: Prisma.ProjectSubmissionOrderByRelationAggregateInput
+  contentReports?: Prisma.ContentReportOrderByRelationAggregateInput
+  moderationLogs?: Prisma.ModerationLogOrderByRelationAggregateInput
 }
 
 export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
@@ -240,6 +248,10 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   memberships?: Prisma.MembershipListRelationFilter
   tracks?: Prisma.TrackListRelationFilter
   questions?: Prisma.QuestionListRelationFilter
+  mentorApplications?: Prisma.MentorApplicationListRelationFilter
+  projectSubmissions?: Prisma.ProjectSubmissionListRelationFilter
+  contentReports?: Prisma.ContentReportListRelationFilter
+  moderationLogs?: Prisma.ModerationLogListRelationFilter
 }, "id" | "slug" | "code">
 
 export type DepartmentOrderByWithAggregationInput = {
@@ -282,6 +294,10 @@ export type DepartmentCreateInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
   tracks?: Prisma.TrackCreateNestedManyWithoutDepartmentInput
   questions?: Prisma.QuestionCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateInput = {
@@ -296,6 +312,10 @@ export type DepartmentUncheckedCreateInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
   tracks?: Prisma.TrackUncheckedCreateNestedManyWithoutDepartmentInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUpdateInput = {
@@ -310,6 +330,10 @@ export type DepartmentUpdateInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
   tracks?: Prisma.TrackUpdateManyWithoutDepartmentNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateInput = {
@@ -324,6 +348,10 @@ export type DepartmentUncheckedUpdateInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
   tracks?: Prisma.TrackUncheckedUpdateManyWithoutDepartmentNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateManyInput = {
@@ -439,6 +467,62 @@ export type DepartmentUpdateOneRequiredWithoutQuestionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutQuestionsInput, Prisma.DepartmentUpdateWithoutQuestionsInput>, Prisma.DepartmentUncheckedUpdateWithoutQuestionsInput>
 }
 
+export type DepartmentCreateNestedOneWithoutMentorApplicationsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutMentorApplicationsInput, Prisma.DepartmentUncheckedCreateWithoutMentorApplicationsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutMentorApplicationsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutMentorApplicationsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutMentorApplicationsInput, Prisma.DepartmentUncheckedCreateWithoutMentorApplicationsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutMentorApplicationsInput
+  upsert?: Prisma.DepartmentUpsertWithoutMentorApplicationsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutMentorApplicationsInput, Prisma.DepartmentUpdateWithoutMentorApplicationsInput>, Prisma.DepartmentUncheckedUpdateWithoutMentorApplicationsInput>
+}
+
+export type DepartmentCreateNestedOneWithoutProjectSubmissionsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutProjectSubmissionsInput, Prisma.DepartmentUncheckedCreateWithoutProjectSubmissionsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutProjectSubmissionsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutProjectSubmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutProjectSubmissionsInput, Prisma.DepartmentUncheckedCreateWithoutProjectSubmissionsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutProjectSubmissionsInput
+  upsert?: Prisma.DepartmentUpsertWithoutProjectSubmissionsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutProjectSubmissionsInput, Prisma.DepartmentUpdateWithoutProjectSubmissionsInput>, Prisma.DepartmentUncheckedUpdateWithoutProjectSubmissionsInput>
+}
+
+export type DepartmentCreateNestedOneWithoutContentReportsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutContentReportsInput, Prisma.DepartmentUncheckedCreateWithoutContentReportsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutContentReportsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutContentReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutContentReportsInput, Prisma.DepartmentUncheckedCreateWithoutContentReportsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutContentReportsInput
+  upsert?: Prisma.DepartmentUpsertWithoutContentReportsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutContentReportsInput, Prisma.DepartmentUpdateWithoutContentReportsInput>, Prisma.DepartmentUncheckedUpdateWithoutContentReportsInput>
+}
+
+export type DepartmentCreateNestedOneWithoutModerationLogsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutModerationLogsInput, Prisma.DepartmentUncheckedCreateWithoutModerationLogsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutModerationLogsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutModerationLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutModerationLogsInput, Prisma.DepartmentUncheckedCreateWithoutModerationLogsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutModerationLogsInput
+  upsert?: Prisma.DepartmentUpsertWithoutModerationLogsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutModerationLogsInput, Prisma.DepartmentUpdateWithoutModerationLogsInput>, Prisma.DepartmentUncheckedUpdateWithoutModerationLogsInput>
+}
+
 export type DepartmentCreateWithoutMembershipsInput = {
   id?: string
   name: string
@@ -450,6 +534,10 @@ export type DepartmentCreateWithoutMembershipsInput = {
   updatedAt?: Date | string
   tracks?: Prisma.TrackCreateNestedManyWithoutDepartmentInput
   questions?: Prisma.QuestionCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutMembershipsInput = {
@@ -463,6 +551,10 @@ export type DepartmentUncheckedCreateWithoutMembershipsInput = {
   updatedAt?: Date | string
   tracks?: Prisma.TrackUncheckedCreateNestedManyWithoutDepartmentInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutMembershipsInput = {
@@ -492,6 +584,10 @@ export type DepartmentUpdateWithoutMembershipsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tracks?: Prisma.TrackUpdateManyWithoutDepartmentNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutMembershipsInput = {
@@ -505,6 +601,10 @@ export type DepartmentUncheckedUpdateWithoutMembershipsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tracks?: Prisma.TrackUncheckedUpdateManyWithoutDepartmentNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateWithoutTracksInput = {
@@ -518,6 +618,10 @@ export type DepartmentCreateWithoutTracksInput = {
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
   questions?: Prisma.QuestionCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutTracksInput = {
@@ -531,6 +635,10 @@ export type DepartmentUncheckedCreateWithoutTracksInput = {
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutTracksInput = {
@@ -560,6 +668,10 @@ export type DepartmentUpdateWithoutTracksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutTracksInput = {
@@ -573,6 +685,10 @@ export type DepartmentUncheckedUpdateWithoutTracksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateWithoutQuestionsInput = {
@@ -586,6 +702,10 @@ export type DepartmentCreateWithoutQuestionsInput = {
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
   tracks?: Prisma.TrackCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutQuestionsInput = {
@@ -599,6 +719,10 @@ export type DepartmentUncheckedCreateWithoutQuestionsInput = {
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
   tracks?: Prisma.TrackUncheckedCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutQuestionsInput = {
@@ -628,6 +752,10 @@ export type DepartmentUpdateWithoutQuestionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
   tracks?: Prisma.TrackUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutQuestionsInput = {
@@ -641,6 +769,346 @@ export type DepartmentUncheckedUpdateWithoutQuestionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
   tracks?: Prisma.TrackUncheckedUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutMentorApplicationsInput = {
+  id?: string
+  name: string
+  slug: string
+  code: string
+  description?: string | null
+  isPublished?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
+  tracks?: Prisma.TrackCreateNestedManyWithoutDepartmentInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutMentorApplicationsInput = {
+  id?: string
+  name: string
+  slug: string
+  code: string
+  description?: string | null
+  isPublished?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
+  tracks?: Prisma.TrackUncheckedCreateNestedManyWithoutDepartmentInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutMentorApplicationsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutMentorApplicationsInput, Prisma.DepartmentUncheckedCreateWithoutMentorApplicationsInput>
+}
+
+export type DepartmentUpsertWithoutMentorApplicationsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutMentorApplicationsInput, Prisma.DepartmentUncheckedUpdateWithoutMentorApplicationsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutMentorApplicationsInput, Prisma.DepartmentUncheckedCreateWithoutMentorApplicationsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutMentorApplicationsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutMentorApplicationsInput, Prisma.DepartmentUncheckedUpdateWithoutMentorApplicationsInput>
+}
+
+export type DepartmentUpdateWithoutMentorApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
+  tracks?: Prisma.TrackUpdateManyWithoutDepartmentNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutMentorApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
+  tracks?: Prisma.TrackUncheckedUpdateManyWithoutDepartmentNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutProjectSubmissionsInput = {
+  id?: string
+  name: string
+  slug: string
+  code: string
+  description?: string | null
+  isPublished?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
+  tracks?: Prisma.TrackCreateNestedManyWithoutDepartmentInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutProjectSubmissionsInput = {
+  id?: string
+  name: string
+  slug: string
+  code: string
+  description?: string | null
+  isPublished?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
+  tracks?: Prisma.TrackUncheckedCreateNestedManyWithoutDepartmentInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutProjectSubmissionsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutProjectSubmissionsInput, Prisma.DepartmentUncheckedCreateWithoutProjectSubmissionsInput>
+}
+
+export type DepartmentUpsertWithoutProjectSubmissionsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutProjectSubmissionsInput, Prisma.DepartmentUncheckedUpdateWithoutProjectSubmissionsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutProjectSubmissionsInput, Prisma.DepartmentUncheckedCreateWithoutProjectSubmissionsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutProjectSubmissionsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutProjectSubmissionsInput, Prisma.DepartmentUncheckedUpdateWithoutProjectSubmissionsInput>
+}
+
+export type DepartmentUpdateWithoutProjectSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
+  tracks?: Prisma.TrackUpdateManyWithoutDepartmentNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutProjectSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
+  tracks?: Prisma.TrackUncheckedUpdateManyWithoutDepartmentNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutContentReportsInput = {
+  id?: string
+  name: string
+  slug: string
+  code: string
+  description?: string | null
+  isPublished?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
+  tracks?: Prisma.TrackCreateNestedManyWithoutDepartmentInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutContentReportsInput = {
+  id?: string
+  name: string
+  slug: string
+  code: string
+  description?: string | null
+  isPublished?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
+  tracks?: Prisma.TrackUncheckedCreateNestedManyWithoutDepartmentInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutContentReportsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutContentReportsInput, Prisma.DepartmentUncheckedCreateWithoutContentReportsInput>
+}
+
+export type DepartmentUpsertWithoutContentReportsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutContentReportsInput, Prisma.DepartmentUncheckedUpdateWithoutContentReportsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutContentReportsInput, Prisma.DepartmentUncheckedCreateWithoutContentReportsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutContentReportsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutContentReportsInput, Prisma.DepartmentUncheckedUpdateWithoutContentReportsInput>
+}
+
+export type DepartmentUpdateWithoutContentReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
+  tracks?: Prisma.TrackUpdateManyWithoutDepartmentNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutContentReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
+  tracks?: Prisma.TrackUncheckedUpdateManyWithoutDepartmentNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutModerationLogsInput = {
+  id?: string
+  name: string
+  slug: string
+  code: string
+  description?: string | null
+  isPublished?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
+  tracks?: Prisma.TrackCreateNestedManyWithoutDepartmentInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutModerationLogsInput = {
+  id?: string
+  name: string
+  slug: string
+  code: string
+  description?: string | null
+  isPublished?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
+  tracks?: Prisma.TrackUncheckedCreateNestedManyWithoutDepartmentInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutModerationLogsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutModerationLogsInput, Prisma.DepartmentUncheckedCreateWithoutModerationLogsInput>
+}
+
+export type DepartmentUpsertWithoutModerationLogsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutModerationLogsInput, Prisma.DepartmentUncheckedUpdateWithoutModerationLogsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutModerationLogsInput, Prisma.DepartmentUncheckedCreateWithoutModerationLogsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutModerationLogsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutModerationLogsInput, Prisma.DepartmentUncheckedUpdateWithoutModerationLogsInput>
+}
+
+export type DepartmentUpdateWithoutModerationLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
+  tracks?: Prisma.TrackUpdateManyWithoutDepartmentNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutModerationLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
+  tracks?: Prisma.TrackUncheckedUpdateManyWithoutDepartmentNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 
@@ -652,12 +1120,20 @@ export type DepartmentCountOutputType = {
   memberships: number
   tracks: number
   questions: number
+  mentorApplications: number
+  projectSubmissions: number
+  contentReports: number
+  moderationLogs: number
 }
 
 export type DepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | DepartmentCountOutputTypeCountMembershipsArgs
   tracks?: boolean | DepartmentCountOutputTypeCountTracksArgs
   questions?: boolean | DepartmentCountOutputTypeCountQuestionsArgs
+  mentorApplications?: boolean | DepartmentCountOutputTypeCountMentorApplicationsArgs
+  projectSubmissions?: boolean | DepartmentCountOutputTypeCountProjectSubmissionsArgs
+  contentReports?: boolean | DepartmentCountOutputTypeCountContentReportsArgs
+  moderationLogs?: boolean | DepartmentCountOutputTypeCountModerationLogsArgs
 }
 
 /**
@@ -691,6 +1167,34 @@ export type DepartmentCountOutputTypeCountQuestionsArgs<ExtArgs extends runtime.
   where?: Prisma.QuestionWhereInput
 }
 
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountMentorApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MentorApplicationWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountProjectSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectSubmissionWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountContentReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ContentReportWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountModerationLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ModerationLogWhereInput
+}
+
 
 export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -704,6 +1208,10 @@ export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   memberships?: boolean | Prisma.Department$membershipsArgs<ExtArgs>
   tracks?: boolean | Prisma.Department$tracksArgs<ExtArgs>
   questions?: boolean | Prisma.Department$questionsArgs<ExtArgs>
+  mentorApplications?: boolean | Prisma.Department$mentorApplicationsArgs<ExtArgs>
+  projectSubmissions?: boolean | Prisma.Department$projectSubmissionsArgs<ExtArgs>
+  contentReports?: boolean | Prisma.Department$contentReportsArgs<ExtArgs>
+  moderationLogs?: boolean | Prisma.Department$moderationLogsArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["department"]>
 
@@ -745,6 +1253,10 @@ export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   memberships?: boolean | Prisma.Department$membershipsArgs<ExtArgs>
   tracks?: boolean | Prisma.Department$tracksArgs<ExtArgs>
   questions?: boolean | Prisma.Department$questionsArgs<ExtArgs>
+  mentorApplications?: boolean | Prisma.Department$mentorApplicationsArgs<ExtArgs>
+  projectSubmissions?: boolean | Prisma.Department$projectSubmissionsArgs<ExtArgs>
+  contentReports?: boolean | Prisma.Department$contentReportsArgs<ExtArgs>
+  moderationLogs?: boolean | Prisma.Department$moderationLogsArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DepartmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -756,6 +1268,10 @@ export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
     tracks: Prisma.$TrackPayload<ExtArgs>[]
     questions: Prisma.$QuestionPayload<ExtArgs>[]
+    mentorApplications: Prisma.$MentorApplicationPayload<ExtArgs>[]
+    projectSubmissions: Prisma.$ProjectSubmissionPayload<ExtArgs>[]
+    contentReports: Prisma.$ContentReportPayload<ExtArgs>[]
+    moderationLogs: Prisma.$ModerationLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1163,6 +1679,10 @@ export interface Prisma__DepartmentClient<T, Null = never, ExtArgs extends runti
   memberships<T extends Prisma.Department$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tracks<T extends Prisma.Department$tracksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$tracksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   questions<T extends Prisma.Department$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  mentorApplications<T extends Prisma.Department$mentorApplicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$mentorApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MentorApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  projectSubmissions<T extends Prisma.Department$projectSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$projectSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  contentReports<T extends Prisma.Department$contentReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$contentReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContentReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  moderationLogs<T extends Prisma.Department$moderationLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$moderationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModerationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1662,6 +2182,102 @@ export type Department$questionsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.QuestionScalarFieldEnum | Prisma.QuestionScalarFieldEnum[]
+}
+
+/**
+ * Department.mentorApplications
+ */
+export type Department$mentorApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MentorApplication
+   */
+  select?: Prisma.MentorApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MentorApplication
+   */
+  omit?: Prisma.MentorApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MentorApplicationInclude<ExtArgs> | null
+  where?: Prisma.MentorApplicationWhereInput
+  orderBy?: Prisma.MentorApplicationOrderByWithRelationInput | Prisma.MentorApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.MentorApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MentorApplicationScalarFieldEnum | Prisma.MentorApplicationScalarFieldEnum[]
+}
+
+/**
+ * Department.projectSubmissions
+ */
+export type Department$projectSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectSubmission
+   */
+  select?: Prisma.ProjectSubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectSubmission
+   */
+  omit?: Prisma.ProjectSubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectSubmissionInclude<ExtArgs> | null
+  where?: Prisma.ProjectSubmissionWhereInput
+  orderBy?: Prisma.ProjectSubmissionOrderByWithRelationInput | Prisma.ProjectSubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectSubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectSubmissionScalarFieldEnum | Prisma.ProjectSubmissionScalarFieldEnum[]
+}
+
+/**
+ * Department.contentReports
+ */
+export type Department$contentReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ContentReport
+   */
+  select?: Prisma.ContentReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ContentReport
+   */
+  omit?: Prisma.ContentReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentReportInclude<ExtArgs> | null
+  where?: Prisma.ContentReportWhereInput
+  orderBy?: Prisma.ContentReportOrderByWithRelationInput | Prisma.ContentReportOrderByWithRelationInput[]
+  cursor?: Prisma.ContentReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ContentReportScalarFieldEnum | Prisma.ContentReportScalarFieldEnum[]
+}
+
+/**
+ * Department.moderationLogs
+ */
+export type Department$moderationLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ModerationLog
+   */
+  select?: Prisma.ModerationLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ModerationLog
+   */
+  omit?: Prisma.ModerationLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ModerationLogInclude<ExtArgs> | null
+  where?: Prisma.ModerationLogWhereInput
+  orderBy?: Prisma.ModerationLogOrderByWithRelationInput | Prisma.ModerationLogOrderByWithRelationInput[]
+  cursor?: Prisma.ModerationLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ModerationLogScalarFieldEnum | Prisma.ModerationLogScalarFieldEnum[]
 }
 
 /**

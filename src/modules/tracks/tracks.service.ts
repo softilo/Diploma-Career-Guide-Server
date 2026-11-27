@@ -86,6 +86,13 @@ export class TracksService {
                 avatarUrl: true,
               },
             },
+            duplicateOf: {
+              select: {
+                id: true,
+                title: true,
+                track: { select: { slug: true } },
+              },
+            },
             answers: {
               orderBy: { createdAt: 'asc' },
               include: {

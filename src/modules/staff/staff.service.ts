@@ -9,6 +9,7 @@ import {
   DepartmentRole,
   GlobalRole,
   QuestionStatus,
+  ReportStatus,
   RevisionStatus,
 } from '../../generated/prisma/client.js';
 import { RequestActor } from '../../common/guards/auth.guard.js';
@@ -16,8 +17,10 @@ import {
   AppointStaffDto,
   AssignQuestionDto,
   CreateRevisionDto,
+  MarkDuplicateQuestionDto,
   PublishRevisionDto,
   RequestChangesDto,
+  ResolveReportDto,
   SpamQuestionDto,
 } from './dto/staff.dto.js';
 
@@ -344,12 +347,27 @@ export class StaffService {
       );
     }
 
-    return this.prisma.question.update({
-      where: { id: questionId },
-      data: {
-        assignedMentorId: dto.mentorId,
-        status: QuestionStatus.ASSIGNED,
-      },
+    return this.prisma.$transaction(async (tx) => {
+      const updated = await tx.question.update({
+        where: { id: questionId },
+        data: {
+          assignedMentorId: dto.mentorId,
+          status: QuestionStatus.ASSIGNED,
+        },
+      });
+
+      await tx.moderationLog.create({
+        data: {
+          departmentId: question.departmentId,
+          actorId: actor.userId,
+          action: 'ASSIGN_MENTOR',
+          targetType: 'QUESTION',
+          targetId: questionId,
+          details: `Assigned mentor ${dto.mentorId}`,
+        },
+      });
+
+      return updated;
     });
   }
 
@@ -376,11 +394,193 @@ export class StaffService {
       );
     }
 
-    return this.prisma.question.update({
-      where: { id: questionId },
-      data: {
-        status: QuestionStatus.SPAM,
-        spamReason: dto.spamReason.trim(),
+    return this.prisma.$transaction(async (tx) => {
+      const updated = await tx.question.update({
+        where: { id: questionId },
+        data: {
+          status: QuestionStatus.SPAM,
+          spamReason: dto.spamReason.trim(),
+        },
+      });
+
+      await tx.moderationLog.create({
+        data: {
+          departmentId: question.departmentId,
+          actorId: actor.userId,
+          action: 'FLAG_SPAM',
+          targetType: 'QUESTION',
+          targetId: questionId,
+          details: dto.spamReason.trim(),
+        },
+      });
+
+      return updated;
+    });
+  }
+
+  async markDuplicate(
+    actor: RequestActor,
+    questionId: string,
+    dto: MarkDuplicateQuestionDto,
+  ) {
+    if (questionId === dto.duplicateOfId) {
+      throw new ConflictException('A question cannot be marked as duplicate of itself');
+    }
+
+    const [question, target] = await Promise.all([
+      this.prisma.question.findUnique({ where: { id: questionId } }),
+      this.prisma.question.findUnique({ where: { id: dto.duplicateOfId } }),
+    ]);
+
+    if (!question || !target) {
+      throw new NotFoundException('Question or target duplicate question not found');
+    }
+
+    if (question.departmentId !== target.departmentId) {
+      throw new ConflictException('Duplicate target must be in the same department');
+    }
+
+    const isPlatformAdmin = actor.globalRole === GlobalRole.PLATFORM_ADMIN;
+    const isModeratorOrAdmin = actor.memberships.some(
+      (m) =>
+        m.departmentId === question.departmentId &&
+        (m.role === DepartmentRole.MODERATOR ||
+          m.role === DepartmentRole.DEPARTMENT_ADMIN),
+    );
+
+    if (!isPlatformAdmin && !isModeratorOrAdmin) {
+      throw new ForbiddenException(
+        'Department moderator or admin permissions required',
+      );
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const updated = await tx.question.update({
+        where: { id: questionId },
+        data: { duplicateOfId: target.id },
+        include: { duplicateOf: { select: { id: true, title: true } } },
+      });
+
+      await tx.moderationLog.create({
+        data: {
+          departmentId: question.departmentId,
+          actorId: actor.userId,
+          action: 'MARK_DUPLICATE',
+          targetType: 'QUESTION',
+          targetId: questionId,
+          details: `Marked duplicate of ${target.id} (${target.title})`,
+        },
+      });
+
+      return updated;
+    });
+  }
+
+  async getReportsQueue(actor: RequestActor, departmentId?: string) {
+    const isPlatformAdmin = actor.globalRole === GlobalRole.PLATFORM_ADMIN;
+    const allowedDeptIds = isPlatformAdmin
+      ? null
+      : actor.memberships
+          .filter(
+            (m) =>
+              m.role === DepartmentRole.MODERATOR ||
+              m.role === DepartmentRole.DEPARTMENT_ADMIN,
+          )
+          .map((m) => m.departmentId);
+
+    const whereDept = departmentId
+      ? { id: departmentId }
+      : allowedDeptIds
+        ? { id: { in: allowedDeptIds } }
+        : {};
+
+    return this.prisma.contentReport.findMany({
+      where: { department: whereDept },
+      orderBy: { createdAt: 'desc' },
+      include: {
+        reporter: { select: { id: true, name: true, email: true } },
+        resolvedBy: { select: { id: true, name: true } },
+        question: { select: { id: true, title: true, status: true } },
+        department: { select: { id: true, name: true } },
+      },
+    });
+  }
+
+  async resolveReport(
+    actor: RequestActor,
+    reportId: string,
+    dto: ResolveReportDto,
+  ) {
+    const report = await this.prisma.contentReport.findUnique({
+      where: { id: reportId },
+    });
+
+    if (!report) {
+      throw new NotFoundException('Report not found');
+    }
+
+    const isPlatformAdmin = actor.globalRole === GlobalRole.PLATFORM_ADMIN;
+    const isModeratorOrAdmin = actor.memberships.some(
+      (m) =>
+        m.departmentId === report.departmentId &&
+        (m.role === DepartmentRole.MODERATOR ||
+          m.role === DepartmentRole.DEPARTMENT_ADMIN),
+    );
+
+    if (!isPlatformAdmin && !isModeratorOrAdmin) {
+      throw new ForbiddenException(
+        'Department moderator or admin permissions required',
+      );
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const updated = await tx.contentReport.update({
+        where: { id: reportId },
+        data: {
+          status: dto.status,
+          resolvedById: actor.userId,
+          resolutionNotes: dto.resolutionNotes?.trim() || null,
+          resolvedAt: new Date(),
+        },
+      });
+
+      await tx.moderationLog.create({
+        data: {
+          departmentId: report.departmentId,
+          actorId: actor.userId,
+          action:
+            dto.status === ReportStatus.RESOLVED
+              ? 'RESOLVE_REPORT'
+              : 'DISMISS_REPORT',
+          targetType: report.targetType,
+          targetId: report.questionId || report.answerId || report.id,
+          details: dto.resolutionNotes?.trim() || report.reason,
+        },
+      });
+
+      return updated;
+    });
+  }
+
+  async getModerationLogs(actor: RequestActor, departmentId?: string) {
+    const isPlatformAdmin = actor.globalRole === GlobalRole.PLATFORM_ADMIN;
+    const allowedDeptIds = isPlatformAdmin
+      ? null
+      : actor.memberships.map((m) => m.departmentId);
+
+    const whereDept = departmentId
+      ? { id: departmentId }
+      : allowedDeptIds
+        ? { id: { in: allowedDeptIds } }
+        : {};
+
+    return this.prisma.moderationLog.findMany({
+      where: { department: whereDept },
+      orderBy: { createdAt: 'desc' },
+      take: 50,
+      include: {
+        actor: { select: { id: true, name: true } },
+        department: { select: { id: true, name: true } },
       },
     });
   }

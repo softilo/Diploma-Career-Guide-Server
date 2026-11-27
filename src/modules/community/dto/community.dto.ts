@@ -32,3 +32,10 @@ export class CreateAnswerDto {
   @MinLength(5, { message: 'উত্তর অন্তত ৫ অক্ষরের হতে হবে' })
   body: string;
 }
+
+export class ReportContentDto {
+  @IsString()
+  @IsNotEmpty({ message: 'রিপোর্টের কারণ লিখুন' })
+  @MinLength(5, { message: 'রিপোর্টের কারণ অন্তত ৫ অক্ষরের হতে হবে' })
+  reason: string;
+}

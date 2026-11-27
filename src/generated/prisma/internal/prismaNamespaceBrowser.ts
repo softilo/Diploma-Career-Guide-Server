@@ -61,7 +61,14 @@ export const ModelName = {
   RevisionStep: 'RevisionStep',
   Question: 'Question',
   Answer: 'Answer',
-  PlanProgress: 'PlanProgress'
+  PlanProgress: 'PlanProgress',
+  MentorApplication: 'MentorApplication',
+  ProjectSubmission: 'ProjectSubmission',
+  SubmissionVersion: 'SubmissionVersion',
+  SubmissionFeedback: 'SubmissionFeedback',
+  Notification: 'Notification',
+  ContentReport: 'ContentReport',
+  ModerationLog: 'ModerationLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -218,6 +225,7 @@ export const QuestionScalarFieldEnum = {
   status: 'status',
   assignedMentorId: 'assignedMentorId',
   spamReason: 'spamReason',
+  duplicateOfId: 'duplicateOfId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -248,6 +256,112 @@ export const PlanProgressScalarFieldEnum = {
 } as const
 
 export type PlanProgressScalarFieldEnum = (typeof PlanProgressScalarFieldEnum)[keyof typeof PlanProgressScalarFieldEnum]
+
+
+export const MentorApplicationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  departmentId: 'departmentId',
+  expertise: 'expertise',
+  workSampleUrl: 'workSampleUrl',
+  motivation: 'motivation',
+  status: 'status',
+  reviewerId: 'reviewerId',
+  decisionNotes: 'decisionNotes',
+  decidedAt: 'decidedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MentorApplicationScalarFieldEnum = (typeof MentorApplicationScalarFieldEnum)[keyof typeof MentorApplicationScalarFieldEnum]
+
+
+export const ProjectSubmissionScalarFieldEnum = {
+  id: 'id',
+  studentId: 'studentId',
+  departmentId: 'departmentId',
+  trackId: 'trackId',
+  status: 'status',
+  currentVersion: 'currentVersion',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectSubmissionScalarFieldEnum = (typeof ProjectSubmissionScalarFieldEnum)[keyof typeof ProjectSubmissionScalarFieldEnum]
+
+
+export const SubmissionVersionScalarFieldEnum = {
+  id: 'id',
+  submissionId: 'submissionId',
+  version: 'version',
+  projectUrl: 'projectUrl',
+  demoUrl: 'demoUrl',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type SubmissionVersionScalarFieldEnum = (typeof SubmissionVersionScalarFieldEnum)[keyof typeof SubmissionVersionScalarFieldEnum]
+
+
+export const SubmissionFeedbackScalarFieldEnum = {
+  id: 'id',
+  submissionId: 'submissionId',
+  versionId: 'versionId',
+  reviewerId: 'reviewerId',
+  decision: 'decision',
+  body: 'body',
+  createdAt: 'createdAt'
+} as const
+
+export type SubmissionFeedbackScalarFieldEnum = (typeof SubmissionFeedbackScalarFieldEnum)[keyof typeof SubmissionFeedbackScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  linkUrl: 'linkUrl',
+  dedupeKey: 'dedupeKey',
+  isRead: 'isRead',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const ContentReportScalarFieldEnum = {
+  id: 'id',
+  departmentId: 'departmentId',
+  reporterId: 'reporterId',
+  targetType: 'targetType',
+  questionId: 'questionId',
+  answerId: 'answerId',
+  reason: 'reason',
+  status: 'status',
+  resolvedById: 'resolvedById',
+  resolutionNotes: 'resolutionNotes',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ContentReportScalarFieldEnum = (typeof ContentReportScalarFieldEnum)[keyof typeof ContentReportScalarFieldEnum]
+
+
+export const ModerationLogScalarFieldEnum = {
+  id: 'id',
+  departmentId: 'departmentId',
+  actorId: 'actorId',
+  action: 'action',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  details: 'details',
+  createdAt: 'createdAt'
+} as const
+
+export type ModerationLogScalarFieldEnum = (typeof ModerationLogScalarFieldEnum)[keyof typeof ModerationLogScalarFieldEnum]
 
 
 export const SortOrder = {

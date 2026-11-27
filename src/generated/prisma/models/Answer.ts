@@ -192,6 +192,7 @@ export type AnswerWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Answer"> | Date | string
   question?: Prisma.XOR<Prisma.QuestionScalarRelationFilter, Prisma.QuestionWhereInput>
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  reports?: Prisma.ContentReportListRelationFilter
 }
 
 export type AnswerOrderByWithRelationInput = {
@@ -203,6 +204,7 @@ export type AnswerOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   question?: Prisma.QuestionOrderByWithRelationInput
   author?: Prisma.UserOrderByWithRelationInput
+  reports?: Prisma.ContentReportOrderByRelationAggregateInput
 }
 
 export type AnswerWhereUniqueInput = Prisma.AtLeast<{
@@ -217,6 +219,7 @@ export type AnswerWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Answer"> | Date | string
   question?: Prisma.XOR<Prisma.QuestionScalarRelationFilter, Prisma.QuestionWhereInput>
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  reports?: Prisma.ContentReportListRelationFilter
 }, "id">
 
 export type AnswerOrderByWithAggregationInput = {
@@ -250,6 +253,7 @@ export type AnswerCreateInput = {
   updatedAt?: Date | string
   question: Prisma.QuestionCreateNestedOneWithoutAnswersInput
   author: Prisma.UserCreateNestedOneWithoutAnswersInput
+  reports?: Prisma.ContentReportCreateNestedManyWithoutAnswerInput
 }
 
 export type AnswerUncheckedCreateInput = {
@@ -259,6 +263,7 @@ export type AnswerUncheckedCreateInput = {
   body: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  reports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutAnswerInput
 }
 
 export type AnswerUpdateInput = {
@@ -268,6 +273,7 @@ export type AnswerUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   question?: Prisma.QuestionUpdateOneRequiredWithoutAnswersNestedInput
   author?: Prisma.UserUpdateOneRequiredWithoutAnswersNestedInput
+  reports?: Prisma.ContentReportUpdateManyWithoutAnswerNestedInput
 }
 
 export type AnswerUncheckedUpdateInput = {
@@ -277,6 +283,7 @@ export type AnswerUncheckedUpdateInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reports?: Prisma.ContentReportUncheckedUpdateManyWithoutAnswerNestedInput
 }
 
 export type AnswerCreateManyInput = {
@@ -339,6 +346,11 @@ export type AnswerMinOrderByAggregateInput = {
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type AnswerNullableScalarRelationFilter = {
+  is?: Prisma.AnswerWhereInput | null
+  isNot?: Prisma.AnswerWhereInput | null
 }
 
 export type AnswerCreateNestedManyWithoutAuthorInput = {
@@ -425,12 +437,29 @@ export type AnswerUncheckedUpdateManyWithoutQuestionNestedInput = {
   deleteMany?: Prisma.AnswerScalarWhereInput | Prisma.AnswerScalarWhereInput[]
 }
 
+export type AnswerCreateNestedOneWithoutReportsInput = {
+  create?: Prisma.XOR<Prisma.AnswerCreateWithoutReportsInput, Prisma.AnswerUncheckedCreateWithoutReportsInput>
+  connectOrCreate?: Prisma.AnswerCreateOrConnectWithoutReportsInput
+  connect?: Prisma.AnswerWhereUniqueInput
+}
+
+export type AnswerUpdateOneWithoutReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.AnswerCreateWithoutReportsInput, Prisma.AnswerUncheckedCreateWithoutReportsInput>
+  connectOrCreate?: Prisma.AnswerCreateOrConnectWithoutReportsInput
+  upsert?: Prisma.AnswerUpsertWithoutReportsInput
+  disconnect?: Prisma.AnswerWhereInput | boolean
+  delete?: Prisma.AnswerWhereInput | boolean
+  connect?: Prisma.AnswerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AnswerUpdateToOneWithWhereWithoutReportsInput, Prisma.AnswerUpdateWithoutReportsInput>, Prisma.AnswerUncheckedUpdateWithoutReportsInput>
+}
+
 export type AnswerCreateWithoutAuthorInput = {
   id?: string
   body: string
   createdAt?: Date | string
   updatedAt?: Date | string
   question: Prisma.QuestionCreateNestedOneWithoutAnswersInput
+  reports?: Prisma.ContentReportCreateNestedManyWithoutAnswerInput
 }
 
 export type AnswerUncheckedCreateWithoutAuthorInput = {
@@ -439,6 +468,7 @@ export type AnswerUncheckedCreateWithoutAuthorInput = {
   body: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  reports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutAnswerInput
 }
 
 export type AnswerCreateOrConnectWithoutAuthorInput = {
@@ -485,6 +515,7 @@ export type AnswerCreateWithoutQuestionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   author: Prisma.UserCreateNestedOneWithoutAnswersInput
+  reports?: Prisma.ContentReportCreateNestedManyWithoutAnswerInput
 }
 
 export type AnswerUncheckedCreateWithoutQuestionInput = {
@@ -493,6 +524,7 @@ export type AnswerUncheckedCreateWithoutQuestionInput = {
   body: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  reports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutAnswerInput
 }
 
 export type AnswerCreateOrConnectWithoutQuestionInput = {
@@ -521,6 +553,58 @@ export type AnswerUpdateManyWithWhereWithoutQuestionInput = {
   data: Prisma.XOR<Prisma.AnswerUpdateManyMutationInput, Prisma.AnswerUncheckedUpdateManyWithoutQuestionInput>
 }
 
+export type AnswerCreateWithoutReportsInput = {
+  id?: string
+  body: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  question: Prisma.QuestionCreateNestedOneWithoutAnswersInput
+  author: Prisma.UserCreateNestedOneWithoutAnswersInput
+}
+
+export type AnswerUncheckedCreateWithoutReportsInput = {
+  id?: string
+  questionId: string
+  authorId: string
+  body: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AnswerCreateOrConnectWithoutReportsInput = {
+  where: Prisma.AnswerWhereUniqueInput
+  create: Prisma.XOR<Prisma.AnswerCreateWithoutReportsInput, Prisma.AnswerUncheckedCreateWithoutReportsInput>
+}
+
+export type AnswerUpsertWithoutReportsInput = {
+  update: Prisma.XOR<Prisma.AnswerUpdateWithoutReportsInput, Prisma.AnswerUncheckedUpdateWithoutReportsInput>
+  create: Prisma.XOR<Prisma.AnswerCreateWithoutReportsInput, Prisma.AnswerUncheckedCreateWithoutReportsInput>
+  where?: Prisma.AnswerWhereInput
+}
+
+export type AnswerUpdateToOneWithWhereWithoutReportsInput = {
+  where?: Prisma.AnswerWhereInput
+  data: Prisma.XOR<Prisma.AnswerUpdateWithoutReportsInput, Prisma.AnswerUncheckedUpdateWithoutReportsInput>
+}
+
+export type AnswerUpdateWithoutReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  question?: Prisma.QuestionUpdateOneRequiredWithoutAnswersNestedInput
+  author?: Prisma.UserUpdateOneRequiredWithoutAnswersNestedInput
+}
+
+export type AnswerUncheckedUpdateWithoutReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  questionId?: Prisma.StringFieldUpdateOperationsInput | string
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type AnswerCreateManyAuthorInput = {
   id?: string
   questionId: string
@@ -535,6 +619,7 @@ export type AnswerUpdateWithoutAuthorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   question?: Prisma.QuestionUpdateOneRequiredWithoutAnswersNestedInput
+  reports?: Prisma.ContentReportUpdateManyWithoutAnswerNestedInput
 }
 
 export type AnswerUncheckedUpdateWithoutAuthorInput = {
@@ -543,6 +628,7 @@ export type AnswerUncheckedUpdateWithoutAuthorInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reports?: Prisma.ContentReportUncheckedUpdateManyWithoutAnswerNestedInput
 }
 
 export type AnswerUncheckedUpdateManyWithoutAuthorInput = {
@@ -567,6 +653,7 @@ export type AnswerUpdateWithoutQuestionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   author?: Prisma.UserUpdateOneRequiredWithoutAnswersNestedInput
+  reports?: Prisma.ContentReportUpdateManyWithoutAnswerNestedInput
 }
 
 export type AnswerUncheckedUpdateWithoutQuestionInput = {
@@ -575,6 +662,7 @@ export type AnswerUncheckedUpdateWithoutQuestionInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reports?: Prisma.ContentReportUncheckedUpdateManyWithoutAnswerNestedInput
 }
 
 export type AnswerUncheckedUpdateManyWithoutQuestionInput = {
@@ -586,6 +674,35 @@ export type AnswerUncheckedUpdateManyWithoutQuestionInput = {
 }
 
 
+/**
+ * Count Type AnswerCountOutputType
+ */
+
+export type AnswerCountOutputType = {
+  reports: number
+}
+
+export type AnswerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  reports?: boolean | AnswerCountOutputTypeCountReportsArgs
+}
+
+/**
+ * AnswerCountOutputType without action
+ */
+export type AnswerCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AnswerCountOutputType
+   */
+  select?: Prisma.AnswerCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * AnswerCountOutputType without action
+ */
+export type AnswerCountOutputTypeCountReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ContentReportWhereInput
+}
+
 
 export type AnswerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -596,6 +713,8 @@ export type AnswerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   updatedAt?: boolean
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  reports?: boolean | Prisma.Answer$reportsArgs<ExtArgs>
+  _count?: boolean | Prisma.AnswerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["answer"]>
 
 export type AnswerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -633,6 +752,8 @@ export type AnswerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type AnswerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  reports?: boolean | Prisma.Answer$reportsArgs<ExtArgs>
+  _count?: boolean | Prisma.AnswerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AnswerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
@@ -648,6 +769,7 @@ export type $AnswerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     question: Prisma.$QuestionPayload<ExtArgs>
     author: Prisma.$UserPayload<ExtArgs>
+    reports: Prisma.$ContentReportPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1052,6 +1174,7 @@ export interface Prisma__AnswerClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   question<T extends Prisma.QuestionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.QuestionDefaultArgs<ExtArgs>>): Prisma.Prisma__QuestionClient<runtime.Types.Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   author<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  reports<T extends Prisma.Answer$reportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Answer$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContentReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1485,6 +1608,30 @@ export type AnswerDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Answers to delete.
    */
   limit?: number
+}
+
+/**
+ * Answer.reports
+ */
+export type Answer$reportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ContentReport
+   */
+  select?: Prisma.ContentReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ContentReport
+   */
+  omit?: Prisma.ContentReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContentReportInclude<ExtArgs> | null
+  where?: Prisma.ContentReportWhereInput
+  orderBy?: Prisma.ContentReportOrderByWithRelationInput | Prisma.ContentReportOrderByWithRelationInput[]
+  cursor?: Prisma.ContentReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ContentReportScalarFieldEnum | Prisma.ContentReportScalarFieldEnum[]
 }
 
 /**

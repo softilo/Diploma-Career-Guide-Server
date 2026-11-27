@@ -35,6 +35,35 @@ enum QuestionStatus {
   SPAM
 }
 
+enum MentorApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+  FEEDBACK_GIVEN
+  RESUBMITTED
+  APPROVED
+}
+
+enum FeedbackDecision {
+  CHANGES_REQUESTED
+  APPROVED
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+enum ReportTargetType {
+  QUESTION
+  ANSWER
+}
+
 model User {
   id           String     @id @default(uuid()) @db.Uuid
   email        String     @unique
@@ -53,8 +82,16 @@ model User {
   reviewedRevisions GuideRevision[] @relation("GuideReviewer")
   questions         Question[]      @relation("StudentQuestions")
   assignedQuestions Question[]      @relation("MentorAssignedQuestions")
-  answers           Answer[]
-  planProgresses    PlanProgress[]
+  answers               Answer[]
+  planProgresses        PlanProgress[]
+  mentorApplications    MentorApplication[]  @relation("ApplicantApplications")
+  reviewedApplications  MentorApplication[]  @relation("ReviewerApplications")
+  projectSubmissions    ProjectSubmission[]
+  submissionFeedbacks   SubmissionFeedback[]
+  notifications         Notification[]
+  submittedReports      ContentReport[]      @relation("ReporterReports")
+  resolvedReports       ContentReport[]      @relation("ResolverReports")
+  moderationLogs        ModerationLog[]
 
   @@index([globalRole, isActive])
   @@map("users")
@@ -83,9 +120,13 @@ model Department {
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
-  memberships Membership[]
-  tracks      Track[]
-  questions   Question[]
+  memberships        Membership[]
+  tracks             Track[]
+  questions          Question[]
+  mentorApplications MentorApplication[]
+  projectSubmissions ProjectSubmission[]
+  contentReports     ContentReport[]
+  moderationLogs     ModerationLog[]
 
   @@index([isPublished, slug])
   @@map("departments")
@@ -126,8 +167,9 @@ model Track {
   department     Department      @relation(fields: [departmentId], references: [id], onDelete: Cascade)
   steps          TrackStep[]
   revisions      GuideRevision[]
-  questions      Question[]
-  planProgresses PlanProgress[]
+  questions          Question[]
+  planProgresses     PlanProgress[]
+  projectSubmissions ProjectSubmission[]
 
   @@index([departmentId, isPublished])
   @@index([slug, isPublished])
@@ -210,14 +252,18 @@ model Question {
   status           QuestionStatus @default(OPEN)
   assignedMentorId String?        @map("assigned_mentor_id") @db.Uuid
   spamReason       String?        @map("spam_reason")
+  duplicateOfId    String?        @map("duplicate_of_id") @db.Uuid
   createdAt        DateTime       @default(now()) @map("created_at")
   updatedAt        DateTime       @updatedAt @map("updated_at")
 
-  department     Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
-  track          Track      @relation(fields: [trackId], references: [id], onDelete: Cascade)
-  student        User       @relation("StudentQuestions", fields: [studentId], references: [id], onDelete: Cascade)
-  assignedMentor User?      @relation("MentorAssignedQuestions", fields: [assignedMentorId], references: [id], onDelete: SetNull)
+  department     Department      @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  track          Track           @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  student        User            @relation("StudentQuestions", fields: [studentId], references: [id], onDelete: Cascade)
+  assignedMentor User?           @relation("MentorAssignedQuestions", fields: [assignedMentorId], references: [id], onDelete: SetNull)
+  duplicateOf    Question?       @relation("DuplicateQuestion", fields: [duplicateOfId], references: [id], onDelete: SetNull)
+  duplicates     Question[]      @relation("DuplicateQuestion")
   answers        Answer[]
+  reports        ContentReport[]
 
   @@index([departmentId, status, createdAt(sort: Desc)])
   @@index([trackId, status, createdAt(sort: Desc)])
@@ -234,8 +280,9 @@ model Answer {
   createdAt  DateTime @default(now()) @map("created_at")
   updatedAt  DateTime @updatedAt @map("updated_at")
 
-  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
-  author   User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  question Question        @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  author   User            @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  reports  ContentReport[]
 
   @@index([questionId, createdAt(sort: Asc)])
   @@index([authorId])
@@ -257,4 +304,143 @@ model PlanProgress {
   @@unique([userId, trackId])
   @@index([userId, updatedAt(sort: Desc)])
   @@map("plan_progress")
+}
+
+model MentorApplication {
+  id            String                  @id @default(uuid()) @db.Uuid
+  userId        String                  @map("user_id") @db.Uuid
+  departmentId  String                  @map("department_id") @db.Uuid
+  expertise     String
+  workSampleUrl String                  @map("work_sample_url")
+  motivation    String
+  status        MentorApplicationStatus @default(PENDING)
+  reviewerId    String?                 @map("reviewer_id") @db.Uuid
+  decisionNotes String?                 @map("decision_notes")
+  decidedAt     DateTime?               @map("decided_at")
+  createdAt     DateTime                @default(now()) @map("created_at")
+  updatedAt     DateTime                @updatedAt @map("updated_at")
+
+  applicant  User       @relation("ApplicantApplications", fields: [userId], references: [id], onDelete: Cascade)
+  department Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  reviewer   User?      @relation("ReviewerApplications", fields: [reviewerId], references: [id], onDelete: SetNull)
+
+  @@index([departmentId, status, createdAt(sort: Desc)])
+  @@index([userId, departmentId, status])
+  @@map("mentor_applications")
+}
+
+model ProjectSubmission {
+  id             String           @id @default(uuid()) @db.Uuid
+  studentId      String           @map("student_id") @db.Uuid
+  departmentId   String           @map("department_id") @db.Uuid
+  trackId        String           @map("track_id") @db.Uuid
+  status         SubmissionStatus @default(SUBMITTED)
+  currentVersion Int              @default(1) @map("current_version")
+  createdAt      DateTime         @default(now()) @map("created_at")
+  updatedAt      DateTime         @updatedAt @map("updated_at")
+
+  student    User                 @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  department Department           @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  track      Track                @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  versions   SubmissionVersion[]
+  feedbacks  SubmissionFeedback[]
+
+  @@index([departmentId, status, updatedAt(sort: Desc)])
+  @@index([studentId, updatedAt(sort: Desc)])
+  @@map("project_submissions")
+}
+
+model SubmissionVersion {
+  id           String   @id @default(uuid()) @db.Uuid
+  submissionId String   @map("submission_id") @db.Uuid
+  version      Int
+  projectUrl   String   @map("project_url")
+  demoUrl      String?  @map("demo_url")
+  notes        String
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  submission ProjectSubmission    @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  feedbacks  SubmissionFeedback[]
+
+  @@unique([submissionId, version])
+  @@index([submissionId, version(sort: Desc)])
+  @@map("submission_versions")
+}
+
+model SubmissionFeedback {
+  id           String           @id @default(uuid()) @db.Uuid
+  submissionId String           @map("submission_id") @db.Uuid
+  versionId    String           @map("version_id") @db.Uuid
+  reviewerId   String           @map("reviewer_id") @db.Uuid
+  decision     FeedbackDecision
+  body         String
+  createdAt    DateTime         @default(now()) @map("created_at")
+
+  submission ProjectSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  version    SubmissionVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  reviewer   User              @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId, createdAt(sort: Desc)])
+  @@index([versionId])
+  @@map("submission_feedbacks")
+}
+
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  type      String
+  title     String
+  body      String
+  linkUrl   String    @map("link_url")
+  dedupeKey String?   @map("dedupe_key")
+  isRead    Boolean   @default(false) @map("is_read")
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dedupeKey])
+  @@index([userId, isRead, createdAt(sort: Desc)])
+  @@map("notifications")
+}
+
+model ContentReport {
+  id              String           @id @default(uuid()) @db.Uuid
+  departmentId    String           @map("department_id") @db.Uuid
+  reporterId      String           @map("reporter_id") @db.Uuid
+  targetType      ReportTargetType @map("target_type")
+  questionId      String?          @map("question_id") @db.Uuid
+  answerId        String?          @map("answer_id") @db.Uuid
+  reason          String
+  status          ReportStatus     @default(OPEN)
+  resolvedById    String?          @map("resolved_by_id") @db.Uuid
+  resolutionNotes String?          @map("resolution_notes")
+  resolvedAt      DateTime?        @map("resolved_at")
+  createdAt       DateTime         @default(now()) @map("created_at")
+
+  department Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  reporter   User       @relation("ReporterReports", fields: [reporterId], references: [id], onDelete: Cascade)
+  resolvedBy User?      @relation("ResolverReports", fields: [resolvedById], references: [id], onDelete: SetNull)
+  question   Question?  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answer     Answer?    @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  @@index([departmentId, status, createdAt(sort: Desc)])
+  @@map("content_reports")
+}
+
+model ModerationLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  departmentId String   @map("department_id") @db.Uuid
+  actorId      String   @map("actor_id") @db.Uuid
+  action       String
+  targetType   String   @map("target_type")
+  targetId     String   @map("target_id") @db.Uuid
+  details      String?
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  department Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  actor      User       @relation(fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@index([departmentId, createdAt(sort: Desc)])
+  @@map("moderation_logs")
 }

@@ -45,3 +45,47 @@ export const QuestionStatus = {
 } as const
 
 export type QuestionStatus = (typeof QuestionStatus)[keyof typeof QuestionStatus]
+
+
+export const MentorApplicationStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type MentorApplicationStatus = (typeof MentorApplicationStatus)[keyof typeof MentorApplicationStatus]
+
+
+export const SubmissionStatus = {
+  SUBMITTED: 'SUBMITTED',
+  FEEDBACK_GIVEN: 'FEEDBACK_GIVEN',
+  RESUBMITTED: 'RESUBMITTED',
+  APPROVED: 'APPROVED'
+} as const
+
+export type SubmissionStatus = (typeof SubmissionStatus)[keyof typeof SubmissionStatus]
+
+
+export const FeedbackDecision = {
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  APPROVED: 'APPROVED'
+} as const
+
+export type FeedbackDecision = (typeof FeedbackDecision)[keyof typeof FeedbackDecision]
+
+
+export const ReportStatus = {
+  OPEN: 'OPEN',
+  RESOLVED: 'RESOLVED',
+  DISMISSED: 'DISMISSED'
+} as const
+
+export type ReportStatus = (typeof ReportStatus)[keyof typeof ReportStatus]
+
+
+export const ReportTargetType = {
+  QUESTION: 'QUESTION',
+  ANSWER: 'ANSWER'
+} as const
+
+export type ReportTargetType = (typeof ReportTargetType)[keyof typeof ReportTargetType]

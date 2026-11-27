@@ -10,7 +10,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { DepartmentRole } from '../../../generated/prisma/client.js';
+import { DepartmentRole, ReportStatus } from '../../../generated/prisma/client.js';
 
 export class PublishRevisionDto {
   @IsInt()
@@ -110,4 +110,19 @@ export class AppointStaffDto {
   @IsOptional()
   @IsString()
   expertise?: string;
+}
+
+export class MarkDuplicateQuestionDto {
+  @IsString()
+  @IsNotEmpty()
+  duplicateOfId: string;
+}
+
+export class ResolveReportDto {
+  @IsEnum(ReportStatus)
+  status: ReportStatus;
+
+  @IsOptional()
+  @IsString()
+  resolutionNotes?: string;
 }

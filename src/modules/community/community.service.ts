@@ -8,9 +8,14 @@ import {
   DepartmentRole,
   GlobalRole,
   QuestionStatus,
+  ReportTargetType,
 } from '../../generated/prisma/client.js';
 import { RequestActor } from '../../common/guards/auth.guard.js';
-import { CreateAnswerDto, CreateQuestionDto } from './dto/community.dto.js';
+import {
+  CreateAnswerDto,
+  CreateQuestionDto,
+  ReportContentDto,
+} from './dto/community.dto.js';
 
 @Injectable()
 export class CommunityService {
@@ -68,6 +73,13 @@ export class CommunityService {
             memberships: {
               select: { role: true, expertise: true, departmentId: true },
             },
+          },
+        },
+        duplicateOf: {
+          select: {
+            id: true,
+            title: true,
+            track: { select: { slug: true } },
           },
         },
         answers: {
@@ -171,6 +183,7 @@ export class CommunityService {
         track: { select: { id: true, title: true, slug: true } },
         department: { select: { id: true, name: true, slug: true, code: true } },
         assignedMentor: { select: { id: true, name: true } },
+        duplicateOf: { select: { id: true, title: true } },
         answers: {
           orderBy: { createdAt: 'asc' },
           select: {
@@ -180,6 +193,31 @@ export class CommunityService {
             author: { select: { id: true, name: true } },
           },
         },
+      },
+    });
+  }
+
+  async reportQuestion(
+    actor: RequestActor,
+    questionId: string,
+    dto: ReportContentDto,
+  ) {
+    const question = await this.prisma.question.findUnique({
+      where: { id: questionId },
+      select: { id: true, departmentId: true },
+    });
+
+    if (!question) {
+      throw new NotFoundException('Question not found');
+    }
+
+    return this.prisma.contentReport.create({
+      data: {
+        departmentId: question.departmentId,
+        reporterId: actor.userId,
+        targetType: ReportTargetType.QUESTION,
+        questionId: question.id,
+        reason: dto.reason.trim(),
       },
     });
   }

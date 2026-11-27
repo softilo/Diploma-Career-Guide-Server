@@ -8,7 +8,11 @@ import {
 import { CurrentActor, Public, type RequestActor } from '../../common/guards/auth.guard.js';
 import { RateLimit } from '../../common/guards/rate-limit.guard.js';
 import { CommunityService } from './community.service.js';
-import { CreateAnswerDto, CreateQuestionDto } from './dto/community.dto.js';
+import {
+  CreateAnswerDto,
+  CreateQuestionDto,
+  ReportContentDto,
+} from './dto/community.dto.js';
 
 @Controller('questions')
 export class CommunityController {
@@ -42,5 +46,15 @@ export class CommunityController {
   @Get('my/threads')
   async getMyQuestions(@CurrentActor() actor: RequestActor) {
     return this.communityService.getMyQuestions(actor.userId);
+  }
+
+  @RateLimit(10, 60_000)
+  @Post(':id/report')
+  async reportQuestion(
+    @CurrentActor() actor: RequestActor,
+    @Param('id') id: string,
+    @Body() dto: ReportContentDto,
+  ) {
+    return this.communityService.reportQuestion(actor, id, dto);
   }
 }
