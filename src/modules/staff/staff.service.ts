@@ -16,7 +16,10 @@ import { RequestActor } from '../../common/guards/auth.guard.js';
 import {
   AppointStaffDto,
   AssignQuestionDto,
+  CreateEscalationDto,
   CreateRevisionDto,
+  CreateTrackDto,
+  HandleEscalationDto,
   MarkDuplicateQuestionDto,
   PublishRevisionDto,
   RequestChangesDto,
@@ -28,25 +31,47 @@ import {
 export class StaffService {
   constructor(private readonly prisma: PrismaService) {}
 
-  // 1. Revisions Management
-  async getRevisionsQueue(actor: RequestActor, departmentId?: string) {
+  // 1. Revisions Management (supports V3 editorial date filter & stale reminders)
+  async getRevisionsQueue(
+    actor: RequestActor,
+    filters?: { departmentId?: string; reviewedBefore?: string; staleDays?: number },
+  ) {
     const isPlatformAdmin = actor.globalRole === GlobalRole.PLATFORM_ADMIN;
     const allowedDeptIds = isPlatformAdmin
       ? null
       : actor.memberships.map((m) => m.departmentId);
 
-    const whereDept = departmentId
-      ? { id: departmentId }
+    if (
+      filters?.departmentId &&
+      allowedDeptIds &&
+      !allowedDeptIds.includes(filters.departmentId)
+    ) {
+      throw new ForbiddenException('Department is outside your assigned scope');
+    }
+
+    const whereDept = filters?.departmentId
+      ? { id: filters.departmentId }
       : allowedDeptIds
         ? { id: { in: allowedDeptIds } }
         : {};
 
-    return this.prisma.guideRevision.findMany({
-      where: {
-        track: {
-          department: whereDept,
-        },
+    const whereClause: any = {
+      track: {
+        department: whereDept,
       },
+    };
+
+    if (filters?.reviewedBefore) {
+      whereClause.publishedAt = {
+        lte: new Date(filters.reviewedBefore),
+      };
+    }
+
+    const staleThresholdDays = filters?.staleDays ?? 90;
+    const nowMs = Date.now();
+
+    const rows = await this.prisma.guideRevision.findMany({
+      where: whereClause,
       orderBy: { updatedAt: 'desc' },
       include: {
         track: {
@@ -62,6 +87,26 @@ export class StaffService {
         revisionSteps: { orderBy: { orderIndex: 'asc' } },
       },
     });
+
+    const enriched = rows.map((r) => {
+      const refDate = r.publishedAt || r.updatedAt;
+      const daysSinceReview = Math.floor(
+        (nowMs - new Date(refDate).getTime()) / (1000 * 60 * 60 * 24),
+      );
+      const isStale =
+        r.status === RevisionStatus.PUBLISHED && daysSinceReview >= staleThresholdDays;
+      return {
+        ...r,
+        daysSinceReview,
+        isStale,
+      };
+    });
+
+    if (filters?.staleDays !== undefined) {
+      return enriched.filter((r) => r.isStale);
+    }
+
+    return enriched;
   }
 
   async createRevision(actor: RequestActor, dto: CreateRevisionDto) {
@@ -286,6 +331,10 @@ export class StaffService {
       ? null
       : actor.memberships.map((m) => m.departmentId);
 
+    if (departmentId && allowedDeptIds && !allowedDeptIds.includes(departmentId)) {
+      throw new ForbiddenException('Department is outside your assigned scope');
+    }
+
     const whereDept = departmentId
       ? { id: departmentId }
       : allowedDeptIds
@@ -488,6 +537,10 @@ export class StaffService {
           )
           .map((m) => m.departmentId);
 
+    if (departmentId && allowedDeptIds && !allowedDeptIds.includes(departmentId)) {
+      throw new ForbiddenException('Department is outside your assigned scope');
+    }
+
     const whereDept = departmentId
       ? { id: departmentId }
       : allowedDeptIds
@@ -568,6 +621,10 @@ export class StaffService {
       ? null
       : actor.memberships.map((m) => m.departmentId);
 
+    if (departmentId && allowedDeptIds && !allowedDeptIds.includes(departmentId)) {
+      throw new ForbiddenException('Department is outside your assigned scope');
+    }
+
     const whereDept = departmentId
       ? { id: departmentId }
       : allowedDeptIds
@@ -591,6 +648,10 @@ export class StaffService {
     const allowedDeptIds = isPlatformAdmin
       ? null
       : actor.memberships.map((m) => m.departmentId);
+
+    if (departmentId && allowedDeptIds && !allowedDeptIds.includes(departmentId)) {
+      throw new ForbiddenException('Department is outside your assigned scope');
+    }
 
     const whereDept = departmentId
       ? { id: departmentId }
@@ -692,6 +753,381 @@ export class StaffService {
 
     return this.prisma.membership.delete({
       where: { id: membershipId },
+    });
+  }
+
+  // ==================== V3: MULTI-DEPARTMENT ONBOARDING, METRICS & ESCALATIONS ====================
+
+  async getAllDepartmentsForStaff(actor: RequestActor) {
+    const isPlatformAdmin = actor.globalRole === GlobalRole.PLATFORM_ADMIN;
+    const allowedDeptIds = actor.memberships.map((m) => m.departmentId);
+
+    return this.prisma.department.findMany({
+      where: isPlatformAdmin ? {} : { id: { in: allowedDeptIds } },
+      orderBy: { createdAt: 'asc' },
+      include: {
+        tracks: {
+          orderBy: { createdAt: 'asc' },
+          select: {
+            id: true,
+            title: true,
+            slug: true,
+            isPublished: true,
+            publishedRevisionId: true,
+          },
+        },
+      },
+    });
+  }
+
+  async createTrack(actor: RequestActor, dto: CreateTrackDto) {
+    const dept = await this.prisma.department.findUnique({
+      where: { id: dto.departmentId },
+    });
+
+    if (!dept) {
+      throw new NotFoundException('Department not found');
+    }
+
+    const isPlatformAdmin = actor.globalRole === GlobalRole.PLATFORM_ADMIN;
+    const isDeptAdmin = actor.memberships.some(
+      (m) =>
+        m.departmentId === dto.departmentId &&
+        m.role === DepartmentRole.DEPARTMENT_ADMIN,
+    );
+
+    if (!isPlatformAdmin && !isDeptAdmin) {
+      throw new ForbiddenException('Department Admin or Platform Admin permission required');
+    }
+
+    const existingSlug = await this.prisma.track.findUnique({
+      where: { slug: dto.slug.trim().toLowerCase() },
+    });
+
+    if (existingSlug) {
+      throw new ConflictException(`Track with slug '${dto.slug}' already exists`);
+    }
+
+    return this.prisma.track.create({
+      data: {
+        departmentId: dto.departmentId,
+        title: dto.title.trim(),
+        slug: dto.slug.trim().toLowerCase(),
+        summary: dto.summary.trim(),
+        dailyWork: dto.dailyWork.trim(),
+        entryRole: dto.entryRole.trim(),
+        requiredTools: dto.requiredTools.trim(),
+        salaryRange: dto.salaryRange?.trim() || null,
+        isPublished: dept.isPublished,
+      },
+    });
+  }
+
+  async launchDepartment(actor: RequestActor, departmentId: string) {
+    const dept = await this.prisma.department.findUnique({
+      where: { id: departmentId },
+      include: {
+        tracks: {
+          include: {
+            revisions: {
+              where: { status: RevisionStatus.PUBLISHED },
+              take: 1,
+            },
+          },
+        },
+      },
+    });
+
+    if (!dept) {
+      throw new NotFoundException('Department not found');
+    }
+
+    const isPlatformAdmin = actor.globalRole === GlobalRole.PLATFORM_ADMIN;
+    const isDeptAdmin = actor.memberships.some(
+      (m) =>
+        m.departmentId === departmentId &&
+        m.role === DepartmentRole.DEPARTMENT_ADMIN,
+    );
+
+    if (!isPlatformAdmin && !isDeptAdmin) {
+      throw new ForbiddenException('Department Admin or Platform Admin permission required');
+    }
+
+    if (dept.tracks.length === 0) {
+      throw new ConflictException(
+        'Cannot launch department without at least one track and reviewed published guide',
+      );
+    }
+
+    const unreviewedTracks = dept.tracks.filter((t) => t.revisions.length === 0);
+    if (unreviewedTracks.length > 0) {
+      throw new ConflictException(
+        `Launch blocked: all tracks must have a reviewed & published guide (${unreviewedTracks.map((t) => t.title).join(', ')})`,
+      );
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      await tx.track.updateMany({
+        where: { departmentId },
+        data: { isPublished: true },
+      });
+
+      return tx.department.update({
+        where: { id: departmentId },
+        data: {
+          isPublished: true,
+          launchedAt: new Date(),
+        },
+      });
+    });
+  }
+
+  async getDepartmentMetrics(
+    actor: RequestActor,
+    departmentId: string,
+    windowDays = 30,
+  ) {
+    if (!departmentId) {
+      throw new ConflictException('departmentId query parameter is required');
+    }
+
+    const isPlatformAdmin = actor.globalRole === GlobalRole.PLATFORM_ADMIN;
+    const hasDeptAccess = actor.memberships.some(
+      (m) => m.departmentId === departmentId,
+    );
+
+    if (!isPlatformAdmin && !hasDeptAccess) {
+      throw new ForbiddenException(
+        'Metrics are strictly scoped to your assigned departments',
+      );
+    }
+
+    const windowStart = new Date(Date.now() - windowDays * 24 * 60 * 60 * 1000);
+    const nowMs = Date.now();
+
+    // 1. Unanswered Question Age (current OPEN or ASSIGNED questions with 0 answers)
+    const unansweredQuestions = await this.prisma.question.findMany({
+      where: {
+        departmentId,
+        status: { in: [QuestionStatus.OPEN, QuestionStatus.ASSIGNED] },
+        answers: { none: {} },
+      },
+      select: { id: true, title: true, createdAt: true },
+      orderBy: { createdAt: 'asc' },
+    });
+
+    const unansweredAgesHours = unansweredQuestions.map(
+      (q) => (nowMs - new Date(q.createdAt).getTime()) / (1000 * 60 * 60),
+    );
+    const oldestUnansweredHours =
+      unansweredAgesHours.length > 0
+        ? Math.round(Math.max(...unansweredAgesHours) * 10) / 10
+        : null;
+    const avgUnansweredHours =
+      unansweredAgesHours.length > 0
+        ? Math.round(
+            (unansweredAgesHours.reduce((a, b) => a + b, 0) /
+              unansweredAgesHours.length) *
+              10,
+          ) / 10
+        : null;
+
+    // 2. Median Time to First Mentor Answer (within windowDays)
+    const questionsInWindow = await this.prisma.question.findMany({
+      where: {
+        departmentId,
+        status: { not: QuestionStatus.SPAM },
+        createdAt: { gte: windowStart },
+        answers: { some: {} },
+      },
+      select: {
+        id: true,
+        createdAt: true,
+        answers: {
+          orderBy: { createdAt: 'asc' },
+          take: 1,
+          select: { createdAt: true },
+        },
+      },
+    });
+
+    const responseHoursList = questionsInWindow
+      .filter((q) => q.answers.length > 0)
+      .map(
+        (q) =>
+          (new Date(q.answers[0].createdAt).getTime() -
+            new Date(q.createdAt).getTime()) /
+          (1000 * 60 * 60),
+      )
+      .sort((a, b) => a - b);
+
+    let medianFirstAnswerHours: number | null = null;
+    if (responseHoursList.length > 0) {
+      const mid = Math.floor(responseHoursList.length / 2);
+      const rawMedian =
+        responseHoursList.length % 2 !== 0
+          ? responseHoursList[mid]
+          : (responseHoursList[mid - 1] + responseHoursList[mid]) / 2;
+      medianFirstAnswerHours = Math.round(rawMedian * 10) / 10;
+    }
+
+    // 3. Share of Reviewed Submissions That Get Revised (within windowDays)
+    const reviewedSubmissions = await this.prisma.projectSubmission.findMany({
+      where: {
+        departmentId,
+        createdAt: { gte: windowStart },
+        feedbacks: { some: {} },
+      },
+      select: { id: true, currentVersion: true },
+    });
+
+    const reviewedDenominator = reviewedSubmissions.length;
+    const revisedNumerator = reviewedSubmissions.filter(
+      (s) => s.currentVersion > 1,
+    ).length;
+    const revisedSharePercent =
+      reviewedDenominator > 0
+        ? Math.round((revisedNumerator / reviewedDenominator) * 100)
+        : null;
+
+    return {
+      departmentId,
+      windowDays,
+      unansweredQueue: {
+        count: unansweredQuestions.length,
+        oldestAgeHours: oldestUnansweredHours,
+        averageAgeHours: avgUnansweredHours,
+        denominatorDescription: 'বর্তমানে উত্তরবিহীন খোলা প্রশ্নসংখ্যা',
+        emptyDataBehavior:
+          unansweredQuestions.length === 0
+            ? 'এই মুহূর্তে কোনো উত্তরবিহীন প্রশ্ন অপেক্ষমাণ নেই।'
+            : null,
+      },
+      firstAnswerMedian: {
+        medianHours: medianFirstAnswerHours,
+        answeredDenominator: responseHoursList.length,
+        windowDays,
+        denominatorDescription: `গত ${windowDays} দিনে প্রথম উত্তর পাওয়া প্রশ্নসংখ্যা`,
+        emptyDataBehavior:
+          responseHoursList.length === 0
+            ? `গত ${windowDays} দিনে উত্তর দেওয়া কোনো প্রশ্ন পাওয়া যায়নি।`
+            : null,
+      },
+      submissionRevisionRate: {
+        revisedNumerator,
+        reviewedDenominator,
+        percentage: revisedSharePercent,
+        windowDays,
+        denominatorDescription: `গত ${windowDays} দিনে মেন্টর রিভিউ পাওয়া মোট সাবমিশন`,
+        emptyDataBehavior:
+          reviewedDenominator === 0
+            ? `গত ${windowDays} দিনে কোনো রিভিউকৃত সাবমিশন পাওয়া যায়নি।`
+            : null,
+      },
+    };
+  }
+
+  async createEscalation(actor: RequestActor, dto: CreateEscalationDto) {
+    const isPlatformAdmin = actor.globalRole === GlobalRole.PLATFORM_ADMIN;
+    const hasDeptAccess = actor.memberships.some(
+      (m) => m.departmentId === dto.departmentId,
+    );
+
+    if (!isPlatformAdmin && !hasDeptAccess) {
+      throw new ForbiddenException('Staff membership required for this department');
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const escalation = await tx.escalation.create({
+        data: {
+          departmentId: dto.departmentId,
+          createdById: actor.userId,
+          targetType: dto.targetType,
+          targetId: dto.targetId,
+          title: dto.title.trim(),
+          reason: dto.reason.trim(),
+        },
+      });
+
+      await tx.escalationAuditLog.create({
+        data: {
+          escalationId: escalation.id,
+          actorId: actor.userId,
+          action: 'CREATED',
+          notes: dto.reason.trim(),
+        },
+      });
+
+      return escalation;
+    });
+  }
+
+  async getEscalations(actor: RequestActor, departmentId?: string) {
+    const isPlatformAdmin = actor.globalRole === GlobalRole.PLATFORM_ADMIN;
+    const allowedDeptIds = actor.memberships.map((m) => m.departmentId);
+
+    if (departmentId && !isPlatformAdmin && !allowedDeptIds.includes(departmentId)) {
+      throw new ForbiddenException('Department is outside your assigned scope');
+    }
+
+    const whereClause = departmentId
+      ? { departmentId }
+      : isPlatformAdmin
+        ? {}
+        : { departmentId: { in: allowedDeptIds } };
+
+    return this.prisma.escalation.findMany({
+      where: whereClause,
+      orderBy: { createdAt: 'desc' },
+      include: {
+        department: { select: { id: true, name: true, slug: true } },
+        createdBy: { select: { id: true, name: true } },
+        handledBy: { select: { id: true, name: true } },
+        auditLogs: {
+          orderBy: { createdAt: 'asc' },
+          include: { actor: { select: { id: true, name: true } } },
+        },
+      },
+    });
+  }
+
+  async handleEscalation(
+    actor: RequestActor,
+    escalationId: string,
+    dto: HandleEscalationDto,
+  ) {
+    const escalation = await this.prisma.escalation.findUnique({
+      where: { id: escalationId },
+    });
+
+    if (!escalation) {
+      throw new NotFoundException('Escalation not found');
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const updated = await tx.escalation.update({
+        where: { id: escalationId },
+        data: {
+          status: dto.status,
+          handledById: actor.userId,
+          resolutionNotes: dto.resolutionNotes?.trim() || null,
+          resolvedAt:
+            dto.status === 'RESOLVED' || dto.status === 'DISMISSED'
+              ? new Date()
+              : null,
+        },
+      });
+
+      await tx.escalationAuditLog.create({
+        data: {
+          escalationId,
+          actorId: actor.userId,
+          action: `STATUS_${dto.status}`,
+          notes: dto.resolutionNotes?.trim() || null,
+        },
+      });
+
+      return updated;
     });
   }
 }

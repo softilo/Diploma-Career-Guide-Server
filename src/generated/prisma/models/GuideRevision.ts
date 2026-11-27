@@ -755,10 +755,6 @@ export type EnumRevisionStatusFieldUpdateOperationsInput = {
   set?: $Enums.RevisionStatus
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type GuideRevisionCreateNestedOneWithoutRevisionStepsInput = {
   create?: Prisma.XOR<Prisma.GuideRevisionCreateWithoutRevisionStepsInput, Prisma.GuideRevisionUncheckedCreateWithoutRevisionStepsInput>
   connectOrCreate?: Prisma.GuideRevisionCreateOrConnectWithoutRevisionStepsInput

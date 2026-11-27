@@ -107,3 +107,13 @@ export type ContentReport = Prisma.ContentReportModel
  * 
  */
 export type ModerationLog = Prisma.ModerationLogModel
+/**
+ * Model Escalation
+ * 
+ */
+export type Escalation = Prisma.EscalationModel
+/**
+ * Model EscalationAuditLog
+ * 
+ */
+export type EscalationAuditLog = Prisma.EscalationAuditLogModel

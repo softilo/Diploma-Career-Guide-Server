@@ -89,3 +89,13 @@ export const ReportTargetType = {
 } as const
 
 export type ReportTargetType = (typeof ReportTargetType)[keyof typeof ReportTargetType]
+
+
+export const EscalationStatus = {
+  OPEN: 'OPEN',
+  IN_REVIEW: 'IN_REVIEW',
+  RESOLVED: 'RESOLVED',
+  DISMISSED: 'DISMISSED'
+} as const
+
+export type EscalationStatus = (typeof EscalationStatus)[keyof typeof EscalationStatus]

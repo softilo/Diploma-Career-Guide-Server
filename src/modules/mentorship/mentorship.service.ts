@@ -102,6 +102,10 @@ export class MentorshipService {
       throw new ForbiddenException('Department Admin permission required to review applications');
     }
 
+    if (departmentId && !isPlatformAdmin && !adminDeptIds.includes(departmentId)) {
+      throw new ForbiddenException('Department is outside your assigned scope');
+    }
+
     const whereDept = departmentId
       ? { id: departmentId }
       : isPlatformAdmin
@@ -404,6 +408,10 @@ export class MentorshipService {
 
     if (!isPlatformAdmin && reviewerDeptIds.length === 0) {
       throw new ForbiddenException('Mentor or Department Admin permission required');
+    }
+
+    if (departmentId && !isPlatformAdmin && !reviewerDeptIds.includes(departmentId)) {
+      throw new ForbiddenException('Department is outside your assigned scope');
     }
 
     const whereDept = departmentId

@@ -34,8 +34,9 @@ export class DepartmentsService {
   }
 
   async findBySlug(slug: string) {
-    const dept = await this.prisma.department.findUnique({
-      where: { slug },
+    // V3 launch gate: unlaunched departments stay hidden from the public catalog
+    const dept = await this.prisma.department.findFirst({
+      where: { slug, isPublished: true },
       select: {
         id: true,
         name: true,
@@ -211,6 +212,7 @@ export class DepartmentsService {
         code: dto.code.trim().toUpperCase(),
         slug: dto.slug.trim().toLowerCase(),
         description: dto.description?.trim(),
+        isPublished: false,
       },
     });
   }

@@ -414,7 +414,9 @@ export const ModelName = {
   SubmissionFeedback: 'SubmissionFeedback',
   Notification: 'Notification',
   ContentReport: 'ContentReport',
-  ModerationLog: 'ModerationLog'
+  ModerationLog: 'ModerationLog',
+  Escalation: 'Escalation',
+  EscalationAuditLog: 'EscalationAuditLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -430,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "department" | "membership" | "track" | "trackStep" | "guideRevision" | "revisionStep" | "question" | "answer" | "planProgress" | "mentorApplication" | "projectSubmission" | "submissionVersion" | "submissionFeedback" | "notification" | "contentReport" | "moderationLog"
+    modelProps: "user" | "session" | "department" | "membership" | "track" | "trackStep" | "guideRevision" | "revisionStep" | "question" | "answer" | "planProgress" | "mentorApplication" | "projectSubmission" | "submissionVersion" | "submissionFeedback" | "notification" | "contentReport" | "moderationLog" | "escalation" | "escalationAuditLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1766,6 +1768,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Escalation: {
+      payload: Prisma.$EscalationPayload<ExtArgs>
+      fields: Prisma.EscalationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EscalationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EscalationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationPayload>
+        }
+        findFirst: {
+          args: Prisma.EscalationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EscalationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationPayload>
+        }
+        findMany: {
+          args: Prisma.EscalationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationPayload>[]
+        }
+        create: {
+          args: Prisma.EscalationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationPayload>
+        }
+        createMany: {
+          args: Prisma.EscalationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EscalationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationPayload>[]
+        }
+        delete: {
+          args: Prisma.EscalationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationPayload>
+        }
+        update: {
+          args: Prisma.EscalationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationPayload>
+        }
+        deleteMany: {
+          args: Prisma.EscalationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EscalationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EscalationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationPayload>[]
+        }
+        upsert: {
+          args: Prisma.EscalationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationPayload>
+        }
+        aggregate: {
+          args: Prisma.EscalationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEscalation>
+        }
+        groupBy: {
+          args: Prisma.EscalationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EscalationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EscalationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EscalationCountAggregateOutputType> | number
+        }
+      }
+    }
+    EscalationAuditLog: {
+      payload: Prisma.$EscalationAuditLogPayload<ExtArgs>
+      fields: Prisma.EscalationAuditLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EscalationAuditLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationAuditLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EscalationAuditLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationAuditLogPayload>
+        }
+        findFirst: {
+          args: Prisma.EscalationAuditLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationAuditLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EscalationAuditLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationAuditLogPayload>
+        }
+        findMany: {
+          args: Prisma.EscalationAuditLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationAuditLogPayload>[]
+        }
+        create: {
+          args: Prisma.EscalationAuditLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationAuditLogPayload>
+        }
+        createMany: {
+          args: Prisma.EscalationAuditLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EscalationAuditLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationAuditLogPayload>[]
+        }
+        delete: {
+          args: Prisma.EscalationAuditLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationAuditLogPayload>
+        }
+        update: {
+          args: Prisma.EscalationAuditLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationAuditLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.EscalationAuditLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EscalationAuditLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EscalationAuditLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationAuditLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.EscalationAuditLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EscalationAuditLogPayload>
+        }
+        aggregate: {
+          args: Prisma.EscalationAuditLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEscalationAuditLog>
+        }
+        groupBy: {
+          args: Prisma.EscalationAuditLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EscalationAuditLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EscalationAuditLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EscalationAuditLogCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1839,6 +1989,7 @@ export const DepartmentScalarFieldEnum = {
   code: 'code',
   description: 'description',
   isPublished: 'isPublished',
+  launchedAt: 'launchedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2082,6 +2233,37 @@ export const ModerationLogScalarFieldEnum = {
 export type ModerationLogScalarFieldEnum = (typeof ModerationLogScalarFieldEnum)[keyof typeof ModerationLogScalarFieldEnum]
 
 
+export const EscalationScalarFieldEnum = {
+  id: 'id',
+  departmentId: 'departmentId',
+  createdById: 'createdById',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  title: 'title',
+  reason: 'reason',
+  status: 'status',
+  handledById: 'handledById',
+  resolutionNotes: 'resolutionNotes',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EscalationScalarFieldEnum = (typeof EscalationScalarFieldEnum)[keyof typeof EscalationScalarFieldEnum]
+
+
+export const EscalationAuditLogScalarFieldEnum = {
+  id: 'id',
+  escalationId: 'escalationId',
+  actorId: 'actorId',
+  action: 'action',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type EscalationAuditLogScalarFieldEnum = (typeof EscalationAuditLogScalarFieldEnum)[keyof typeof EscalationAuditLogScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2318,6 +2500,20 @@ export type ListEnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
+ * Reference to a field of type 'EscalationStatus'
+ */
+export type EnumEscalationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EscalationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'EscalationStatus[]'
+ */
+export type ListEnumEscalationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EscalationStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -2499,6 +2695,8 @@ export type GlobalOmitConfig = {
   notification?: Prisma.NotificationOmit
   contentReport?: Prisma.ContentReportOmit
   moderationLog?: Prisma.ModerationLogOmit
+  escalation?: Prisma.EscalationOmit
+  escalationAuditLog?: Prisma.EscalationAuditLogOmit
 }
 
 /* Types for Logging */

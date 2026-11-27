@@ -64,6 +64,13 @@ enum ReportTargetType {
   ANSWER
 }
 
+enum EscalationStatus {
+  OPEN
+  IN_REVIEW
+  RESOLVED
+  DISMISSED
+}
+
 model User {
   id           String     @id @default(uuid()) @db.Uuid
   email        String     @unique
@@ -92,6 +99,9 @@ model User {
   submittedReports      ContentReport[]      @relation("ReporterReports")
   resolvedReports       ContentReport[]      @relation("ResolverReports")
   moderationLogs        ModerationLog[]
+  createdEscalations    Escalation[]         @relation("EscalationCreator")
+  handledEscalations    Escalation[]         @relation("EscalationHandler")
+  escalationAuditLogs   EscalationAuditLog[]
 
   @@index([globalRole, isActive])
   @@map("users")
@@ -116,9 +126,10 @@ model Department {
   slug        String   @unique
   code        String   @unique
   description String?
-  isPublished Boolean  @default(true) @map("is_published")
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
+  isPublished Boolean   @default(true) @map("is_published")
+  launchedAt  DateTime? @map("launched_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
 
   memberships        Membership[]
   tracks             Track[]
@@ -127,6 +138,7 @@ model Department {
   projectSubmissions ProjectSubmission[]
   contentReports     ContentReport[]
   moderationLogs     ModerationLog[]
+  escalations        Escalation[]
 
   @@index([isPublished, slug])
   @@map("departments")
@@ -443,4 +455,44 @@ model ModerationLog {
 
   @@index([departmentId, createdAt(sort: Desc)])
   @@map("moderation_logs")
+}
+
+model Escalation {
+  id              String           @id @default(uuid()) @db.Uuid
+  departmentId    String           @map("department_id") @db.Uuid
+  createdById     String           @map("created_by_id") @db.Uuid
+  targetType      String           @map("target_type")
+  targetId        String           @map("target_id")
+  title           String
+  reason          String
+  status          EscalationStatus @default(OPEN)
+  handledById     String?          @map("handled_by_id") @db.Uuid
+  resolutionNotes String?          @map("resolution_notes")
+  resolvedAt      DateTime?        @map("resolved_at")
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+
+  department Department           @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  createdBy  User                 @relation("EscalationCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  handledBy  User?                @relation("EscalationHandler", fields: [handledById], references: [id], onDelete: SetNull)
+  auditLogs  EscalationAuditLog[]
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([departmentId, status])
+  @@map("escalations")
+}
+
+model EscalationAuditLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  escalationId String   @map("escalation_id") @db.Uuid
+  actorId      String   @map("actor_id") @db.Uuid
+  action       String
+  notes        String?
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  escalation Escalation @relation(fields: [escalationId], references: [id], onDelete: Cascade)
+  actor      User       @relation(fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@index([escalationId, createdAt(sort: Asc)])
+  @@map("escalation_audit_logs")
 }

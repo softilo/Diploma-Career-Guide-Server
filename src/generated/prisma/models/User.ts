@@ -238,6 +238,9 @@ export type UserWhereInput = {
   submittedReports?: Prisma.ContentReportListRelationFilter
   resolvedReports?: Prisma.ContentReportListRelationFilter
   moderationLogs?: Prisma.ModerationLogListRelationFilter
+  createdEscalations?: Prisma.EscalationListRelationFilter
+  handledEscalations?: Prisma.EscalationListRelationFilter
+  escalationAuditLogs?: Prisma.EscalationAuditLogListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -267,6 +270,9 @@ export type UserOrderByWithRelationInput = {
   submittedReports?: Prisma.ContentReportOrderByRelationAggregateInput
   resolvedReports?: Prisma.ContentReportOrderByRelationAggregateInput
   moderationLogs?: Prisma.ModerationLogOrderByRelationAggregateInput
+  createdEscalations?: Prisma.EscalationOrderByRelationAggregateInput
+  handledEscalations?: Prisma.EscalationOrderByRelationAggregateInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -299,6 +305,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   submittedReports?: Prisma.ContentReportListRelationFilter
   resolvedReports?: Prisma.ContentReportListRelationFilter
   moderationLogs?: Prisma.ModerationLogListRelationFilter
+  createdEscalations?: Prisma.EscalationListRelationFilter
+  handledEscalations?: Prisma.EscalationListRelationFilter
+  escalationAuditLogs?: Prisma.EscalationAuditLogListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -360,6 +369,9 @@ export type UserCreateInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -389,6 +401,9 @@ export type UserUncheckedCreateInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserUpdateInput = {
@@ -418,6 +433,9 @@ export type UserUpdateInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -447,6 +465,9 @@ export type UserUncheckedUpdateInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -789,6 +810,50 @@ export type UserUpdateOneRequiredWithoutModerationLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutModerationLogsInput, Prisma.UserUpdateWithoutModerationLogsInput>, Prisma.UserUncheckedUpdateWithoutModerationLogsInput>
 }
 
+export type UserCreateNestedOneWithoutCreatedEscalationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedEscalationsInput, Prisma.UserUncheckedCreateWithoutCreatedEscalationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedEscalationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutHandledEscalationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHandledEscalationsInput, Prisma.UserUncheckedCreateWithoutHandledEscalationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHandledEscalationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedEscalationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedEscalationsInput, Prisma.UserUncheckedCreateWithoutCreatedEscalationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedEscalationsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedEscalationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedEscalationsInput, Prisma.UserUpdateWithoutCreatedEscalationsInput>, Prisma.UserUncheckedUpdateWithoutCreatedEscalationsInput>
+}
+
+export type UserUpdateOneWithoutHandledEscalationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutHandledEscalationsInput, Prisma.UserUncheckedCreateWithoutHandledEscalationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutHandledEscalationsInput
+  upsert?: Prisma.UserUpsertWithoutHandledEscalationsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutHandledEscalationsInput, Prisma.UserUpdateWithoutHandledEscalationsInput>, Prisma.UserUncheckedUpdateWithoutHandledEscalationsInput>
+}
+
+export type UserCreateNestedOneWithoutEscalationAuditLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEscalationAuditLogsInput, Prisma.UserUncheckedCreateWithoutEscalationAuditLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEscalationAuditLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutEscalationAuditLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEscalationAuditLogsInput, Prisma.UserUncheckedCreateWithoutEscalationAuditLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEscalationAuditLogsInput
+  upsert?: Prisma.UserUpsertWithoutEscalationAuditLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEscalationAuditLogsInput, Prisma.UserUpdateWithoutEscalationAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutEscalationAuditLogsInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id?: string
   email: string
@@ -815,6 +880,9 @@ export type UserCreateWithoutSessionsInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -843,6 +911,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -887,6 +958,9 @@ export type UserUpdateWithoutSessionsInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -915,6 +989,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutMembershipsInput = {
@@ -943,6 +1020,9 @@ export type UserCreateWithoutMembershipsInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -971,6 +1051,9 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -1015,6 +1098,9 @@ export type UserUpdateWithoutMembershipsInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -1043,6 +1129,9 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutAuthoredRevisionsInput = {
@@ -1071,6 +1160,9 @@ export type UserCreateWithoutAuthoredRevisionsInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutAuthoredRevisionsInput = {
@@ -1099,6 +1191,9 @@ export type UserUncheckedCreateWithoutAuthoredRevisionsInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutAuthoredRevisionsInput = {
@@ -1132,6 +1227,9 @@ export type UserCreateWithoutReviewedRevisionsInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutReviewedRevisionsInput = {
@@ -1160,6 +1258,9 @@ export type UserUncheckedCreateWithoutReviewedRevisionsInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutReviewedRevisionsInput = {
@@ -1204,6 +1305,9 @@ export type UserUpdateWithoutAuthoredRevisionsInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuthoredRevisionsInput = {
@@ -1232,6 +1336,9 @@ export type UserUncheckedUpdateWithoutAuthoredRevisionsInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUpsertWithoutReviewedRevisionsInput = {
@@ -1271,6 +1378,9 @@ export type UserUpdateWithoutReviewedRevisionsInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedRevisionsInput = {
@@ -1299,6 +1409,9 @@ export type UserUncheckedUpdateWithoutReviewedRevisionsInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutQuestionsInput = {
@@ -1327,6 +1440,9 @@ export type UserCreateWithoutQuestionsInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutQuestionsInput = {
@@ -1355,6 +1471,9 @@ export type UserUncheckedCreateWithoutQuestionsInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutQuestionsInput = {
@@ -1388,6 +1507,9 @@ export type UserCreateWithoutAssignedQuestionsInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutAssignedQuestionsInput = {
@@ -1416,6 +1538,9 @@ export type UserUncheckedCreateWithoutAssignedQuestionsInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutAssignedQuestionsInput = {
@@ -1460,6 +1585,9 @@ export type UserUpdateWithoutQuestionsInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuestionsInput = {
@@ -1488,6 +1616,9 @@ export type UserUncheckedUpdateWithoutQuestionsInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUpsertWithoutAssignedQuestionsInput = {
@@ -1527,6 +1658,9 @@ export type UserUpdateWithoutAssignedQuestionsInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedQuestionsInput = {
@@ -1555,6 +1689,9 @@ export type UserUncheckedUpdateWithoutAssignedQuestionsInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutAnswersInput = {
@@ -1583,6 +1720,9 @@ export type UserCreateWithoutAnswersInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutAnswersInput = {
@@ -1611,6 +1751,9 @@ export type UserUncheckedCreateWithoutAnswersInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutAnswersInput = {
@@ -1655,6 +1798,9 @@ export type UserUpdateWithoutAnswersInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAnswersInput = {
@@ -1683,6 +1829,9 @@ export type UserUncheckedUpdateWithoutAnswersInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutPlanProgressesInput = {
@@ -1711,6 +1860,9 @@ export type UserCreateWithoutPlanProgressesInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutPlanProgressesInput = {
@@ -1739,6 +1891,9 @@ export type UserUncheckedCreateWithoutPlanProgressesInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutPlanProgressesInput = {
@@ -1783,6 +1938,9 @@ export type UserUpdateWithoutPlanProgressesInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlanProgressesInput = {
@@ -1811,6 +1969,9 @@ export type UserUncheckedUpdateWithoutPlanProgressesInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutMentorApplicationsInput = {
@@ -1839,6 +2000,9 @@ export type UserCreateWithoutMentorApplicationsInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutMentorApplicationsInput = {
@@ -1867,6 +2031,9 @@ export type UserUncheckedCreateWithoutMentorApplicationsInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutMentorApplicationsInput = {
@@ -1900,6 +2067,9 @@ export type UserCreateWithoutReviewedApplicationsInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutReviewedApplicationsInput = {
@@ -1928,6 +2098,9 @@ export type UserUncheckedCreateWithoutReviewedApplicationsInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutReviewedApplicationsInput = {
@@ -1972,6 +2145,9 @@ export type UserUpdateWithoutMentorApplicationsInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMentorApplicationsInput = {
@@ -2000,6 +2176,9 @@ export type UserUncheckedUpdateWithoutMentorApplicationsInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUpsertWithoutReviewedApplicationsInput = {
@@ -2039,6 +2218,9 @@ export type UserUpdateWithoutReviewedApplicationsInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedApplicationsInput = {
@@ -2067,6 +2249,9 @@ export type UserUncheckedUpdateWithoutReviewedApplicationsInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutProjectSubmissionsInput = {
@@ -2095,6 +2280,9 @@ export type UserCreateWithoutProjectSubmissionsInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutProjectSubmissionsInput = {
@@ -2123,6 +2311,9 @@ export type UserUncheckedCreateWithoutProjectSubmissionsInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutProjectSubmissionsInput = {
@@ -2167,6 +2358,9 @@ export type UserUpdateWithoutProjectSubmissionsInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectSubmissionsInput = {
@@ -2195,6 +2389,9 @@ export type UserUncheckedUpdateWithoutProjectSubmissionsInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutSubmissionFeedbacksInput = {
@@ -2223,6 +2420,9 @@ export type UserCreateWithoutSubmissionFeedbacksInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutSubmissionFeedbacksInput = {
@@ -2251,6 +2451,9 @@ export type UserUncheckedCreateWithoutSubmissionFeedbacksInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutSubmissionFeedbacksInput = {
@@ -2295,6 +2498,9 @@ export type UserUpdateWithoutSubmissionFeedbacksInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubmissionFeedbacksInput = {
@@ -2323,6 +2529,9 @@ export type UserUncheckedUpdateWithoutSubmissionFeedbacksInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -2351,6 +2560,9 @@ export type UserCreateWithoutNotificationsInput = {
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -2379,6 +2591,9 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -2423,6 +2638,9 @@ export type UserUpdateWithoutNotificationsInput = {
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -2451,6 +2669,9 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutSubmittedReportsInput = {
@@ -2479,6 +2700,9 @@ export type UserCreateWithoutSubmittedReportsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutSubmittedReportsInput = {
@@ -2507,6 +2731,9 @@ export type UserUncheckedCreateWithoutSubmittedReportsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutSubmittedReportsInput = {
@@ -2540,6 +2767,9 @@ export type UserCreateWithoutResolvedReportsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutResolvedReportsInput = {
@@ -2568,6 +2798,9 @@ export type UserUncheckedCreateWithoutResolvedReportsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutResolvedReportsInput = {
@@ -2612,6 +2845,9 @@ export type UserUpdateWithoutSubmittedReportsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubmittedReportsInput = {
@@ -2640,6 +2876,9 @@ export type UserUncheckedUpdateWithoutSubmittedReportsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUpsertWithoutResolvedReportsInput = {
@@ -2679,6 +2918,9 @@ export type UserUpdateWithoutResolvedReportsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResolvedReportsInput = {
@@ -2707,6 +2949,9 @@ export type UserUncheckedUpdateWithoutResolvedReportsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutModerationLogsInput = {
@@ -2735,6 +2980,9 @@ export type UserCreateWithoutModerationLogsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutModerationLogsInput = {
@@ -2763,6 +3011,9 @@ export type UserUncheckedCreateWithoutModerationLogsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
   resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutModerationLogsInput = {
@@ -2807,6 +3058,9 @@ export type UserUpdateWithoutModerationLogsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutModerationLogsInput = {
@@ -2835,6 +3089,429 @@ export type UserUncheckedUpdateWithoutModerationLogsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
   resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutCreatedEscalationsInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  globalRole?: $Enums.GlobalRole
+  avatarUrl?: string | null
+  bio?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  authoredRevisions?: Prisma.GuideRevisionCreateNestedManyWithoutAuthorInput
+  reviewedRevisions?: Prisma.GuideRevisionCreateNestedManyWithoutReviewerInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutStudentInput
+  assignedQuestions?: Prisma.QuestionCreateNestedManyWithoutAssignedMentorInput
+  answers?: Prisma.AnswerCreateNestedManyWithoutAuthorInput
+  planProgresses?: Prisma.PlanProgressCreateNestedManyWithoutUserInput
+  mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutApplicantInput
+  reviewedApplications?: Prisma.MentorApplicationCreateNestedManyWithoutReviewerInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutStudentInput
+  submissionFeedbacks?: Prisma.SubmissionFeedbackCreateNestedManyWithoutReviewerInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
+  resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
+  moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutCreatedEscalationsInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  globalRole?: $Enums.GlobalRole
+  avatarUrl?: string | null
+  bio?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  authoredRevisions?: Prisma.GuideRevisionUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedRevisions?: Prisma.GuideRevisionUncheckedCreateNestedManyWithoutReviewerInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutStudentInput
+  assignedQuestions?: Prisma.QuestionUncheckedCreateNestedManyWithoutAssignedMentorInput
+  answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutAuthorInput
+  planProgresses?: Prisma.PlanProgressUncheckedCreateNestedManyWithoutUserInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutStudentInput
+  submissionFeedbacks?: Prisma.SubmissionFeedbackUncheckedCreateNestedManyWithoutReviewerInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
+  resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
+  moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutCreatedEscalationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedEscalationsInput, Prisma.UserUncheckedCreateWithoutCreatedEscalationsInput>
+}
+
+export type UserCreateWithoutHandledEscalationsInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  globalRole?: $Enums.GlobalRole
+  avatarUrl?: string | null
+  bio?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  authoredRevisions?: Prisma.GuideRevisionCreateNestedManyWithoutAuthorInput
+  reviewedRevisions?: Prisma.GuideRevisionCreateNestedManyWithoutReviewerInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutStudentInput
+  assignedQuestions?: Prisma.QuestionCreateNestedManyWithoutAssignedMentorInput
+  answers?: Prisma.AnswerCreateNestedManyWithoutAuthorInput
+  planProgresses?: Prisma.PlanProgressCreateNestedManyWithoutUserInput
+  mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutApplicantInput
+  reviewedApplications?: Prisma.MentorApplicationCreateNestedManyWithoutReviewerInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutStudentInput
+  submissionFeedbacks?: Prisma.SubmissionFeedbackCreateNestedManyWithoutReviewerInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
+  resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
+  moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutHandledEscalationsInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  globalRole?: $Enums.GlobalRole
+  avatarUrl?: string | null
+  bio?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  authoredRevisions?: Prisma.GuideRevisionUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedRevisions?: Prisma.GuideRevisionUncheckedCreateNestedManyWithoutReviewerInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutStudentInput
+  assignedQuestions?: Prisma.QuestionUncheckedCreateNestedManyWithoutAssignedMentorInput
+  answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutAuthorInput
+  planProgresses?: Prisma.PlanProgressUncheckedCreateNestedManyWithoutUserInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutStudentInput
+  submissionFeedbacks?: Prisma.SubmissionFeedbackUncheckedCreateNestedManyWithoutReviewerInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
+  resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
+  moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutHandledEscalationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutHandledEscalationsInput, Prisma.UserUncheckedCreateWithoutHandledEscalationsInput>
+}
+
+export type UserUpsertWithoutCreatedEscalationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedEscalationsInput, Prisma.UserUncheckedUpdateWithoutCreatedEscalationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedEscalationsInput, Prisma.UserUncheckedCreateWithoutCreatedEscalationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedEscalationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedEscalationsInput, Prisma.UserUncheckedUpdateWithoutCreatedEscalationsInput>
+}
+
+export type UserUpdateWithoutCreatedEscalationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  authoredRevisions?: Prisma.GuideRevisionUpdateManyWithoutAuthorNestedInput
+  reviewedRevisions?: Prisma.GuideRevisionUpdateManyWithoutReviewerNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutStudentNestedInput
+  assignedQuestions?: Prisma.QuestionUpdateManyWithoutAssignedMentorNestedInput
+  answers?: Prisma.AnswerUpdateManyWithoutAuthorNestedInput
+  planProgresses?: Prisma.PlanProgressUpdateManyWithoutUserNestedInput
+  mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.MentorApplicationUpdateManyWithoutReviewerNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutStudentNestedInput
+  submissionFeedbacks?: Prisma.SubmissionFeedbackUpdateManyWithoutReviewerNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
+  resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
+  moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedEscalationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  authoredRevisions?: Prisma.GuideRevisionUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedRevisions?: Prisma.GuideRevisionUncheckedUpdateManyWithoutReviewerNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutStudentNestedInput
+  assignedQuestions?: Prisma.QuestionUncheckedUpdateManyWithoutAssignedMentorNestedInput
+  answers?: Prisma.AnswerUncheckedUpdateManyWithoutAuthorNestedInput
+  planProgresses?: Prisma.PlanProgressUncheckedUpdateManyWithoutUserNestedInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  submissionFeedbacks?: Prisma.SubmissionFeedbackUncheckedUpdateManyWithoutReviewerNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
+  resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutHandledEscalationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutHandledEscalationsInput, Prisma.UserUncheckedUpdateWithoutHandledEscalationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutHandledEscalationsInput, Prisma.UserUncheckedCreateWithoutHandledEscalationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutHandledEscalationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutHandledEscalationsInput, Prisma.UserUncheckedUpdateWithoutHandledEscalationsInput>
+}
+
+export type UserUpdateWithoutHandledEscalationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  authoredRevisions?: Prisma.GuideRevisionUpdateManyWithoutAuthorNestedInput
+  reviewedRevisions?: Prisma.GuideRevisionUpdateManyWithoutReviewerNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutStudentNestedInput
+  assignedQuestions?: Prisma.QuestionUpdateManyWithoutAssignedMentorNestedInput
+  answers?: Prisma.AnswerUpdateManyWithoutAuthorNestedInput
+  planProgresses?: Prisma.PlanProgressUpdateManyWithoutUserNestedInput
+  mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.MentorApplicationUpdateManyWithoutReviewerNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutStudentNestedInput
+  submissionFeedbacks?: Prisma.SubmissionFeedbackUpdateManyWithoutReviewerNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
+  resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
+  moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutHandledEscalationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  authoredRevisions?: Prisma.GuideRevisionUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedRevisions?: Prisma.GuideRevisionUncheckedUpdateManyWithoutReviewerNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutStudentNestedInput
+  assignedQuestions?: Prisma.QuestionUncheckedUpdateManyWithoutAssignedMentorNestedInput
+  answers?: Prisma.AnswerUncheckedUpdateManyWithoutAuthorNestedInput
+  planProgresses?: Prisma.PlanProgressUncheckedUpdateManyWithoutUserNestedInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  submissionFeedbacks?: Prisma.SubmissionFeedbackUncheckedUpdateManyWithoutReviewerNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
+  resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  escalationAuditLogs?: Prisma.EscalationAuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutEscalationAuditLogsInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  globalRole?: $Enums.GlobalRole
+  avatarUrl?: string | null
+  bio?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  authoredRevisions?: Prisma.GuideRevisionCreateNestedManyWithoutAuthorInput
+  reviewedRevisions?: Prisma.GuideRevisionCreateNestedManyWithoutReviewerInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutStudentInput
+  assignedQuestions?: Prisma.QuestionCreateNestedManyWithoutAssignedMentorInput
+  answers?: Prisma.AnswerCreateNestedManyWithoutAuthorInput
+  planProgresses?: Prisma.PlanProgressCreateNestedManyWithoutUserInput
+  mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutApplicantInput
+  reviewedApplications?: Prisma.MentorApplicationCreateNestedManyWithoutReviewerInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutStudentInput
+  submissionFeedbacks?: Prisma.SubmissionFeedbackCreateNestedManyWithoutReviewerInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  submittedReports?: Prisma.ContentReportCreateNestedManyWithoutReporterInput
+  resolvedReports?: Prisma.ContentReportCreateNestedManyWithoutResolvedByInput
+  moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationCreateNestedManyWithoutHandledByInput
+}
+
+export type UserUncheckedCreateWithoutEscalationAuditLogsInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  globalRole?: $Enums.GlobalRole
+  avatarUrl?: string | null
+  bio?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  authoredRevisions?: Prisma.GuideRevisionUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedRevisions?: Prisma.GuideRevisionUncheckedCreateNestedManyWithoutReviewerInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutStudentInput
+  assignedQuestions?: Prisma.QuestionUncheckedCreateNestedManyWithoutAssignedMentorInput
+  answers?: Prisma.AnswerUncheckedCreateNestedManyWithoutAuthorInput
+  planProgresses?: Prisma.PlanProgressUncheckedCreateNestedManyWithoutUserInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutApplicantInput
+  reviewedApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutReviewerInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutStudentInput
+  submissionFeedbacks?: Prisma.SubmissionFeedbackUncheckedCreateNestedManyWithoutReviewerInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  submittedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutReporterInput
+  resolvedReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutResolvedByInput
+  moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutActorInput
+  createdEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutCreatedByInput
+  handledEscalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutHandledByInput
+}
+
+export type UserCreateOrConnectWithoutEscalationAuditLogsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutEscalationAuditLogsInput, Prisma.UserUncheckedCreateWithoutEscalationAuditLogsInput>
+}
+
+export type UserUpsertWithoutEscalationAuditLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutEscalationAuditLogsInput, Prisma.UserUncheckedUpdateWithoutEscalationAuditLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutEscalationAuditLogsInput, Prisma.UserUncheckedCreateWithoutEscalationAuditLogsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutEscalationAuditLogsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutEscalationAuditLogsInput, Prisma.UserUncheckedUpdateWithoutEscalationAuditLogsInput>
+}
+
+export type UserUpdateWithoutEscalationAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  authoredRevisions?: Prisma.GuideRevisionUpdateManyWithoutAuthorNestedInput
+  reviewedRevisions?: Prisma.GuideRevisionUpdateManyWithoutReviewerNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutStudentNestedInput
+  assignedQuestions?: Prisma.QuestionUpdateManyWithoutAssignedMentorNestedInput
+  answers?: Prisma.AnswerUpdateManyWithoutAuthorNestedInput
+  planProgresses?: Prisma.PlanProgressUpdateManyWithoutUserNestedInput
+  mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.MentorApplicationUpdateManyWithoutReviewerNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutStudentNestedInput
+  submissionFeedbacks?: Prisma.SubmissionFeedbackUpdateManyWithoutReviewerNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  submittedReports?: Prisma.ContentReportUpdateManyWithoutReporterNestedInput
+  resolvedReports?: Prisma.ContentReportUpdateManyWithoutResolvedByNestedInput
+  moderationLogs?: Prisma.ModerationLogUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUpdateManyWithoutHandledByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutEscalationAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  globalRole?: Prisma.EnumGlobalRoleFieldUpdateOperationsInput | $Enums.GlobalRole
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  authoredRevisions?: Prisma.GuideRevisionUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedRevisions?: Prisma.GuideRevisionUncheckedUpdateManyWithoutReviewerNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutStudentNestedInput
+  assignedQuestions?: Prisma.QuestionUncheckedUpdateManyWithoutAssignedMentorNestedInput
+  answers?: Prisma.AnswerUncheckedUpdateManyWithoutAuthorNestedInput
+  planProgresses?: Prisma.PlanProgressUncheckedUpdateManyWithoutUserNestedInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutApplicantNestedInput
+  reviewedApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutReviewerNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  submissionFeedbacks?: Prisma.SubmissionFeedbackUncheckedUpdateManyWithoutReviewerNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  submittedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutReporterNestedInput
+  resolvedReports?: Prisma.ContentReportUncheckedUpdateManyWithoutResolvedByNestedInput
+  moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutActorNestedInput
+  createdEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutCreatedByNestedInput
+  handledEscalations?: Prisma.EscalationUncheckedUpdateManyWithoutHandledByNestedInput
 }
 
 
@@ -2859,6 +3536,9 @@ export type UserCountOutputType = {
   submittedReports: number
   resolvedReports: number
   moderationLogs: number
+  createdEscalations: number
+  handledEscalations: number
+  escalationAuditLogs: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2878,6 +3558,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   submittedReports?: boolean | UserCountOutputTypeCountSubmittedReportsArgs
   resolvedReports?: boolean | UserCountOutputTypeCountResolvedReportsArgs
   moderationLogs?: boolean | UserCountOutputTypeCountModerationLogsArgs
+  createdEscalations?: boolean | UserCountOutputTypeCountCreatedEscalationsArgs
+  handledEscalations?: boolean | UserCountOutputTypeCountHandledEscalationsArgs
+  escalationAuditLogs?: boolean | UserCountOutputTypeCountEscalationAuditLogsArgs
 }
 
 /**
@@ -3002,6 +3685,27 @@ export type UserCountOutputTypeCountModerationLogsArgs<ExtArgs extends runtime.T
   where?: Prisma.ModerationLogWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedEscalationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EscalationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountHandledEscalationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EscalationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountEscalationAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EscalationAuditLogWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3030,6 +3734,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   submittedReports?: boolean | Prisma.User$submittedReportsArgs<ExtArgs>
   resolvedReports?: boolean | Prisma.User$resolvedReportsArgs<ExtArgs>
   moderationLogs?: boolean | Prisma.User$moderationLogsArgs<ExtArgs>
+  createdEscalations?: boolean | Prisma.User$createdEscalationsArgs<ExtArgs>
+  handledEscalations?: boolean | Prisma.User$handledEscalationsArgs<ExtArgs>
+  escalationAuditLogs?: boolean | Prisma.User$escalationAuditLogsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3090,6 +3797,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   submittedReports?: boolean | Prisma.User$submittedReportsArgs<ExtArgs>
   resolvedReports?: boolean | Prisma.User$resolvedReportsArgs<ExtArgs>
   moderationLogs?: boolean | Prisma.User$moderationLogsArgs<ExtArgs>
+  createdEscalations?: boolean | Prisma.User$createdEscalationsArgs<ExtArgs>
+  handledEscalations?: boolean | Prisma.User$handledEscalationsArgs<ExtArgs>
+  escalationAuditLogs?: boolean | Prisma.User$escalationAuditLogsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3114,6 +3824,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     submittedReports: Prisma.$ContentReportPayload<ExtArgs>[]
     resolvedReports: Prisma.$ContentReportPayload<ExtArgs>[]
     moderationLogs: Prisma.$ModerationLogPayload<ExtArgs>[]
+    createdEscalations: Prisma.$EscalationPayload<ExtArgs>[]
+    handledEscalations: Prisma.$EscalationPayload<ExtArgs>[]
+    escalationAuditLogs: Prisma.$EscalationAuditLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3536,6 +4249,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   submittedReports<T extends Prisma.User$submittedReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$submittedReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContentReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   resolvedReports<T extends Prisma.User$resolvedReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$resolvedReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContentReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   moderationLogs<T extends Prisma.User$moderationLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$moderationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModerationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdEscalations<T extends Prisma.User$createdEscalationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdEscalationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EscalationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  handledEscalations<T extends Prisma.User$handledEscalationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$handledEscalationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EscalationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  escalationAuditLogs<T extends Prisma.User$escalationAuditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$escalationAuditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EscalationAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4349,6 +5065,78 @@ export type User$moderationLogsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ModerationLogScalarFieldEnum | Prisma.ModerationLogScalarFieldEnum[]
+}
+
+/**
+ * User.createdEscalations
+ */
+export type User$createdEscalationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Escalation
+   */
+  select?: Prisma.EscalationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Escalation
+   */
+  omit?: Prisma.EscalationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EscalationInclude<ExtArgs> | null
+  where?: Prisma.EscalationWhereInput
+  orderBy?: Prisma.EscalationOrderByWithRelationInput | Prisma.EscalationOrderByWithRelationInput[]
+  cursor?: Prisma.EscalationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EscalationScalarFieldEnum | Prisma.EscalationScalarFieldEnum[]
+}
+
+/**
+ * User.handledEscalations
+ */
+export type User$handledEscalationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Escalation
+   */
+  select?: Prisma.EscalationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Escalation
+   */
+  omit?: Prisma.EscalationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EscalationInclude<ExtArgs> | null
+  where?: Prisma.EscalationWhereInput
+  orderBy?: Prisma.EscalationOrderByWithRelationInput | Prisma.EscalationOrderByWithRelationInput[]
+  cursor?: Prisma.EscalationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EscalationScalarFieldEnum | Prisma.EscalationScalarFieldEnum[]
+}
+
+/**
+ * User.escalationAuditLogs
+ */
+export type User$escalationAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EscalationAuditLog
+   */
+  select?: Prisma.EscalationAuditLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EscalationAuditLog
+   */
+  omit?: Prisma.EscalationAuditLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EscalationAuditLogInclude<ExtArgs> | null
+  where?: Prisma.EscalationAuditLogWhereInput
+  orderBy?: Prisma.EscalationAuditLogOrderByWithRelationInput | Prisma.EscalationAuditLogOrderByWithRelationInput[]
+  cursor?: Prisma.EscalationAuditLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EscalationAuditLogScalarFieldEnum | Prisma.EscalationAuditLogScalarFieldEnum[]
 }
 
 /**

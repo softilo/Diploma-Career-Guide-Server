@@ -31,6 +31,7 @@ export type DepartmentMinAggregateOutputType = {
   code: string | null
   description: string | null
   isPublished: boolean | null
+  launchedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -42,6 +43,7 @@ export type DepartmentMaxAggregateOutputType = {
   code: string | null
   description: string | null
   isPublished: boolean | null
+  launchedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,6 +55,7 @@ export type DepartmentCountAggregateOutputType = {
   code: number
   description: number
   isPublished: number
+  launchedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -66,6 +69,7 @@ export type DepartmentMinAggregateInputType = {
   code?: true
   description?: true
   isPublished?: true
+  launchedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -77,6 +81,7 @@ export type DepartmentMaxAggregateInputType = {
   code?: true
   description?: true
   isPublished?: true
+  launchedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +93,7 @@ export type DepartmentCountAggregateInputType = {
   code?: true
   description?: true
   isPublished?: true
+  launchedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -172,6 +178,7 @@ export type DepartmentGroupByOutputType = {
   code: string
   description: string | null
   isPublished: boolean
+  launchedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: DepartmentCountAggregateOutputType | null
@@ -204,6 +211,7 @@ export type DepartmentWhereInput = {
   code?: Prisma.StringFilter<"Department"> | string
   description?: Prisma.StringNullableFilter<"Department"> | string | null
   isPublished?: Prisma.BoolFilter<"Department"> | boolean
+  launchedAt?: Prisma.DateTimeNullableFilter<"Department"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   memberships?: Prisma.MembershipListRelationFilter
@@ -213,6 +221,7 @@ export type DepartmentWhereInput = {
   projectSubmissions?: Prisma.ProjectSubmissionListRelationFilter
   contentReports?: Prisma.ContentReportListRelationFilter
   moderationLogs?: Prisma.ModerationLogListRelationFilter
+  escalations?: Prisma.EscalationListRelationFilter
 }
 
 export type DepartmentOrderByWithRelationInput = {
@@ -222,6 +231,7 @@ export type DepartmentOrderByWithRelationInput = {
   code?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  launchedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
@@ -231,6 +241,7 @@ export type DepartmentOrderByWithRelationInput = {
   projectSubmissions?: Prisma.ProjectSubmissionOrderByRelationAggregateInput
   contentReports?: Prisma.ContentReportOrderByRelationAggregateInput
   moderationLogs?: Prisma.ModerationLogOrderByRelationAggregateInput
+  escalations?: Prisma.EscalationOrderByRelationAggregateInput
 }
 
 export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
@@ -243,6 +254,7 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Department"> | string
   description?: Prisma.StringNullableFilter<"Department"> | string | null
   isPublished?: Prisma.BoolFilter<"Department"> | boolean
+  launchedAt?: Prisma.DateTimeNullableFilter<"Department"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   memberships?: Prisma.MembershipListRelationFilter
@@ -252,6 +264,7 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   projectSubmissions?: Prisma.ProjectSubmissionListRelationFilter
   contentReports?: Prisma.ContentReportListRelationFilter
   moderationLogs?: Prisma.ModerationLogListRelationFilter
+  escalations?: Prisma.EscalationListRelationFilter
 }, "id" | "slug" | "code">
 
 export type DepartmentOrderByWithAggregationInput = {
@@ -261,6 +274,7 @@ export type DepartmentOrderByWithAggregationInput = {
   code?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  launchedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.DepartmentCountOrderByAggregateInput
@@ -278,6 +292,7 @@ export type DepartmentScalarWhereWithAggregatesInput = {
   code?: Prisma.StringWithAggregatesFilter<"Department"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Department"> | string | null
   isPublished?: Prisma.BoolWithAggregatesFilter<"Department"> | boolean
+  launchedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Department"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Department"> | Date | string
 }
@@ -289,6 +304,7 @@ export type DepartmentCreateInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
@@ -298,6 +314,7 @@ export type DepartmentCreateInput = {
   projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateInput = {
@@ -307,6 +324,7 @@ export type DepartmentUncheckedCreateInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
@@ -316,6 +334,7 @@ export type DepartmentUncheckedCreateInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUpdateInput = {
@@ -325,6 +344,7 @@ export type DepartmentUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
@@ -334,6 +354,7 @@ export type DepartmentUpdateInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateInput = {
@@ -343,6 +364,7 @@ export type DepartmentUncheckedUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -352,6 +374,7 @@ export type DepartmentUncheckedUpdateInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateManyInput = {
@@ -361,6 +384,7 @@ export type DepartmentCreateManyInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -372,6 +396,7 @@ export type DepartmentUpdateManyMutationInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -383,6 +408,7 @@ export type DepartmentUncheckedUpdateManyInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -394,6 +420,7 @@ export type DepartmentCountOrderByAggregateInput = {
   code?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  launchedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -405,6 +432,7 @@ export type DepartmentMaxOrderByAggregateInput = {
   code?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  launchedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -416,6 +444,7 @@ export type DepartmentMinOrderByAggregateInput = {
   code?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  launchedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -423,6 +452,10 @@ export type DepartmentMinOrderByAggregateInput = {
 export type DepartmentScalarRelationFilter = {
   is?: Prisma.DepartmentWhereInput
   isNot?: Prisma.DepartmentWhereInput
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type DepartmentCreateNestedOneWithoutMembershipsInput = {
@@ -523,6 +556,20 @@ export type DepartmentUpdateOneRequiredWithoutModerationLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutModerationLogsInput, Prisma.DepartmentUpdateWithoutModerationLogsInput>, Prisma.DepartmentUncheckedUpdateWithoutModerationLogsInput>
 }
 
+export type DepartmentCreateNestedOneWithoutEscalationsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutEscalationsInput, Prisma.DepartmentUncheckedCreateWithoutEscalationsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutEscalationsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutEscalationsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutEscalationsInput, Prisma.DepartmentUncheckedCreateWithoutEscalationsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutEscalationsInput
+  upsert?: Prisma.DepartmentUpsertWithoutEscalationsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutEscalationsInput, Prisma.DepartmentUpdateWithoutEscalationsInput>, Prisma.DepartmentUncheckedUpdateWithoutEscalationsInput>
+}
+
 export type DepartmentCreateWithoutMembershipsInput = {
   id?: string
   name: string
@@ -530,6 +577,7 @@ export type DepartmentCreateWithoutMembershipsInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tracks?: Prisma.TrackCreateNestedManyWithoutDepartmentInput
@@ -538,6 +586,7 @@ export type DepartmentCreateWithoutMembershipsInput = {
   projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutMembershipsInput = {
@@ -547,6 +596,7 @@ export type DepartmentUncheckedCreateWithoutMembershipsInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tracks?: Prisma.TrackUncheckedCreateNestedManyWithoutDepartmentInput
@@ -555,6 +605,7 @@ export type DepartmentUncheckedCreateWithoutMembershipsInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutMembershipsInput = {
@@ -580,6 +631,7 @@ export type DepartmentUpdateWithoutMembershipsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tracks?: Prisma.TrackUpdateManyWithoutDepartmentNestedInput
@@ -588,6 +640,7 @@ export type DepartmentUpdateWithoutMembershipsInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutMembershipsInput = {
@@ -597,6 +650,7 @@ export type DepartmentUncheckedUpdateWithoutMembershipsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tracks?: Prisma.TrackUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -605,6 +659,7 @@ export type DepartmentUncheckedUpdateWithoutMembershipsInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateWithoutTracksInput = {
@@ -614,6 +669,7 @@ export type DepartmentCreateWithoutTracksInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
@@ -622,6 +678,7 @@ export type DepartmentCreateWithoutTracksInput = {
   projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutTracksInput = {
@@ -631,6 +688,7 @@ export type DepartmentUncheckedCreateWithoutTracksInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
@@ -639,6 +697,7 @@ export type DepartmentUncheckedCreateWithoutTracksInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutTracksInput = {
@@ -664,6 +723,7 @@ export type DepartmentUpdateWithoutTracksInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
@@ -672,6 +732,7 @@ export type DepartmentUpdateWithoutTracksInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutTracksInput = {
@@ -681,6 +742,7 @@ export type DepartmentUncheckedUpdateWithoutTracksInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -689,6 +751,7 @@ export type DepartmentUncheckedUpdateWithoutTracksInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateWithoutQuestionsInput = {
@@ -698,6 +761,7 @@ export type DepartmentCreateWithoutQuestionsInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
@@ -706,6 +770,7 @@ export type DepartmentCreateWithoutQuestionsInput = {
   projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutQuestionsInput = {
@@ -715,6 +780,7 @@ export type DepartmentUncheckedCreateWithoutQuestionsInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
@@ -723,6 +789,7 @@ export type DepartmentUncheckedCreateWithoutQuestionsInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutQuestionsInput = {
@@ -748,6 +815,7 @@ export type DepartmentUpdateWithoutQuestionsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
@@ -756,6 +824,7 @@ export type DepartmentUpdateWithoutQuestionsInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutQuestionsInput = {
@@ -765,6 +834,7 @@ export type DepartmentUncheckedUpdateWithoutQuestionsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -773,6 +843,7 @@ export type DepartmentUncheckedUpdateWithoutQuestionsInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateWithoutMentorApplicationsInput = {
@@ -782,6 +853,7 @@ export type DepartmentCreateWithoutMentorApplicationsInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
@@ -790,6 +862,7 @@ export type DepartmentCreateWithoutMentorApplicationsInput = {
   projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutMentorApplicationsInput = {
@@ -799,6 +872,7 @@ export type DepartmentUncheckedCreateWithoutMentorApplicationsInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
@@ -807,6 +881,7 @@ export type DepartmentUncheckedCreateWithoutMentorApplicationsInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutMentorApplicationsInput = {
@@ -832,6 +907,7 @@ export type DepartmentUpdateWithoutMentorApplicationsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
@@ -840,6 +916,7 @@ export type DepartmentUpdateWithoutMentorApplicationsInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutMentorApplicationsInput = {
@@ -849,6 +926,7 @@ export type DepartmentUncheckedUpdateWithoutMentorApplicationsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -857,6 +935,7 @@ export type DepartmentUncheckedUpdateWithoutMentorApplicationsInput = {
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateWithoutProjectSubmissionsInput = {
@@ -866,6 +945,7 @@ export type DepartmentCreateWithoutProjectSubmissionsInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
@@ -874,6 +954,7 @@ export type DepartmentCreateWithoutProjectSubmissionsInput = {
   mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutProjectSubmissionsInput = {
@@ -883,6 +964,7 @@ export type DepartmentUncheckedCreateWithoutProjectSubmissionsInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
@@ -891,6 +973,7 @@ export type DepartmentUncheckedCreateWithoutProjectSubmissionsInput = {
   mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutProjectSubmissionsInput = {
@@ -916,6 +999,7 @@ export type DepartmentUpdateWithoutProjectSubmissionsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
@@ -924,6 +1008,7 @@ export type DepartmentUpdateWithoutProjectSubmissionsInput = {
   mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutProjectSubmissionsInput = {
@@ -933,6 +1018,7 @@ export type DepartmentUncheckedUpdateWithoutProjectSubmissionsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -941,6 +1027,7 @@ export type DepartmentUncheckedUpdateWithoutProjectSubmissionsInput = {
   mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateWithoutContentReportsInput = {
@@ -950,6 +1037,7 @@ export type DepartmentCreateWithoutContentReportsInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
@@ -958,6 +1046,7 @@ export type DepartmentCreateWithoutContentReportsInput = {
   mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutDepartmentInput
   projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutContentReportsInput = {
@@ -967,6 +1056,7 @@ export type DepartmentUncheckedCreateWithoutContentReportsInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
@@ -975,6 +1065,7 @@ export type DepartmentUncheckedCreateWithoutContentReportsInput = {
   mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutDepartmentInput
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
   moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutContentReportsInput = {
@@ -1000,6 +1091,7 @@ export type DepartmentUpdateWithoutContentReportsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
@@ -1008,6 +1100,7 @@ export type DepartmentUpdateWithoutContentReportsInput = {
   mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutDepartmentNestedInput
   projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutContentReportsInput = {
@@ -1017,6 +1110,7 @@ export type DepartmentUncheckedUpdateWithoutContentReportsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -1025,6 +1119,7 @@ export type DepartmentUncheckedUpdateWithoutContentReportsInput = {
   mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutDepartmentNestedInput
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
   moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateWithoutModerationLogsInput = {
@@ -1034,6 +1129,7 @@ export type DepartmentCreateWithoutModerationLogsInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
@@ -1042,6 +1138,7 @@ export type DepartmentCreateWithoutModerationLogsInput = {
   mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutDepartmentInput
   projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentUncheckedCreateWithoutModerationLogsInput = {
@@ -1051,6 +1148,7 @@ export type DepartmentUncheckedCreateWithoutModerationLogsInput = {
   code: string
   description?: string | null
   isPublished?: boolean
+  launchedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
@@ -1059,6 +1157,7 @@ export type DepartmentUncheckedCreateWithoutModerationLogsInput = {
   mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutDepartmentInput
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
   contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
+  escalations?: Prisma.EscalationUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutModerationLogsInput = {
@@ -1084,6 +1183,7 @@ export type DepartmentUpdateWithoutModerationLogsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
@@ -1092,6 +1192,7 @@ export type DepartmentUpdateWithoutModerationLogsInput = {
   mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutDepartmentNestedInput
   projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentUncheckedUpdateWithoutModerationLogsInput = {
@@ -1101,6 +1202,7 @@ export type DepartmentUncheckedUpdateWithoutModerationLogsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -1109,6 +1211,99 @@ export type DepartmentUncheckedUpdateWithoutModerationLogsInput = {
   mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutDepartmentNestedInput
   projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
   contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
+  escalations?: Prisma.EscalationUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutEscalationsInput = {
+  id?: string
+  name: string
+  slug: string
+  code: string
+  description?: string | null
+  isPublished?: boolean
+  launchedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutDepartmentInput
+  tracks?: Prisma.TrackCreateNestedManyWithoutDepartmentInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutEscalationsInput = {
+  id?: string
+  name: string
+  slug: string
+  code: string
+  description?: string | null
+  isPublished?: boolean
+  launchedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutDepartmentInput
+  tracks?: Prisma.TrackUncheckedCreateNestedManyWithoutDepartmentInput
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutDepartmentInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedCreateNestedManyWithoutDepartmentInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedCreateNestedManyWithoutDepartmentInput
+  contentReports?: Prisma.ContentReportUncheckedCreateNestedManyWithoutDepartmentInput
+  moderationLogs?: Prisma.ModerationLogUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutEscalationsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutEscalationsInput, Prisma.DepartmentUncheckedCreateWithoutEscalationsInput>
+}
+
+export type DepartmentUpsertWithoutEscalationsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutEscalationsInput, Prisma.DepartmentUncheckedUpdateWithoutEscalationsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutEscalationsInput, Prisma.DepartmentUncheckedCreateWithoutEscalationsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutEscalationsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutEscalationsInput, Prisma.DepartmentUncheckedUpdateWithoutEscalationsInput>
+}
+
+export type DepartmentUpdateWithoutEscalationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutDepartmentNestedInput
+  tracks?: Prisma.TrackUpdateManyWithoutDepartmentNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutEscalationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  launchedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutDepartmentNestedInput
+  tracks?: Prisma.TrackUncheckedUpdateManyWithoutDepartmentNestedInput
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutDepartmentNestedInput
+  mentorApplications?: Prisma.MentorApplicationUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectSubmissions?: Prisma.ProjectSubmissionUncheckedUpdateManyWithoutDepartmentNestedInput
+  contentReports?: Prisma.ContentReportUncheckedUpdateManyWithoutDepartmentNestedInput
+  moderationLogs?: Prisma.ModerationLogUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 
@@ -1124,6 +1319,7 @@ export type DepartmentCountOutputType = {
   projectSubmissions: number
   contentReports: number
   moderationLogs: number
+  escalations: number
 }
 
 export type DepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1134,6 +1330,7 @@ export type DepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   projectSubmissions?: boolean | DepartmentCountOutputTypeCountProjectSubmissionsArgs
   contentReports?: boolean | DepartmentCountOutputTypeCountContentReportsArgs
   moderationLogs?: boolean | DepartmentCountOutputTypeCountModerationLogsArgs
+  escalations?: boolean | DepartmentCountOutputTypeCountEscalationsArgs
 }
 
 /**
@@ -1195,6 +1392,13 @@ export type DepartmentCountOutputTypeCountModerationLogsArgs<ExtArgs extends run
   where?: Prisma.ModerationLogWhereInput
 }
 
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountEscalationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EscalationWhereInput
+}
+
 
 export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1203,6 +1407,7 @@ export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   code?: boolean
   description?: boolean
   isPublished?: boolean
+  launchedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   memberships?: boolean | Prisma.Department$membershipsArgs<ExtArgs>
@@ -1212,6 +1417,7 @@ export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   projectSubmissions?: boolean | Prisma.Department$projectSubmissionsArgs<ExtArgs>
   contentReports?: boolean | Prisma.Department$contentReportsArgs<ExtArgs>
   moderationLogs?: boolean | Prisma.Department$moderationLogsArgs<ExtArgs>
+  escalations?: boolean | Prisma.Department$escalationsArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["department"]>
 
@@ -1222,6 +1428,7 @@ export type DepartmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   code?: boolean
   description?: boolean
   isPublished?: boolean
+  launchedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["department"]>
@@ -1233,6 +1440,7 @@ export type DepartmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   code?: boolean
   description?: boolean
   isPublished?: boolean
+  launchedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["department"]>
@@ -1244,11 +1452,12 @@ export type DepartmentSelectScalar = {
   code?: boolean
   description?: boolean
   isPublished?: boolean
+  launchedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "code" | "description" | "isPublished" | "createdAt" | "updatedAt", ExtArgs["result"]["department"]>
+export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "code" | "description" | "isPublished" | "launchedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["department"]>
 export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | Prisma.Department$membershipsArgs<ExtArgs>
   tracks?: boolean | Prisma.Department$tracksArgs<ExtArgs>
@@ -1257,6 +1466,7 @@ export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   projectSubmissions?: boolean | Prisma.Department$projectSubmissionsArgs<ExtArgs>
   contentReports?: boolean | Prisma.Department$contentReportsArgs<ExtArgs>
   moderationLogs?: boolean | Prisma.Department$moderationLogsArgs<ExtArgs>
+  escalations?: boolean | Prisma.Department$escalationsArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DepartmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1272,6 +1482,7 @@ export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     projectSubmissions: Prisma.$ProjectSubmissionPayload<ExtArgs>[]
     contentReports: Prisma.$ContentReportPayload<ExtArgs>[]
     moderationLogs: Prisma.$ModerationLogPayload<ExtArgs>[]
+    escalations: Prisma.$EscalationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1280,6 +1491,7 @@ export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     code: string
     description: string | null
     isPublished: boolean
+    launchedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["department"]>
@@ -1683,6 +1895,7 @@ export interface Prisma__DepartmentClient<T, Null = never, ExtArgs extends runti
   projectSubmissions<T extends Prisma.Department$projectSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$projectSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   contentReports<T extends Prisma.Department$contentReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$contentReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContentReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   moderationLogs<T extends Prisma.Department$moderationLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$moderationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModerationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  escalations<T extends Prisma.Department$escalationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$escalationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EscalationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1718,6 +1931,7 @@ export interface DepartmentFieldRefs {
   readonly code: Prisma.FieldRef<"Department", 'String'>
   readonly description: Prisma.FieldRef<"Department", 'String'>
   readonly isPublished: Prisma.FieldRef<"Department", 'Boolean'>
+  readonly launchedAt: Prisma.FieldRef<"Department", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Department", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Department", 'DateTime'>
 }
@@ -2278,6 +2492,30 @@ export type Department$moderationLogsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.ModerationLogScalarFieldEnum | Prisma.ModerationLogScalarFieldEnum[]
+}
+
+/**
+ * Department.escalations
+ */
+export type Department$escalationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Escalation
+   */
+  select?: Prisma.EscalationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Escalation
+   */
+  omit?: Prisma.EscalationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EscalationInclude<ExtArgs> | null
+  where?: Prisma.EscalationWhereInput
+  orderBy?: Prisma.EscalationOrderByWithRelationInput | Prisma.EscalationOrderByWithRelationInput[]
+  cursor?: Prisma.EscalationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EscalationScalarFieldEnum | Prisma.EscalationScalarFieldEnum[]
 }
 
 /**

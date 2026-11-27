@@ -10,7 +10,11 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { DepartmentRole, ReportStatus } from '../../../generated/prisma/client.js';
+import {
+  DepartmentRole,
+  EscalationStatus,
+  ReportStatus,
+} from '../../../generated/prisma/client.js';
 
 export class PublishRevisionDto {
   @IsInt()
@@ -121,6 +125,71 @@ export class MarkDuplicateQuestionDto {
 export class ResolveReportDto {
   @IsEnum(ReportStatus)
   status: ReportStatus;
+
+  @IsOptional()
+  @IsString()
+  resolutionNotes?: string;
+}
+
+export class CreateTrackDto {
+  @IsString()
+  @IsNotEmpty()
+  departmentId: string;
+
+  @IsString()
+  @IsNotEmpty()
+  title: string;
+
+  @IsString()
+  @IsNotEmpty()
+  slug: string;
+
+  @IsString()
+  @IsNotEmpty()
+  summary: string;
+
+  @IsString()
+  @IsNotEmpty()
+  dailyWork: string;
+
+  @IsString()
+  @IsNotEmpty()
+  entryRole: string;
+
+  @IsString()
+  @IsNotEmpty()
+  requiredTools: string;
+
+  @IsOptional()
+  @IsString()
+  salaryRange?: string;
+}
+
+export class CreateEscalationDto {
+  @IsString()
+  @IsNotEmpty()
+  departmentId: string;
+
+  @IsString()
+  @IsNotEmpty()
+  targetType: string;
+
+  @IsString()
+  @IsNotEmpty()
+  targetId: string;
+
+  @IsString()
+  @IsNotEmpty()
+  title: string;
+
+  @IsString()
+  @IsNotEmpty()
+  reason: string;
+}
+
+export class HandleEscalationDto {
+  @IsEnum(EscalationStatus)
+  status: EscalationStatus;
 
   @IsOptional()
   @IsString()

@@ -68,7 +68,9 @@ export const ModelName = {
   SubmissionFeedback: 'SubmissionFeedback',
   Notification: 'Notification',
   ContentReport: 'ContentReport',
-  ModerationLog: 'ModerationLog'
+  ModerationLog: 'ModerationLog',
+  Escalation: 'Escalation',
+  EscalationAuditLog: 'EscalationAuditLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -121,6 +123,7 @@ export const DepartmentScalarFieldEnum = {
   code: 'code',
   description: 'description',
   isPublished: 'isPublished',
+  launchedAt: 'launchedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -362,6 +365,37 @@ export const ModerationLogScalarFieldEnum = {
 } as const
 
 export type ModerationLogScalarFieldEnum = (typeof ModerationLogScalarFieldEnum)[keyof typeof ModerationLogScalarFieldEnum]
+
+
+export const EscalationScalarFieldEnum = {
+  id: 'id',
+  departmentId: 'departmentId',
+  createdById: 'createdById',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  title: 'title',
+  reason: 'reason',
+  status: 'status',
+  handledById: 'handledById',
+  resolutionNotes: 'resolutionNotes',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EscalationScalarFieldEnum = (typeof EscalationScalarFieldEnum)[keyof typeof EscalationScalarFieldEnum]
+
+
+export const EscalationAuditLogScalarFieldEnum = {
+  id: 'id',
+  escalationId: 'escalationId',
+  actorId: 'actorId',
+  action: 'action',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type EscalationAuditLogScalarFieldEnum = (typeof EscalationAuditLogScalarFieldEnum)[keyof typeof EscalationAuditLogScalarFieldEnum]
 
 
 export const SortOrder = {
