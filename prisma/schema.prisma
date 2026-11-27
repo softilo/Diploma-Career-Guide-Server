@@ -1,0 +1,260 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum GlobalRole {
+  PLATFORM_ADMIN
+  STUDENT
+}
+
+enum DepartmentRole {
+  DEPARTMENT_ADMIN
+  MENTOR
+  MODERATOR
+}
+
+enum RevisionStatus {
+  DRAFT
+  SUBMITTED
+  CHANGES_REQUESTED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum QuestionStatus {
+  OPEN
+  ASSIGNED
+  ANSWERED
+  SPAM
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  email        String     @unique
+  name         String
+  passwordHash String     @map("password_hash")
+  globalRole   GlobalRole @default(STUDENT) @map("global_role")
+  avatarUrl    String?    @map("avatar_url")
+  bio          String?
+  isActive     Boolean    @default(true) @map("is_active")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  sessions          Session[]
+  memberships       Membership[]
+  authoredRevisions GuideRevision[] @relation("GuideAuthor")
+  reviewedRevisions GuideRevision[] @relation("GuideReviewer")
+  questions         Question[]      @relation("StudentQuestions")
+  assignedQuestions Question[]      @relation("MentorAssignedQuestions")
+  answers           Answer[]
+  planProgresses    PlanProgress[]
+
+  @@index([globalRole, isActive])
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  tokenHash String   @unique @map("token_hash")
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@map("sessions")
+}
+
+model Department {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String
+  slug        String   @unique
+  code        String   @unique
+  description String?
+  isPublished Boolean  @default(true) @map("is_published")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  memberships Membership[]
+  tracks      Track[]
+  questions   Question[]
+
+  @@index([isPublished, slug])
+  @@map("departments")
+}
+
+model Membership {
+  id           String         @id @default(uuid()) @db.Uuid
+  userId       String         @map("user_id") @db.Uuid
+  departmentId String         @map("department_id") @db.Uuid
+  role         DepartmentRole
+  expertise    String?
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  department Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, departmentId, role])
+  @@index([departmentId, role])
+  @@map("memberships")
+}
+
+model Track {
+  id                  String   @id @default(uuid()) @db.Uuid
+  departmentId        String   @map("department_id") @db.Uuid
+  title               String
+  slug                String   @unique
+  summary             String
+  dailyWork           String   @map("daily_work")
+  entryRole           String   @map("entry_role")
+  requiredTools       String   @map("required_tools")
+  salaryRange         String?  @map("salary_range")
+  isPublished         Boolean  @default(true) @map("is_published")
+  publishedRevisionId String?  @map("published_revision_id") @db.Uuid
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  department     Department      @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  steps          TrackStep[]
+  revisions      GuideRevision[]
+  questions      Question[]
+  planProgresses PlanProgress[]
+
+  @@index([departmentId, isPublished])
+  @@index([slug, isPublished])
+  @@map("tracks")
+}
+
+model TrackStep {
+  id             String   @id @default(uuid()) @db.Uuid
+  trackId        String   @map("track_id") @db.Uuid
+  stepKey        String   @map("step_key")
+  orderIndex     Int      @default(0) @map("order_index")
+  title          String
+  description    String
+  estimatedHours Int      @default(10) @map("estimated_hours")
+  resourceTitle  String   @map("resource_title")
+  resourceUrl    String   @map("resource_url")
+  isPublished    Boolean  @default(true) @map("is_published")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  track Track @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@unique([trackId, stepKey])
+  @@index([trackId, orderIndex])
+  @@map("track_steps")
+}
+
+model GuideRevision {
+  id                       String         @id @default(uuid()) @db.Uuid
+  trackId                  String         @map("track_id") @db.Uuid
+  version                  Int            @default(1)
+  status                   RevisionStatus @default(DRAFT)
+  title                    String
+  summary                  String
+  taskTitle                String         @map("task_title")
+  taskDescription          String         @map("task_description")
+  taskVerificationCriteria String         @map("task_verification_criteria")
+  portfolioOutcome         String         @map("portfolio_outcome")
+  authorId                 String         @map("author_id") @db.Uuid
+  reviewerId               String?        @map("reviewer_id") @db.Uuid
+  reviewNotes              String?        @map("review_notes")
+  publishedAt              DateTime?      @map("published_at")
+  createdAt                DateTime       @default(now()) @map("created_at")
+  updatedAt                DateTime       @updatedAt @map("updated_at")
+
+  track         Track          @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  author        User           @relation("GuideAuthor", fields: [authorId], references: [id])
+  reviewer      User?          @relation("GuideReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+  revisionSteps RevisionStep[]
+
+  @@unique([trackId, version])
+  @@index([trackId, status])
+  @@map("guide_revisions")
+}
+
+model RevisionStep {
+  id            String @id @default(uuid()) @db.Uuid
+  revisionId    String @map("revision_id") @db.Uuid
+  stepKey       String @map("step_key")
+  orderIndex    Int    @map("order_index")
+  title         String
+  description   String
+  resourceTitle String @map("resource_title")
+  resourceUrl   String @map("resource_url")
+
+  revision GuideRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+
+  @@index([revisionId, orderIndex])
+  @@map("revision_steps")
+}
+
+model Question {
+  id               String         @id @default(uuid()) @db.Uuid
+  departmentId     String         @map("department_id") @db.Uuid
+  trackId          String         @map("track_id") @db.Uuid
+  studentId        String         @map("student_id") @db.Uuid
+  title            String
+  body             String
+  projectUrl       String?        @map("project_url")
+  status           QuestionStatus @default(OPEN)
+  assignedMentorId String?        @map("assigned_mentor_id") @db.Uuid
+  spamReason       String?        @map("spam_reason")
+  createdAt        DateTime       @default(now()) @map("created_at")
+  updatedAt        DateTime       @updatedAt @map("updated_at")
+
+  department     Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  track          Track      @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  student        User       @relation("StudentQuestions", fields: [studentId], references: [id], onDelete: Cascade)
+  assignedMentor User?      @relation("MentorAssignedQuestions", fields: [assignedMentorId], references: [id], onDelete: SetNull)
+  answers        Answer[]
+
+  @@index([departmentId, status, createdAt(sort: Desc)])
+  @@index([trackId, status, createdAt(sort: Desc)])
+  @@index([studentId, createdAt(sort: Desc)])
+  @@index([assignedMentorId, status])
+  @@map("questions")
+}
+
+model Answer {
+  id         String   @id @default(uuid()) @db.Uuid
+  questionId String   @map("question_id") @db.Uuid
+  authorId   String   @map("author_id") @db.Uuid
+  body       String
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  author   User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([questionId, createdAt(sort: Asc)])
+  @@index([authorId])
+  @@map("answers")
+}
+
+model PlanProgress {
+  id               String   @id @default(uuid()) @db.Uuid
+  userId           String   @map("user_id") @db.Uuid
+  trackId          String   @map("track_id") @db.Uuid
+  completedStepIds Json     @default("[]") @map("completed_step_ids")
+  isCompleted      Boolean  @default(false) @map("is_completed")
+  savedAt          DateTime @default(now()) @map("saved_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track Track @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, trackId])
+  @@index([userId, updatedAt(sort: Desc)])
+  @@map("plan_progress")
+}

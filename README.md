@@ -1,114 +1,87 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Diploma Career Guide (DCG) — Backend Server
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+NestJS backend API for **Diploma Career Guide (DCG)** — a Bangla-first career community platform for Bangladesh polytechnic/diploma students.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Features (V1 Release)
 
-## Description
+- **Authentication & RBAC**: Timing-safe scrypt passwords, HMAC-SHA256 JWT cookies, role-based access (`PLATFORM_ADMIN`, `DEPARTMENT_ADMIN`, `MENTOR`, `MODERATOR`, `STUDENT`).
+- **Departments & Tracks**: Multi-department ready with Computer Technology (`computer`) and 3 editorial tracks (`web-development`, `app-development`, `networking`).
+- **Interactive Guides**: Revision-based publishing workflow with optimistic concurrency (`expectedVersion`), stable step IDs, resources, beginner tasks with verification criteria, and portfolio outcomes.
+- **My Plan ("আমার প্ল্যান")**: Guest device-only local storage support + signed-in database persistence with consent-based one-time merge.
+- **Community Q&A**: Student questions with optional project URLs, triage/moderation, spam flagging, and assigned mentor answers.
+- **Staff Publishing Queue**: Review, request-changes, and publish guide snapshots transactionally.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Tech Stack
 
-## Project setup
+- **Framework**: NestJS 11 (Express adapter, TypeScript)
+- **Database ORM**: Prisma 7 with PostgreSQL adapter (`@prisma/adapter-pg`, `pg` connection pool)
+- **Validation**: `class-validator`, `class-transformer`
+- **Documentation**: Swagger OpenAPI at `/api/docs`
+- **Testing**: Vitest + Supertest E2E handover suite
 
-```bash
-$ npm install
+## Environment Configuration
+
+Create a `.env` file based on `.env.example`:
+
+```env
+PORT=5000
+DATABASE_URL="postgresql://postgres:password@localhost:5432/diploma_career_guide?schema=public"
+PG_POOL_MAX=5
+AUTH_SECRET="dcg-super-secret-auth-key-at-least-32-chars-long-2026"
+CORS_ORIGINS="http://localhost:3000,http://127.0.0.1:3000"
+NODE_ENV="development"
 ```
 
-## Compile and run the project
+## Quick Start
 
+### 1. Install Dependencies
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+pnpm install
 ```
 
-## Run tests
-
+### 2. Push Database Schema
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+node ./node_modules/prisma/build/index.js db push
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
+### 3. Build Project
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+node ./node_modules/@nestjs/cli/bin/nest.js build
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### 4. Seed Database (Idempotent Development Bootstrap)
+```bash
+node dist/prisma/seed.js
+```
 
-## Observability
+This provisions demo users:
+- **Platform Admin**: `admin@dcg.local` / `Admin@123456`
+- **Department Admin**: `deptadmin.cse@dcg.local` / `DeptAdmin@123456`
+- **Mentor**: `mentor.cse@dcg.local` / `Mentor@123456`
+- **Moderator**: `moderator.cse@dcg.local` / `Moderator@123456`
+- **Student**: `student@dcg.local` / `Student@123456`
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+### 5. Start Development Server
+```bash
+pnpm run start:dev
+# Server listens at http://localhost:5000
+# OpenAPI Swagger docs at http://localhost:5000/api/docs
+```
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
+## Running Tests
 
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
+Run the complete V1 E2E Handover Acceptance test suite:
+```bash
+node ./node_modules/vitest/vitest.mjs run test/e2e-handover.spec.ts
+```
 
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+All 9 acceptance criteria will execute against the local test database:
+1. Browse departments (`GET /api/v1/departments`)
+2. Open track guide & stable steps (`GET /api/v1/departments/:slug/tracks/:trackSlug`)
+3. Multi-role authentication & session handling
+4. Student plan save, retrieve, and merge (`GET /api/v1/me/plan`)
+5. Ask question with project URL (`POST /api/v1/questions`)
+6. Moderator assignment to mentor (`PATCH /api/v1/staff/questions/:id/assign`)
+7. Mentor answer submission (`POST /api/v1/questions/:id/answers`)
+8. Unrelated user authorization security boundary check (401/403)
+9. Private draft isolation & transactional publishing queue with optimistic concurrency (409)

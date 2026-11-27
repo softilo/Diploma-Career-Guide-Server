@@ -1,10 +1,11 @@
-import { NestFactory } from '@nestjs/core';
-import { AppModule, ObserveInstrument } from './app.module.js';
+import { createConfiguredApp } from './app.setup.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
-    instrument: ObserveInstrument,
-  });
-  await app.listen(process.env.PORT ?? 3000);
+  const app = await createConfiguredApp();
+  const port = process.env.PORT || 5000;
+  await app.listen(port);
+  console.log(`DCG Server running on http://localhost:${port}/api/v1`);
+  console.log(`Swagger Docs available on http://localhost:${port}/api/docs`);
 }
-await bootstrap();
+
+bootstrap();
